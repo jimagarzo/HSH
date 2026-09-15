@@ -880,9 +880,9 @@
 
   var DEFAULT_STATE = {
     config: {
-      natacion: { days: ['lunes', 'miercoles'], start: '17:30', end: '18:15' },
-      ingles: { days: ['martes', 'jueves'], start: '16:00', end: '17:00' },
-      baloncesto: { days: [], start: '', end: '' },
+      natacion: { days: ['lunes', 'miercoles'], start: '17:30', end: '18:15', startDate: '', endDate: '' },
+      ingles: { days: ['martes', 'jueves'], start: '16:00', end: '17:00', startDate: '', endDate: '' },
+      baloncesto: { days: [], start: '', end: '', startDate: '', endDate: '' },
       defaultDropoffs: { lunes: {}, martes: {}, miercoles: {}, jueves: {}, viernes: {} },
       defaultPickups: { lunes: {}, martes: {}, miercoles: {}, jueves: {}, viernes: {} }
     },
@@ -1060,6 +1060,8 @@
           s.config[k].days = Array.isArray(parsed.config[k].days) ? parsed.config[k].days.slice() : s.config[k].days;
           if (typeof parsed.config[k].start === 'string') s.config[k].start = parsed.config[k].start;
           if (typeof parsed.config[k].end === 'string') s.config[k].end = parsed.config[k].end;
+          if (typeof parsed.config[k].startDate === 'string') s.config[k].startDate = parsed.config[k].startDate;
+          if (typeof parsed.config[k].endDate === 'string') s.config[k].endDate = parsed.config[k].endDate;
         }
       });
       ['defaultDropoffs', 'defaultPickups'].forEach(function (k) {
@@ -1202,12 +1204,26 @@
     return state.weeks[key];
   }
 
-  function activitiesFor(dayKey) {
-    return ACTIVITIES.filter(function (a) { return state.config[a.key].days.indexOf(dayKey) !== -1; })
-      .map(function (a) {
-        var c = state.config[a.key];
-        return { key: a.key, label: a.label, time: (c.start || '?') + '–' + (c.end || '?') };
-      });
+  // El parámetro `date` es opcional: si se indica, además de mirar qué día de
+  // la semana toca, comprueba que esa fecha esté dentro del rango en que la
+  // actividad está activa (config[x].startDate / endDate — p.ej. una
+  // extraescolar que no empieza hasta octubre). Sin `date` (p.ej. en la
+  // pantalla de ajustes, que no es de una semana concreta) no se filtra por
+  // fecha, solo por día.
+  function activitiesFor(dayKey, date) {
+    return ACTIVITIES.filter(function (a) {
+      var c = state.config[a.key];
+      if (c.days.indexOf(dayKey) === -1) return false;
+      if (date) {
+        var iso = isoDate(date);
+        if (c.startDate && iso < c.startDate) return false;
+        if (c.endDate && iso > c.endDate) return false;
+      }
+      return true;
+    }).map(function (a) {
+      var c = state.config[a.key];
+      return { key: a.key, label: a.label, time: (c.start || '?') + '–' + (c.end || '?') };
+    });
   }
 
   function workScheduleFor(dayKey) {
@@ -1331,7 +1347,7 @@
     if (!isWeekend) {
       var work = workScheduleFor(day.key);
       if (wk.vacations.alicia) work = Object.assign({}, work, { alicia: null });
-      var extras = (hol && hol.activitiesSuspended) ? [] : activitiesFor(day.key);
+      var extras = (hol && hol.activitiesSuspended) ? [] : activitiesFor(day.key, date);
 
       var tl = document.createElement('div');
       tl.className = 'timeline';
@@ -1478,7 +1494,7 @@
     function itemsFor(day, date, hol) {
       var items = [];
       if (day.dow !== 0 && day.dow !== 6 && !(hol && hol.schoolClosed)) items.push({ key: 'colegio' });
-      if (!(hol && hol.activitiesSuspended)) activitiesFor(day.key).forEach(function (a) { items.push({ key: a.key, label: a.label, time: a.time }); });
+      if (!(hol && hol.activitiesSuspended)) activitiesFor(day.key, date).forEach(function (a) { items.push({ key: a.key, label: a.label, time: a.time }); });
       return items;
     }
 
@@ -1499,7 +1515,7 @@
 
     addRow('Actividad', function (day, date) {
       var hol = holidayInfo(date);
-      var items = (hol && hol.activitiesSuspended) ? [] : activitiesFor(day.key);
+      var items = (hol && hol.activitiesSuspended) ? [] : activitiesFor(day.key, date);
       if (!items.length) return null;
       var wrap = document.createElement('div'); wrap.className = 'summary-acts';
       items.forEach(function (it) {
@@ -2030,7 +2046,7 @@
     if (dow === 0 || dow === 6) return 'Fin de semana — sin horario fijo.';
     var dayKey = DAYS.filter(function (d) { return d.dow === dow; })[0].key;
     var bits = ['Colegio 09:00–' + schoolEnd(today)];
-    activitiesFor(dayKey).forEach(function (a) { bits.push(a.label + ' ' + a.time); });
+    activitiesFor(dayKey, today).forEach(function (a) { bits.push(a.label + ' ' + a.time); });
     var todayEvents = eventsFor(today);
     if (todayEvents.length) bits.push(todayEvents.length + ' cita' + (todayEvents.length > 1 ? 's' : ''));
     return 'Hoy: ' + bits.join(' · ');
@@ -2127,7 +2143,7 @@
       }
 
       if (!(hol && hol.activitiesSuspended)) {
-        activitiesFor(day.key).forEach(function (a) {
+        activitiesFor(day.key, date).forEach(function (a) {
           block.appendChild(resumenActivityLine(day, wk, a.key, a.label, a.time));
         });
       } else if (hol && hol.activitiesSuspended) {
