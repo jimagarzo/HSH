@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Semana en Casa — reglas de seguridad de Firestore
+//
+// Modelo de acceso: igual que el artefacto de Claude actual, "cualquiera con
+// el enlace" puede ver y editar. No hay login de usuarios (ni José, ni
+// Alicia, ni Gael necesitan crear cuenta ni contraseña): la app entera
+// vive en un único documento fijo, y solo ESE documento es accesible.
+//
+// Esto NO es una base de datos abierta al público en general: cualquier
+// otra colección o documento queda bloqueado por defecto (la última regla
+// deniega todo lo demás). Solo alguien que conozca la URL de la app (que
+// incluye la apiKey pública del proyecto, algo normal y no secreto en
+// Firebase) podría, en teoría, adivinar esta misma ruta y leer/escribir
+// ese documento concreto — el mismo nivel de exposición que ya tenía el
+// artefacto compartido por enlace.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Único documento de estado de la app: semanaEnCasa/estado
+    match /semanaEnCasa/estado {
+      allow read, write: if true;
+    }
+
+    // Todo lo demás, denegado explícitamente.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

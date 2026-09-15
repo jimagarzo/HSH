@@ -1,0 +1,2498 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana en Casa</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+  :root {
+    --paper: #F2EFE6;
+    --surface: #FFFFFF;
+    --surface-soft: #FBFAF5;
+    --ink: #262420;
+    --ink-soft: #726C5D;
+    --ink-faint: #948E7C;
+    --line: #DED6C3;
+    --accent: #3B6E63;
+    --accent-strong: #244A41;
+    --accent-soft: #E2EAE5;
+    --warn: #A96A22;
+    --warn-soft: #F1E1C6;
+    --jose: #2E5C8A;
+    --jose-soft: #DEE7F0;
+    --alicia: #A14E27;
+    --alicia-soft: #F1E0D4;
+    --gael: #9C7A16;
+    --gael-soft: #F1E9C9;
+    --abuelos: #5B6B3C;
+    --abuelos-soft: #E6EADA;
+    --holiday: #8A3B5A;
+    --holiday-soft: #F3E0E8;
+    --madrid: #2E6B7A;
+    --madrid-soft: #DEEEF1;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(38,36,32,.05), 0 6px 18px rgba(38,36,32,.06);
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #1C1B17;
+      --surface: #252420;
+      --surface-soft: #2B2A24;
+      --ink: #EEEAE0;
+      --ink-soft: #ACA697;
+      --ink-faint: #837D6C;
+      --line: #3A382F;
+      --accent: #74B7A6;
+      --accent-strong: #9AD2C2;
+      --accent-soft: #223732;
+      --warn: #D89A54;
+      --warn-soft: #3B2C17;
+      --jose: #86B4E0;
+      --jose-soft: #1E2C3A;
+      --alicia: #E2966A;
+      --alicia-soft: #37291D;
+      --gael: #DFC15C;
+      --gael-soft: #352C15;
+      --abuelos: #ABC087;
+      --abuelos-soft: #2A2F1E;
+      --holiday: #E28FB0;
+      --holiday-soft: #3A2430;
+      --madrid: #6FC4D6;
+      --madrid-soft: #1B333A;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #1C1B17;
+    --surface: #252420;
+    --surface-soft: #2B2A24;
+    --ink: #EEEAE0;
+    --ink-soft: #ACA697;
+    --ink-faint: #837D6C;
+    --line: #3A382F;
+    --accent: #74B7A6;
+    --accent-strong: #9AD2C2;
+    --accent-soft: #223732;
+    --warn: #D89A54;
+    --warn-soft: #3B2C17;
+    --jose: #86B4E0;
+    --jose-soft: #1E2C3A;
+    --alicia: #E2966A;
+    --alicia-soft: #37291D;
+    --gael: #DFC15C;
+    --gael-soft: #352C15;
+    --abuelos: #ABC087;
+    --abuelos-soft: #2A2F1E;
+    --holiday: #E28FB0;
+    --holiday-soft: #3A2430;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { background: var(--paper); color: var(--ink); font-family: 'Karla', system-ui, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 20px 96px; }
+
+  /* ---------- app tab bar ---------- */
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: flex; background: var(--surface); border-top: 1px solid var(--line);
+    box-shadow: 0 -2px 12px rgba(38,36,32,.08);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .tabbtn {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    border: none; background: transparent; color: var(--ink-faint);
+    font-weight: 700; font-size: 10.5px; letter-spacing: .01em;
+    padding: 9px 4px 8px;
+  }
+  .tabbtn svg { width: 22px; height: 22px; }
+  .tabbtn.is-active { color: var(--accent); }
+  .section-header { margin-bottom: 16px; }
+  .section-header h1 { font-size: clamp(22px, 4vw, 28px); font-weight: 800; letter-spacing: -0.01em; margin: 0 0 3px; }
+  .section-header p { color: var(--ink-soft); font-size: 13.5px; margin: 0; }
+
+  h1, h2, .day-name, .month-label { font-family: 'Archivo', system-ui, sans-serif; }
+  .mono, time, .tick-label, .activity__time, .month-daynum { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  button { font: inherit; cursor: pointer; }
+
+  /* ---------- header ---------- */
+  .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 22px 4px 18px;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 16px;
+  }
+  .titleblock h1 {
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0 0 4px;
+    text-wrap: balance;
+  }
+  .titleblock .week-range { color: var(--ink-soft); font-size: 14.5px; }
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; }
+  .legend-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 700; padding: 5px 10px 5px 8px;
+    border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+
+  /* ---------- view toggle + week nav ---------- */
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .view-toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .view-btn {
+    border: none; background: transparent; color: var(--ink-soft); font-weight: 700; font-size: 12.5px;
+    padding: 7px 16px; border-radius: 999px;
+  }
+  .view-btn.is-active { background: var(--accent); color: var(--paper); }
+
+  .week-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .navbtn {
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+    width: 32px; height: 32px; border-radius: 9px; font-size: 14px; line-height: 1;
+  }
+  .navbtn:hover { background: var(--surface-soft); }
+  .navbtn--text { width: auto; padding: 0 12px; font-size: 12.5px; font-weight: 700; }
+  .week-jump {
+    font: inherit; font-size: 12.5px; color: var(--ink-soft); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px;
+  }
+
+  /* ---------- settings cards ---------- */
+  .config-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 16px;
+  }
+  .config-card__title { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 3px; }
+  .config-card__hint { font-size: 12px; color: var(--ink-faint); margin: 0 0 14px; }
+  .activity-config { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .activity-config:first-of-type { border-top: none; padding-top: 0; }
+  .activity-config__name { font-weight: 700; font-size: 13.5px; min-width: 84px; }
+  .daypicker { display: flex; gap: 5px; }
+  .daybtn {
+    width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--surface-soft); color: var(--ink-soft); font-weight: 700; font-size: 12px;
+  }
+  .daybtn.is-active { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .activity-config__time { display: flex; align-items: center; gap: 6px; }
+  .activity-config__time input { width: 132px; padding: 7px 6px; }
+  .default-pickup-day { padding: 10px 0; border-top: 1px solid var(--line); }
+  .default-pickup-day:first-of-type { border-top: none; padding-top: 0; }
+  .default-pickup-day__name { font-weight: 700; font-size: 13.5px; margin-bottom: 8px; }
+  .default-pickup-items { display: flex; flex-direction: column; gap: 8px; }
+
+  select, input[type="text"], input[type="time"], input[type="date"], textarea {
+    font: inherit; color: var(--ink); background: var(--surface-soft);
+    border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px;
+  }
+  select:focus, input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .toggle { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; cursor: pointer; user-select: none; }
+  .toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+  .travel-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+  .permission-note { font-size: 12.5px; color: var(--ink-faint); margin: 4px 0 20px 4px; }
+
+  /* ---------- weekly summary ---------- */
+  .summary-wrap { margin-bottom: 20px; }
+  .summary-title { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 8px 4px; }
+  .summary-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .summary-scroll { overflow-x: auto; }
+  .summary-table { border-collapse: collapse; width: 100%; min-width: 660px; }
+  .summary-table th, .summary-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; font-size: 12.5px; overflow: hidden; }
+  .summary-table tbody tr:last-child th, .summary-table tbody tr:last-child td { border-bottom: none; }
+  .summary-table thead th { font-size: 11px; color: var(--ink-soft); font-weight: 700; border-bottom: 2px solid var(--line); background: var(--surface-soft); padding-top: 10px; padding-bottom: 10px; }
+  .summary-table tbody th.summary-rowlabel { font-weight: 700; font-size: 11.5px; color: var(--ink-soft); background: var(--surface); white-space: nowrap; }
+  .summary-table th:first-child, .summary-table td:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; box-shadow: 1px 0 0 var(--line); }
+  .summary-table thead th:first-child { background: var(--surface-soft); z-index: 2; }
+  .summary-th { min-width: 74px; }
+  .summary-th.is-today, td.summary-cell.is-today { background: var(--accent-soft); }
+  .summary-th.is-holiday { background: var(--holiday-soft); }
+  .summary-th .summary-day { display: block; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: .03em; }
+  .summary-th .summary-date { display: block; font-size: 10.5px; color: var(--ink-faint); font-weight: 500; }
+  .summary-dash { color: var(--ink-faint); }
+  .summary-acts { display: flex; flex-direction: column; gap: 3px; }
+  .summary-act { display: flex; gap: 5px; align-items: center; white-space: nowrap; }
+  .summary-act-name { font-weight: 700; }
+  .summary-act-time { font-size: 10.5px; color: var(--ink-soft); }
+  .summary-pending { color: var(--warn); font-weight: 700; font-size: 11px; }
+  .summary-tag { font-size: 11.5px; font-weight: 700; color: var(--ink-faint); }
+  .summary-tag--on { color: var(--jose); }
+  .summary-holiday-tag { font-size: 11px; font-weight: 700; color: var(--holiday); }
+  .summary-madrid-tag { font-size: 11px; font-weight: 700; color: var(--madrid); }
+
+  /* ---------- day grid ---------- */
+  .day-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(272px, 1fr)); gap: 16px; }
+  .day-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+  .day-card.is-today { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow); }
+  .day-card__head { display: flex; align-items: baseline; justify-content: space-between; }
+  .madrid-note {
+    font-size: 11.5px; font-weight: 700; color: var(--madrid); background: var(--madrid-soft);
+    border-radius: 8px; padding: 5px 9px; display: inline-block; width: fit-content;
+  }
+  .vacation-note {
+    font-size: 11.5px; font-weight: 700; color: var(--alicia); background: var(--alicia-soft);
+    border-radius: 8px; padding: 5px 9px; display: inline-block; width: fit-content;
+  }
+  .trip-note {
+    font-size: 11.5px; font-weight: 700; color: var(--jose); background: var(--jose-soft);
+    border-radius: 8px; padding: 5px 9px; display: inline-block; width: fit-content;
+  }
+  .day-name { font-size: 18px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+  .day-date { color: var(--ink-soft); font-size: 13px; }
+  .badge-today { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--accent); color: var(--paper); padding: 3px 8px; border-radius: 999px; }
+
+  .timeline { display: flex; flex-direction: column; gap: 5px; }
+  .tl-ticks { position: relative; height: 14px; margin-left: 46px; }
+  .tick-label { position: absolute; top: 0; transform: translateX(-50%); font-size: 10px; color: var(--ink-faint); }
+  .tl-row { display: flex; align-items: center; gap: 8px; }
+  .tl-label { width: 38px; flex: none; font-size: 11px; font-weight: 700; color: var(--ink-soft); }
+  .tl-track { position: relative; flex: 1; height: 16px; background: var(--surface-soft); border-radius: 5px; border: 1px solid var(--line); overflow: hidden; }
+  .tl-gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); opacity: .8; }
+  .tl-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; }
+  .tl-bar--jose { background: var(--jose); }
+  .tl-bar--alicia { background: var(--alicia); }
+  .tl-bar--gael { background: var(--gael); }
+
+  .weekend-note, .holiday-note {
+    font-size: 13px; color: var(--ink-soft); background: var(--surface-soft);
+    border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px;
+  }
+  .holiday-note { background: var(--holiday-soft); color: var(--holiday); border-style: solid; border-color: transparent; font-weight: 600; }
+
+  .activities { display: flex; flex-direction: column; gap: 8px; }
+  .activity { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .activity--holiday { background: var(--holiday-soft); }
+  .activity--holiday .activity__label { color: var(--holiday); }
+  .activity__time { font-size: 12px; color: var(--ink-soft); flex: none; min-width: 92px; }
+  .activity__label { font-weight: 700; font-size: 13.5px; flex: 1 1 auto; min-width: 90px; }
+  .activity__who { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-soft); }
+  .activity__who select { font-size: 12.5px; padding: 5px 7px; }
+  .activity__whos { display: flex; gap: 12px; flex-wrap: wrap; width: 100%; }
+  .uniform-tag { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; flex: none; }
+  .uniform-tag--chandal { background: var(--accent-soft); color: var(--accent-strong); }
+  .uniform-tag--uniforme { background: var(--madrid-soft); color: var(--madrid); }
+
+  .who-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+  .who-pill--jose { background: var(--jose-soft); color: var(--jose); }
+  .who-pill--alicia { background: var(--alicia-soft); color: var(--alicia); }
+  .who-pill--gael { background: var(--gael-soft); color: var(--gael); }
+  .who-pill--abuelos { background: var(--abuelos-soft); color: var(--abuelos); }
+  .summary-note-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+  .notes-label { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); }
+  textarea.day-notes { width: 100%; min-height: 56px; resize: vertical; font-size: 13px; line-height: 1.4; }
+  textarea.week-notes { width: 100%; min-height: 70px; resize: vertical; font-size: 13.5px; line-height: 1.45; }
+
+  /* ---------- month view ---------- */
+  .month-nav { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .month-label { font-size: 18px; font-weight: 800; flex: 1; text-transform: capitalize; }
+  .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
+  .month-dow { font-size: 11px; font-weight: 700; color: var(--ink-faint); text-align: center; padding-bottom: 4px; text-transform: uppercase; }
+  .month-cell {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-height: 64px;
+    padding: 6px; display: flex; flex-direction: column; gap: 3px;
+    min-width: 0; overflow: hidden;
+  }
+  .month-cell.is-outside { opacity: .35; }
+  .month-cell.is-today { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .month-cell.is-holiday { background: var(--holiday-soft); }
+  .month-cell.has-madrid { box-shadow: inset 3px 0 0 var(--madrid); }
+  .month-cell.is-today.has-madrid { box-shadow: 0 0 0 2px var(--accent-soft), inset 3px 0 0 var(--madrid); }
+  .month-cell.has-vacation { box-shadow: inset -3px 0 0 var(--alicia); }
+  .month-cell.has-madrid.has-vacation { box-shadow: inset 3px 0 0 var(--madrid), inset -3px 0 0 var(--alicia); }
+  .month-cell.is-today.has-vacation { box-shadow: 0 0 0 2px var(--accent-soft), inset -3px 0 0 var(--alicia); }
+  .month-cell.is-today.has-madrid.has-vacation { box-shadow: 0 0 0 2px var(--accent-soft), inset 3px 0 0 var(--madrid), inset -3px 0 0 var(--alicia); }
+  .month-cell.has-trip { box-shadow: inset 0 -3px 0 var(--jose); }
+  .month-cell.is-today.has-trip { box-shadow: 0 0 0 2px var(--accent-soft), inset 0 -3px 0 var(--jose); }
+  .month-daynum { font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+  .month-holiday-label, .month-madrid-label, .month-vacation-label, .month-trip-label, .month-event-label, .month-plan-label {
+    font-size: 10px; font-weight: 700; line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  .month-holiday-label { color: var(--holiday); }
+  .month-madrid-label { color: var(--madrid); }
+  .month-vacation-label { color: var(--alicia); }
+  .month-trip-label { color: var(--jose); }
+  .month-event-label { color: var(--accent-strong); }
+  .month-plan-label { color: var(--warn); }
+  .month-more-label { font-size: 9.5px; font-weight: 700; color: var(--ink-faint); }
+  .month-legend { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
+  .legend-swatch { width: 12px; height: 12px; border-radius: 4px; }
+  .legend-swatch--holiday { background: var(--holiday-soft); border: 1px solid var(--holiday); }
+  .legend-swatch--madrid { background: var(--madrid-soft); border: 1px solid var(--madrid); }
+  .legend-swatch--vacation { background: var(--alicia-soft); border: 1px solid var(--alicia); }
+  .legend-swatch--trip { background: var(--jose-soft); border: 1px solid var(--jose); }
+  .month-source { font-size: 11.5px; color: var(--ink-faint); line-height: 1.5; }
+
+  /* ---------- toast ---------- */
+  #toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 12px);
+    background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 600;
+    padding: 9px 16px; border-radius: 999px; box-shadow: var(--shadow);
+    opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+    z-index: 50;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #toast.error { background: var(--warn); color: #2a1c08; }
+
+  /* ---------- shopping list ---------- */
+  .shop-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .shop-toolbar input[type="text"] { flex: 1; min-width: 160px; }
+  .shop-category-group { margin-bottom: 18px; }
+  .shop-category-title { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 8px 2px; }
+  .shop-item {
+    display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 12px; margin-bottom: 6px;
+  }
+  .shop-item.is-done { opacity: .55; }
+  .shop-item.is-done .shop-item__name { text-decoration: line-through; }
+  .shop-item__name { flex: 1; font-size: 14px; }
+  .shop-item__del { border: none; background: transparent; color: var(--ink-faint); font-size: 17px; line-height: 1; padding: 4px 6px; }
+  .shop-item__del:hover { color: var(--warn); }
+  .check18 { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+  .empty-note { color: var(--ink-faint); font-size: 13.5px; padding: 18px 4px; text-align: center; }
+  .shop-footer { display: flex; justify-content: flex-end; margin-top: 4px; }
+  .btn-secondary {
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink-soft);
+    font-weight: 700; font-size: 12.5px; padding: 8px 14px; border-radius: 9px;
+  }
+  .btn-secondary:hover { background: var(--surface-soft); }
+  .btn-primary {
+    background: var(--accent); border: 1px solid var(--accent); color: var(--paper);
+    font-weight: 700; font-size: 13px; padding: 9px 16px; border-radius: 9px;
+  }
+
+  /* ---------- decor / casa nueva ---------- */
+  .add-room-row { display: flex; gap: 8px; margin-bottom: 18px; }
+  .add-room-row input[type="text"] { flex: 1; }
+  .room-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 16px; }
+  .room-card__head { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .room-name-input {
+    font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 800; color: var(--ink);
+    border: 1px solid transparent; background: transparent; padding: 5px 6px; border-radius: 7px; flex: 1;
+  }
+  .room-name-input:hover { border-color: var(--line); }
+  .room-name-input:focus { outline: none; border-color: var(--accent); background: var(--surface-soft); }
+  .room-del { border: none; background: transparent; color: var(--ink-faint); font-size: 17px; padding: 4px 6px; }
+  .room-del:hover { color: var(--warn); }
+  .decor-item {
+    display: flex; align-items: center; gap: 10px; background: var(--surface-soft); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; flex-wrap: wrap;
+  }
+  .decor-item.is-done { opacity: .5; }
+  .decor-item.is-done .decor-item__name { text-decoration: line-through; }
+  .decor-item__name { flex: 1 1 auto; font-size: 13.5px; font-weight: 600; min-width: 100px; }
+  .priority-tag { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .priority-tag--urgente { background: var(--warn-soft); color: var(--warn); }
+  .priority-tag--pronto { background: var(--accent-soft); color: var(--accent-strong); }
+  .priority-tag--cuando-se-pueda { background: var(--surface); color: var(--ink-faint); border: 1px solid var(--line); }
+  .decor-add-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .decor-add-row input[type="text"] { flex: 1; min-width: 120px; }
+  .decor-item-wrap { margin-bottom: 6px; }
+  .decor-item-wrap .decor-item { margin-bottom: 0; border-radius: 10px; cursor: pointer; }
+  .decor-item-wrap.is-expanded .decor-item { border-radius: 10px 10px 0 0; }
+  .decor-item__links-badge { flex: none; font-size: 10.5px; font-weight: 600; color: var(--ink-faint); white-space: nowrap; }
+  .decor-item__chevron { flex: none; color: var(--ink-faint); font-size: 13px; transition: transform .15s ease; }
+  .decor-links { background: var(--surface); border: 1px solid var(--line); border-top: none; border-radius: 0 0 10px 10px; padding: 6px 10px 8px; }
+  .decor-link-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); }
+  .decor-link-row:first-child { border-top: none; }
+  .decor-link-row a { flex: 1 1 auto; font-size: 12px; color: var(--accent-strong); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .decor-link-row a:hover { text-decoration: underline; }
+  .decor-link-del { border: none; background: transparent; color: var(--ink-faint); font-size: 15px; padding: 2px 4px; flex: none; }
+  .decor-link-del:hover { color: var(--warn); }
+  .decor-link-add { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; }
+  .decor-link-add input { flex: 1 1 auto; min-width: 120px; font-size: 12px; padding: 6px 8px; }
+  .decor-link-add button { font-size: 11.5px; padding: 6px 10px; white-space: nowrap; }
+
+  /* ---------- inicio / home ---------- */
+  .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .home-card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 18px; cursor: pointer;
+  }
+  .home-card:hover { border-color: var(--accent); }
+  .home-card__icon { width: 34px; height: 34px; color: var(--accent); }
+  .home-card__title { font-family: 'Archivo', sans-serif; font-size: 16.5px; font-weight: 800; }
+  .home-card__stat { font-size: 13px; color: var(--ink-soft); line-height: 1.4; }
+
+  /* ---------- events / citas ---------- */
+  .events-list { display: flex; flex-direction: column; gap: 6px; }
+  .event-row {
+    display: flex; align-items: center; gap: 8px; background: var(--accent-soft); border: 1px solid var(--line);
+    border-radius: 10px; padding: 7px 10px;
+  }
+  .event-row__time { font-size: 12px; font-weight: 700; color: var(--accent-strong); flex: none; min-width: 42px; }
+  .event-row__title { flex: 1; font-size: 13.5px; font-weight: 600; }
+  .event-row__del { border: none; background: transparent; color: var(--ink-faint); font-size: 16px; padding: 2px 5px; }
+  .event-row__del:hover { color: var(--warn); }
+  .event-row--plan { background: var(--warn-soft); }
+  .event-row--plan .event-row__time { color: var(--warn); }
+  .summary-event { display: block; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .summary-event--plan { color: var(--warn); }
+
+  /* ---------- agenda (resumen de citas y planes) ---------- */
+  .agenda-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 16px; }
+  .agenda-card__title { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 10px; }
+  .agenda-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .agenda-row:first-child { border-top: none; padding-top: 0; }
+  .agenda-row__date { font-size: 11px; font-weight: 700; color: var(--ink-soft); min-width: 52px; }
+  .agenda-row__time { font-size: 11.5px; color: var(--accent-strong); font-weight: 700; min-width: 40px; }
+  .agenda-row--plan .agenda-row__time { color: var(--warn); }
+  .agenda-row__tag { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); flex: none; }
+  .agenda-row--plan .agenda-row__tag { background: var(--warn-soft); color: var(--warn); }
+  .agenda-row__title { flex: 1 1 auto; font-size: 13.5px; font-weight: 600; min-width: 120px; }
+  .agenda-row__del { border: none; background: transparent; color: var(--ink-faint); font-size: 16px; padding: 2px 6px; }
+  .agenda-row__del:hover { color: var(--warn); }
+
+  /* ---------- quick add: FAB + modal ---------- */
+  .fab {
+    position: fixed; right: 18px; bottom: 76px; z-index: 41;
+    width: 56px; height: 56px; border-radius: 50%; border: none;
+    background: var(--accent); color: var(--paper); box-shadow: var(--shadow);
+    font-size: 30px; line-height: 1; display: flex; align-items: center; justify-content: center;
+  }
+  .fab:hover { background: var(--accent-strong); }
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 60; background: rgba(20,18,14,.45);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .modal-sheet {
+    background: var(--surface); border-radius: 18px 18px 0 0; padding: 18px 20px calc(20px + env(safe-area-inset-bottom, 0));
+    width: 100%; max-width: 480px; max-height: 82vh; overflow-y: auto;
+  }
+  @media (min-width: 560px) {
+    .modal-overlay { align-items: center; }
+    .modal-sheet { border-radius: 18px; max-height: 80vh; }
+  }
+  .modal-title { font-family: 'Archivo', sans-serif; font-size: 17px; font-weight: 800; margin: 0 0 14px; }
+  .add-option {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    background: var(--surface-soft); border: 1px solid var(--line); border-radius: 12px;
+    padding: 13px 14px; margin-bottom: 8px; font-size: 14.5px; font-weight: 700;
+  }
+  .add-option:hover { border-color: var(--accent); }
+  .add-option svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
+  .modal-back { border: none; background: transparent; color: var(--ink-soft); font-weight: 700; font-size: 13px; padding: 6px 0; margin-bottom: 10px; }
+  .modal-field { margin-bottom: 12px; }
+  .modal-field label { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 5px; }
+  .modal-field input, .modal-field select, .modal-field textarea { width: 100%; }
+  .modal-daypick { display: flex; gap: 8px; }
+  .modal-daypick button { flex: 1; padding: 9px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink-soft); font-weight: 700; font-size: 13px; }
+  .modal-daypick button.is-active { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .modal-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+
+  /* ---------- resumen semanal (informe) ---------- */
+  .modal-sheet--resumen { max-width: 640px; max-height: 88vh; }
+  .resumen-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .resumen-head .modal-title { margin: 0; }
+  .resumen-close { border: none; background: transparent; color: var(--ink-faint); font-size: 26px; line-height: 1; padding: 0 4px; }
+  .resumen-close:hover { color: var(--warn); }
+  .resumen-nav { margin-bottom: 10px; }
+  .resumen-range { color: var(--ink-soft); font-size: 13px; font-weight: 700; margin-bottom: 14px; }
+  .resumen-weeknotes { background: var(--accent-soft); color: var(--accent-strong); border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 600; margin-bottom: 16px; white-space: pre-wrap; }
+  .resumen-day { border-top: 1px solid var(--line); padding: 14px 0; }
+  .resumen-day:first-of-type { border-top: none; padding-top: 0; }
+  .resumen-day.is-today { background: var(--accent-soft); margin: 0 -20px; padding: 14px 20px; border-top-color: transparent; }
+  .resumen-day__head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .resumen-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 13px; margin-bottom: 6px; }
+  .resumen-line__label { font-weight: 700; color: var(--ink-faint); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; min-width: 62px; }
+  .resumen-line__value { flex: 1 1 auto; }
+  .resumen-activity { font-size: 13px; margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .resumen-activity__name { font-weight: 700; }
+  .resumen-activity__who { color: var(--ink-soft); display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 12px; }
+  .resumen-inline { display: inline-flex; align-items: center; gap: 8px; }
+  .resumen-events { display: flex; flex-direction: column; gap: 3px; }
+  .resumen-notes-text { white-space: pre-wrap; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 480px) {
+    .wrap { padding: 16px 12px 88px; }
+    .activity-config__name { min-width: 100%; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <section id="sectionInicio" class="app-section">
+    <header class="section-header">
+      <h1>Semana en casa</h1>
+      <p>Toca una sección para entrar, o usa el botón + para añadir algo rápido.</p>
+    </header>
+    <div class="home-grid" id="homeGrid"></div>
+  </section>
+
+  <section id="sectionCalendario" class="app-section" hidden="">
+  <header class="page-header">
+    <div class="titleblock">
+      <h1>Semana en casa</h1>
+      <div class="week-range" id="weekRange">—</div>
+    </div>
+    <div class="legend">
+      <span class="legend-chip"><span class="legend-dot" style="background:var(--jose)"></span>José</span>
+      <span class="legend-chip"><span class="legend-dot" style="background:var(--alicia)"></span>Alicia</span>
+      <span class="legend-chip"><span class="legend-dot" style="background:var(--gael)"></span>Gael</span>
+      <span class="legend-chip"><span class="legend-dot" style="background:var(--abuelos)"></span>Abuelos</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="view-toggle">
+      <button type="button" class="view-btn is-active" id="viewWeekBtn" data-view="week">Semana</button>
+      <button type="button" class="view-btn" id="viewMonthBtn" data-view="month">Mes</button>
+    </div>
+    <div class="week-nav" id="weekNav">
+      <button type="button" class="navbtn" id="weekPrev" aria-label="Semana anterior">‹</button>
+      <button type="button" class="navbtn navbtn--text" id="weekToday">Hoy</button>
+      <button type="button" class="navbtn" id="weekNext" aria-label="Semana siguiente">›</button>
+      <input type="date" class="week-jump" id="weekJump" aria-label="Ir a la semana de esta fecha">
+    </div>
+  </div>
+
+  <section id="weekView">
+    <div class="summary-wrap">
+      <p class="summary-title">Resumen de la semana</p>
+      <div class="summary-card">
+        <div class="summary-scroll">
+          <table class="summary-table" id="summaryTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="agenda-card" id="weekAgendaCard">
+      <p class="agenda-card__title">Citas y planes de la semana</p>
+      <div id="weekAgendaList"></div>
+    </div>
+
+    <div class="config-card">
+      <p class="config-card__title">Notas y tareas de la semana</p>
+      <p class="config-card__hint">Cosas que añadir o resolver esta semana (recados, compras, tareas sueltas…).</p>
+      <textarea class="week-notes editable" id="weekNotesInput" placeholder="Escribe aquí…"></textarea>
+    </div>
+
+    <div class="config-card">
+      <p class="config-card__title">Actividades extraescolares</p>
+      <p class="config-card__hint">Días y horario de cada actividad. Los cambios aquí aplican a todas las semanas.</p>
+      <div id="activitiesConfig"></div>
+    </div>
+
+    <div class="config-card">
+      <p class="config-card__title">Valores por defecto de recogidas</p>
+      <p class="config-card__hint">Quién lleva y quién recoge cada día por defecto. Cada semana nueva empieza con estos valores; solo tienes que tocar lo que cambie esa semana en concreto.</p>
+      <div id="pickupDefaultsConfig"></div>
+    </div>
+
+    <div class="config-card">
+      <p class="config-card__title">Ajustes de esta semana</p>
+      <p class="config-card__hint">Viaje extra de José a Madrid (martes y jueves ya son fijos) y vacaciones. Solo afecta a la semana que estás viendo.</p>
+      <div class="travel-row">
+        <label class="toggle"><input type="checkbox" class="editable" id="travelLunes"> Lunes</label>
+        <label class="toggle"><input type="checkbox" class="editable" id="travelMiercoles"> Miércoles</label>
+        <label class="toggle"><input type="checkbox" class="editable" id="vacationAlicia"> Alicia de vacaciones</label>
+      </div>
+    </div>
+
+    <p class="permission-note" id="permissionNote">Cualquiera con este enlace puede ver y editar el panel. Los cambios se guardan para todos al momento.</p>
+
+    <div class="day-grid" id="dayGrid"></div>
+  </section>
+
+  <section id="monthView" hidden="">
+    <div class="month-nav">
+      <button type="button" class="navbtn" id="monthPrev" aria-label="Mes anterior">‹</button>
+      <div class="month-label" id="monthLabel">—</div>
+      <button type="button" class="navbtn" id="monthNext" aria-label="Mes siguiente">›</button>
+      <button type="button" class="navbtn navbtn--text" id="monthToday">Hoy</button>
+    </div>
+    <div class="month-grid" id="monthGrid"></div>
+    <div class="month-legend">
+      <span><span class="legend-swatch legend-swatch--holiday"></span> Festivo o vacaciones escolares (Zamora)</span>
+      <span><span class="legend-swatch legend-swatch--madrid"></span> Festivo laboral en Madrid</span>
+      <span><span class="legend-swatch legend-swatch--vacation"></span> Vacaciones de Alicia</span>
+      <span><span class="legend-swatch legend-swatch--trip"></span> Viaje de José</span>
+    </div>
+    <div class="agenda-card">
+      <p class="agenda-card__title">Citas y planes del mes</p>
+      <div id="monthAgendaList"></div>
+    </div>
+    <p class="month-source">Calendario escolar curso 2026–2027 (Castilla y León / Zamora capital) y calendario laboral de Madrid capital (2025–2026), a partir de fuentes públicas. Confirma con el centro de Gael los días no lectivos propios del colegio.</p>
+  </section>
+  </section>
+
+  <section id="sectionCompra" class="app-section" hidden="">
+    <header class="section-header">
+      <h1>Lista de la compra</h1>
+      <p>Compartida — cualquiera puede añadir, marcar o borrar productos.</p>
+    </header>
+    <div class="shop-toolbar">
+      <input type="text" id="shopItemInput" placeholder="Añadir producto…">
+      <select id="shopCategorySelect"></select>
+      <button type="button" class="btn-primary" id="shopAddBtn">Añadir</button>
+    </div>
+    <div id="shopList"></div>
+    <div class="shop-footer">
+      <button type="button" class="btn-secondary" id="shopClearDoneBtn">Vaciar comprados</button>
+    </div>
+  </section>
+
+  <section id="sectionCasa" class="app-section" hidden="">
+    <header class="section-header">
+      <h1>Casa nueva</h1>
+      <p>Cosas por comprar para decorar, organizadas por estancia y prioridad.</p>
+    </header>
+    <div class="add-room-row">
+      <input type="text" id="roomNameInput" placeholder="Añadir estancia (ej. Despacho)…">
+      <button type="button" class="btn-primary" id="roomAddBtn">Añadir estancia</button>
+    </div>
+    <div id="roomList"></div>
+  </section>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button type="button" class="tabbtn is-active" id="tabInicio" data-tab="inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+    Inicio
+  </button>
+  <button type="button" class="tabbtn" id="tabCalendario" data-tab="calendario">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+    Calendario
+  </button>
+  <button type="button" class="tabbtn" id="tabCompra" data-tab="compra">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+    Compra
+  </button>
+  <button type="button" class="tabbtn" id="tabCasa" data-tab="casa">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5l9-7 9 7V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path><polyline points="9 21 9 12 15 12 15 21"></polyline></svg>
+    Casa nueva
+  </button>
+</nav>
+
+<button type="button" class="fab" id="fabAddBtn" aria-label="Añadir">+</button>
+
+<div class="modal-overlay" id="addModalOverlay" hidden="">
+  <div class="modal-sheet" id="addModalSheet"></div>
+</div>
+
+<div class="modal-overlay" id="resumenModalOverlay" hidden="">
+  <div class="modal-sheet modal-sheet--resumen" id="resumenModalSheet"></div>
+</div>
+
+<div id="toast"></div>
+
+<script id="state-data" type="application/json">{"config":{"natacion":{"days":["martes","jueves"],"start":"17:30","end":"18:15"},"ingles":{"days":["martes","jueves"],"start":"16:00","end":"17:00"},"baloncesto":{"days":["lunes","miercoles"],"start":"16:00","end":"17:00"},"defaultDropoffs":{"lunes":{"colegio":"José","baloncesto":"José"},"martes":{"colegio":"Pepe y Ami Tere"},"miercoles":{},"jueves":{},"viernes":{}},"defaultPickups":{"lunes":{"colegio":"Amparo","baloncesto":"Alicia"},"martes":{"colegio":"Pepe y Ami Tere"},"miercoles":{},"jueves":{},"viernes":{}}},"weeks":{"2026-09-07":{"travel":{"lunes":false,"miercoles":false},"dropoffs":{"lunes":{"colegio":"José","natacion":""},"martes":{"colegio":"","ingles":""},"miercoles":{"colegio":"","natacion":""},"jueves":{"colegio":"","ingles":""},"viernes":{"colegio":""}},"pickups":{"lunes":{"colegio":"Amparo","natacion":""},"martes":{"colegio":"","ingles":""},"miercoles":{"colegio":"","natacion":""},"jueves":{"colegio":"","ingles":""},"viernes":{"colegio":""}},"notes":{"lunes":"","martes":"","miercoles":"","jueves":"","viernes":"","sabado":"Concierto Tikiti","domingo":""},"weekNotes":"","vacations":{"alicia":false}},"2026-09-14":{"travel":{"lunes":false,"miercoles":false},"pickups":{},"dropoffs":{},"notes":{"lunes":"Traer: Lengua Castellana (libro 1º trimestre), Matemáticas (libro 1º trimestre) y Cuadernillo de Matemáticas (1º trimestre)","martes":"Traer: C. Naturales","miercoles":"Traer: C. Sociales\nLlevar libro de plástica","jueves":"Traer: Lectura Eficaz y el librito de lectura del mismo título\nLlevar libro de música","viernes":"Traer: Religión católica","sabado":"","domingo":""},"weekNotes":"Los libros de lectura de El Barco de Vapor se dejan para más adelante; de momento no hace falta traerlos.","vacations":{"alicia":false}},"2026-11-16":{"travel":{"lunes":false,"miercoles":false},"pickups":{},"dropoffs":{},"notes":{"lunes":"","martes":"","miercoles":"","jueves":"","viernes":"","sabado":"","domingo":""},"weekNotes":"Esta semana es la Noche Blanca en Zamora","vacations":{"alicia":true}}},"shopping":{"items":[{"id":"imtv7ebcp7wr9q","name":"Melocotones","category":"Frutería y verdura","done":false}]},"decor":{"rooms":[{"id":"salon","name":"Salón"},{"id":"cocina","name":"Cocina"},{"id":"dormitorio-principal","name":"Dormitorio principal"},{"id":"habitacion-gael","name":"Habitación de Gael"},{"id":"bano","name":"Baño"},{"id":"recibidor","name":"Recibidor / Entrada"},{"id":"terraza","name":"Terraza / Exterior"},{"id":"imtvrrmsbh1pqb","name":"Habitación Arriba"}],"items":[{"id":"imtvrhfizqxv0u","roomId":"salon","name":"Mueble Salón USM","priority":"urgente","done":false},{"id":"imtvriaywy3xuz","roomId":"salon","name":"Alfombra","priority":"pronto","done":false},{"id":"imtvrjvo12v8ua","roomId":"habitacion-gael","name":"Silla Estudio","priority":"urgente","done":false,"links":[{"id":"imtyl3316lbzou","url":"https://www.zarahome.com/es/silla-escritorio-infantil-ruedas-piping-l41684073?pelement=513395940&colorId=999&utm_source=google&utm_medium=cpc&utm_campaign=ZH_PER_AO_GADS_ES_SHOPPING_BRAND_MIX_LIVINGROOM&gad_source=1&gad_campaignid=19407113718&gbraid=0AAAAADgqAbVci1IDu14YhNEJ9oyFNj5J0&gclid=Cj0KCQjw8JPVBhD-ARIsAO691sGdtve2fnZs46H7yFa-HTKcl1Z19P_vSE2K2LDtU0e9T0sDqj3AE9oaArwPEALw_wcB"},{"id":"imtyl8n18w96dd","url":"https://www.zarahome.com/es/silla-escritorio-infantil-ruedas-metal-l42698073?lk=true&pelement=507789920&colorId=305"}]},{"id":"imtvrkg1ck48p8","roomId":"habitacion-gael","name":"Mesa Escritorio","priority":"urgente","done":false,"links":[{"id":"imtyl1z52enivf","url":"https://topmueble.com/escritorios/2574-9030-escritorio-con-cajones-gabriella.html?gad_source=1&gad_campaignid=22509976683&gbraid=0AAAAADGbq1w1cnytz7TLIAWNC7CyInS49&gclid=Cj0KCQjw8JPVBhD-ARIsAO691sGFUh_8IHrsPqIyjk_2QEPLjnI7f0hPY99sGcyVCTgUod_pOu7jjcQaAm5fEALw_wcB#/306-color-blanco_naranja"},{"id":"imtyl83yjy86tm","url":"https://www.zarahome.com/es/escritorio-infantil-madera-l42630072"},{"id":"imtylcxn8kp2x6","url":"https://www.ikea.com/es/es/p/relatera-escritorio-blanco-s29552864/"},{"id":"imtzzxir2u7q0k","url":"https://www.laredoute.es/ppdp/prod-351052841.aspx?dim1=1&dim2=1&aw_affid=323889&cod=AFF00082042ES&affid=323889&idname=Cj0KCQjwk5nVBhDiARIsAHNGqadI2X2rWc9SflORD8vdDqpqCgbjzRD6iRgBLg_r3wAgFUilg5AG5SoaAlbYEALw_wcB&awc=10497_1789314931_e01608cd939f227c76eda4494952360a&_branch_referrer=H4sIAAAAAAAAA5VSW2%2BbMBT%2BNeRtxNhAYBKaCISsardpQbu%2BWAfbgBMHO4aUrg%2F97TNttYdpL5N8Offv8znup8mMb9drZX0wxldyOK13aflzKB70NDXvPBwSkwGFWQ6r5aBnYVkPw0QlzwIUppvVE3A6imcDWj0xOBuQ3ZDVvTZg5aPwMCrq2nmUZKc%2FaTTYJCkJQrepQEGMEsZTkrYYb9gmFhzCMA3TCJMYgcu1AiZ5L15BRsH0wMH%2BoubaKDn2wma3UozGan5lk0P0MN5r3akFfWFi5NA5cbLQtpI57z%2BLLOUJJkmSrtzLW1CqAcf5alXWL53ySO7hyq15nn0FVnB9nYQvRmcyhpvlchTekChAEU7CwIfRPHik4vIceKQMPBw7Eb%2BKMNOFDnfqC6qzMb2oeVUhhBKMQryrl8i%2FwyQf4CycpTii2%2BLzcT5Fw9dtX8r8cDPm7z%2FuL8Bv8Hdsv7G0btWnQ5nc8%2FJiLkXXHB8PZSwP3fauo5bMeVd9kaqL8n1Ua8hV82OX3810Zttnimwh%2B%2F8Ts6IV1rqu08bqeXQD%2BqAb%2BTIPaN3H%2BA3T%2FC0cewIAAA%3D%3D&%243p=a_awin&awin_merchant_id=10497&~ad_set_id=0&~campaign=Shoparize%20CSS&~click_id=10497_1789314931_e01608cd939f227c76eda4494952360a&~creative_id=0&~secondary_publisher=Kiesproduct%20%22Google%20Shopping%20traffic%22&~secondary_publisher_id=323889&_branch_match_id=1627711677641940298"},{"id":"imu002bz0t92fh","url":"https://premiumxl.es/collections/escritorios-infantiles/products/escritorio-infantil-ajustable-en-altura-ringe-pro-tec"},{"id":"imu1peaznetxsg","url":"https://kenayhome.com/es/17314-dalia-escritorio-natural-patas-blancas-infantil.html"},{"id":"imu1pwqmvhjn06","url":"https://kenayhome.com/es/17316-dalia-escritorio-topo-infantil.html"}]},{"id":"imtvrky9t5f6f3","roomId":"habitacion-gael","name":"Alfombra","priority":"pronto","done":false},{"id":"imtvrn8hg2g4gd","roomId":"salon","name":"Cambiar halógenos","priority":"urgente","done":false},{"id":"imtvrolmuhc602","roomId":"recibidor","name":"Mueble Recibidor","priority":"cuando-se-pueda","done":false},{"id":"imtvrq8eyy5rf8","roomId":"recibidor","name":"Lámpara Escalera","priority":"urgente","done":false},{"id":"imtvrrd9r0lc8t","roomId":"dormitorio-principal","name":"Cortinas / Estores","priority":"urgente","done":false},{"id":"imtvs20ukzmiwd","roomId":"dormitorio-principal","name":"Lámpara","priority":"cuando-se-pueda","done":false}]},"events":[{"id":"imtv2jd3zzg1yz","date":"2026-09-11","time":"","title":"Concierto Salamanca La Plazuela","type":"plan"},{"id":"imtv92oh23ayhk","date":"2026-10-01","time":"","title":"Piscina Gael. 17,30h","type":"plan"}]}</script>
+
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
+  import { getFirestore, doc, onSnapshot, setDoc, enableIndexedDbPersistence } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+
+  // Rellenar con la configuracion copiada de Firebase Console (Configuracion del
+  // proyecto -> Tus apps -> app web). Estos valores identifican el proyecto,
+  // no son secretos: la proteccion real la dan las reglas de seguridad de Firestore.
+  var firebaseConfig = {
+    apiKey: "PENDIENTE",
+    authDomain: "PENDIENTE",
+    projectId: "PENDIENTE",
+    storageBucket: "PENDIENTE",
+    messagingSenderId: "PENDIENTE",
+    appId: "PENDIENTE"
+  };
+
+  var app = initializeApp(firebaseConfig);
+  var db = getFirestore(app);
+  var stateRef = doc(db, 'semanaEnCasa', 'estado');
+
+  try { enableIndexedDbPersistence(db); } catch (e) { /* varias pestanas abiertas u otro motivo: seguimos sin persistencia offline */ }
+
+  window.__hshDb = {
+    subscribe: function (onData, onError) {
+      return onSnapshot(stateRef, function (snap) {
+        onData(snap.exists() ? snap.data() : null, snap.metadata.hasPendingWrites);
+      }, onError);
+    },
+    save: function (data) {
+      return setDoc(stateRef, data);
+    }
+  };
+  window.dispatchEvent(new Event('hshdb-ready'));
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  document.documentElement.lang = 'es-ES';
+
+  var DAYS = [
+    { key: 'lunes',     label: 'Lunes',     short: 'L', dow: 1 },
+    { key: 'martes',    label: 'Martes',    short: 'M', dow: 2 },
+    { key: 'miercoles', label: 'Miércoles', short: 'X', dow: 3 },
+    { key: 'jueves',    label: 'Jueves',    short: 'J', dow: 4 },
+    { key: 'viernes',   label: 'Viernes',   short: 'V', dow: 5 },
+    { key: 'sabado',    label: 'Sábado',    short: 'S', dow: 6 },
+    { key: 'domingo',   label: 'Domingo',   short: 'D', dow: 0 }
+  ];
+  var PICKUP_OPTIONS = ['', 'José', 'Alicia', 'Amparo', 'Pepe y Ami Tere'];
+  var ACTIVITIES = [
+    { key: 'natacion', label: 'Natación' },
+    { key: 'ingles', label: 'Inglés' },
+    { key: 'baloncesto', label: 'Baloncesto' }
+  ];
+  var SHORT = { colegio: 'Cole', natacion: 'Nat', ingles: 'Ing', baloncesto: 'Bal' };
+  var UNIFORM = { lunes: 'Chándal', martes: 'Uniforme', miercoles: 'Chándal', jueves: 'Chándal', viernes: 'Uniforme' };
+  function uniformFor(dayKey) { return UNIFORM[dayKey] || null; }
+  function uniformTag(uni) {
+    var t = document.createElement('span');
+    t.className = 'uniform-tag uniform-tag--' + (uni === 'Chándal' ? 'chandal' : 'uniforme');
+    t.textContent = uni;
+    return t;
+  }
+  var WIN_START = 7 * 60, WIN_END = 20 * 60, WIN_LEN = WIN_END - WIN_START;
+
+  var HOLIDAY_RANGES = [
+    { start: '2026-12-23', end: '2027-01-10', label: 'Vacaciones de Navidad' },
+    { start: '2027-03-20', end: '2027-03-30', label: 'Vacaciones de Semana Santa' }
+  ];
+  var HOLIDAY_DAYS = [
+    { date: '2026-10-12', label: 'Fiesta Nacional' },
+    { date: '2026-10-30', label: 'Día del docente (no lectivo)' },
+    { date: '2026-11-02', label: 'Todos los Santos' },
+    { date: '2026-12-07', label: 'Día de la Constitución' },
+    { date: '2026-12-08', label: 'Inmaculada Concepción' },
+    { date: '2027-02-08', label: 'Carnaval (no lectivo)' },
+    { date: '2027-02-09', label: 'Carnaval (no lectivo)' },
+    { date: '2027-04-23', label: 'Día de Castilla y León' },
+    { date: '2027-05-01', label: 'Día del Trabajo' },
+    { date: '2027-05-17', label: 'Fiesta local de Zamora (La Hiniesta)' }
+  ];
+
+  var MADRID_HOLIDAYS = [
+    { date: '2025-01-01', label: 'Año Nuevo' },
+    { date: '2025-01-06', label: 'Epifanía del Señor' },
+    { date: '2025-04-17', label: 'Jueves Santo' },
+    { date: '2025-04-18', label: 'Viernes Santo' },
+    { date: '2025-05-01', label: 'Fiesta del Trabajo' },
+    { date: '2025-05-02', label: 'Día de la Comunidad de Madrid' },
+    { date: '2025-05-15', label: 'San Isidro' },
+    { date: '2025-07-25', label: 'Santiago Apóstol' },
+    { date: '2025-08-15', label: 'Asunción de la Virgen' },
+    { date: '2025-11-01', label: 'Todos los Santos' },
+    { date: '2025-11-10', label: 'Virgen de la Almudena (traslado)' },
+    { date: '2025-12-06', label: 'Día de la Constitución' },
+    { date: '2025-12-08', label: 'Inmaculada Concepción' },
+    { date: '2025-12-25', label: 'Navidad' },
+    { date: '2026-01-01', label: 'Año Nuevo' },
+    { date: '2026-01-06', label: 'Epifanía del Señor' },
+    { date: '2026-04-02', label: 'Jueves Santo' },
+    { date: '2026-04-03', label: 'Viernes Santo' },
+    { date: '2026-05-01', label: 'Fiesta del Trabajo' },
+    { date: '2026-05-02', label: 'Día de la Comunidad de Madrid' },
+    { date: '2026-05-15', label: 'San Isidro' },
+    { date: '2026-08-15', label: 'Asunción de la Virgen' },
+    { date: '2026-10-12', label: 'Fiesta Nacional de España' },
+    { date: '2026-11-02', label: 'Todos los Santos (traslado)' },
+    { date: '2026-11-09', label: 'Virgen de la Almudena' },
+    { date: '2026-12-07', label: 'Día de la Constitución (traslado)' },
+    { date: '2026-12-08', label: 'Inmaculada Concepción' },
+    { date: '2026-12-25', label: 'Navidad' }
+  ];
+
+  var JOSE_TRIPS = [
+    { start: '2026-09-26', end: '2026-10-07', label: 'Viaje de José a México' }
+  ];
+
+  var SHOP_CATEGORIES = ['Frutería y verdura', 'Carnicería y pescado', 'Panadería', 'Lácteos y huevos', 'Congelados', 'Despensa', 'Bebidas', 'Limpieza y hogar', 'Higiene y farmacia', 'Otros'];
+
+  var DECOR_PRIORITIES = [
+    { key: 'urgente', label: 'Urgente' },
+    { key: 'pronto', label: 'Pronto' },
+    { key: 'cuando-se-pueda', label: 'Cuando se pueda' }
+  ];
+
+  function defaultRooms() {
+    return [
+      { id: 'salon', name: 'Salón' },
+      { id: 'cocina', name: 'Cocina' },
+      { id: 'dormitorio-principal', name: 'Dormitorio principal' },
+      { id: 'habitacion-gael', name: 'Habitación de Gael' },
+      { id: 'bano', name: 'Baño' },
+      { id: 'recibidor', name: 'Recibidor / Entrada' },
+      { id: 'terraza', name: 'Terraza / Exterior' }
+    ];
+  }
+
+  function genId() { return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  var DEFAULT_STATE = {
+    config: {
+      natacion: { days: ['lunes', 'miercoles'], start: '17:30', end: '18:15' },
+      ingles: { days: ['martes', 'jueves'], start: '16:00', end: '17:00' },
+      baloncesto: { days: [], start: '', end: '' },
+      defaultDropoffs: { lunes: {}, martes: {}, miercoles: {}, jueves: {}, viernes: {} },
+      defaultPickups: { lunes: {}, martes: {}, miercoles: {}, jueves: {}, viernes: {} }
+    },
+    weeks: {},
+    shopping: { items: [] },
+    decor: { rooms: defaultRooms(), items: [] },
+    events: []
+  };
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayMidnight() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function mondayOf(date) { var d = new Date(date), day = d.getDay(), diff = (day === 0 ? -6 : 1 - day); d.setDate(d.getDate() + diff); return d; }
+  function addDays(date, n) { var d = new Date(date); d.setDate(d.getDate() + n); return d; }
+  function addMonths(date, n) { return new Date(date.getFullYear(), date.getMonth() + n, 1); }
+  function fmtDate(d) { return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }); }
+  function schoolEnd(d) { var m = d.getMonth() + 1; return (m === 9 || m === 6) ? '13:30' : '14:00'; }
+  function timeToMin(t) { var p = t.split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function pct(min) { return Math.max(0, Math.min(100, ((min - WIN_START) / WIN_LEN) * 100)); }
+  function isSameDay(a, b) { return a.getTime() === b.getTime(); }
+  function weekKeyOf(monday) { return isoDate(monday); }
+
+  function holidayInfo(d) {
+    var iso = isoDate(d);
+    for (var i = 0; i < HOLIDAY_RANGES.length; i++) {
+      var r = HOLIDAY_RANGES[i];
+      if (iso >= r.start && iso <= r.end) return { label: r.label, schoolClosed: true, activitiesSuspended: true };
+    }
+    for (var j = 0; j < HOLIDAY_DAYS.length; j++) {
+      var hd = HOLIDAY_DAYS[j];
+      if (iso === hd.date) return { label: hd.label, schoolClosed: true, activitiesSuspended: false };
+    }
+    return null;
+  }
+
+  function madridHolidayInfo(d) {
+    var iso = isoDate(d);
+    for (var i = 0; i < MADRID_HOLIDAYS.length; i++) {
+      if (MADRID_HOLIDAYS[i].date === iso) return { label: MADRID_HOLIDAYS[i].label };
+    }
+    return null;
+  }
+
+  function aliciaVacationInfo(d) {
+    var key = weekKeyOf(mondayOf(d));
+    var w = state.weeks[key];
+    if (w && w.vacations && w.vacations.alicia) return { label: 'Alicia de vacaciones' };
+    return null;
+  }
+
+  function joseTripInfo(d) {
+    var iso = isoDate(d);
+    for (var i = 0; i < JOSE_TRIPS.length; i++) {
+      var t = JOSE_TRIPS[i];
+      if (iso >= t.start && iso <= t.end) return { label: t.label };
+    }
+    return null;
+  }
+
+  function eventsFor(d) {
+    var iso = isoDate(d);
+    return state.events.filter(function (ev) { return ev.date === iso; })
+      .slice().sort(function (a, b) { return (a.time || '').localeCompare(b.time || ''); });
+  }
+  function addEvent(date, time, title, type) {
+    title = (title || '').trim();
+    if (!title || !date) return;
+    state.events.push({ id: genId(), date: date, time: time || '', title: title, type: type === 'plan' ? 'plan' : 'cita' });
+    publishNow();
+  }
+  function removeEvent(id) {
+    state.events = state.events.filter(function (e) { return e.id !== id; });
+    publishNow();
+    renderWeek();
+    renderMonth();
+  }
+
+  function agendaDateLabel(d) {
+    var dow = d.getDay();
+    var day = DAYS.filter(function (x) { return x.dow === dow; })[0];
+    return (day ? day.label.slice(0, 3).toUpperCase() : '') + ' ' + fmtDate(d);
+  }
+
+  function buildAgendaRow(ev) {
+    var row = document.createElement('div'); row.className = 'agenda-row' + (ev.type === 'plan' ? ' agenda-row--plan' : '');
+    var dateSpan = document.createElement('span'); dateSpan.className = 'agenda-row__date mono';
+    dateSpan.textContent = agendaDateLabel(new Date(ev.date + 'T00:00:00'));
+    row.appendChild(dateSpan);
+    var timeSpan = document.createElement('span'); timeSpan.className = 'agenda-row__time mono'; timeSpan.textContent = ev.time || '';
+    row.appendChild(timeSpan);
+    var tag = document.createElement('span'); tag.className = 'agenda-row__tag'; tag.textContent = ev.type === 'plan' ? 'Plan' : 'Cita';
+    row.appendChild(tag);
+    var title = document.createElement('span'); title.className = 'agenda-row__title'; title.textContent = ev.title;
+    row.appendChild(title);
+    var del = document.createElement('button'); del.type = 'button'; del.className = 'agenda-row__del'; del.setAttribute('aria-label', 'Eliminar'); del.textContent = '×';
+    del.addEventListener('click', function () { removeEvent(ev.id); });
+    row.appendChild(del);
+    return row;
+  }
+
+  function renderAgendaInto(containerId, events, emptyText) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    var sorted = events.slice().sort(function (a, b) { return (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')); });
+    if (!sorted.length) {
+      var empty = document.createElement('div'); empty.className = 'empty-note'; empty.textContent = emptyText;
+      container.appendChild(empty);
+      return;
+    }
+    sorted.forEach(function (ev) { container.appendChild(buildAgendaRow(ev)); });
+  }
+
+  function renderWeekAgenda() {
+    var all = [];
+    weekDates.forEach(function (d) { all = all.concat(eventsFor(d)); });
+    renderAgendaInto('weekAgendaList', all, 'Sin citas ni planes esta semana.');
+  }
+
+  function renderMonthAgenda() {
+    var all = state.events.filter(function (ev) {
+      var d = new Date(ev.date + 'T00:00:00');
+      return d.getFullYear() === viewedMonth.getFullYear() && d.getMonth() === viewedMonth.getMonth();
+    });
+    renderAgendaInto('monthAgendaList', all, 'Sin citas ni planes este mes.');
+  }
+
+  function deepGet(obj, path) {
+    var parts = path.split('.'), cur = obj;
+    for (var i = 0; i < parts.length; i++) {
+      if (cur == null) return undefined;
+      cur = cur[parts[i]];
+    }
+    return cur;
+  }
+  function deepSet(root, path, value) {
+    var parts = path.split('.'), obj = root;
+    for (var i = 0; i < parts.length - 1; i++) {
+      var k = parts[i];
+      if (obj[k] == null || typeof obj[k] !== 'object') obj[k] = {};
+      obj = obj[k];
+    }
+    obj[parts[parts.length - 1]] = value;
+  }
+
+  function migrateLegacy(parsed) {
+    if (!parsed || parsed.weeks || parsed.config) return parsed;
+    var days = (parsed.basketball && parsed.basketball.day) ? [parsed.basketball.day] : [];
+    var config = {
+      natacion: { days: ['lunes', 'miercoles'], start: '17:30', end: '18:15' },
+      ingles: { days: ['martes', 'jueves'], start: '16:00', end: '17:00' },
+      baloncesto: { days: days, start: (parsed.basketball && parsed.basketball.start) || '', end: (parsed.basketball && parsed.basketball.end) || '' }
+    };
+    var wk = weekKeyOf(mondayOf(todayMidnight()));
+    var weekData = {
+      travel: parsed.travel || { lunes: false, miercoles: false },
+      pickups: {}, dropoffs: {},
+      notes: parsed.notes || {}
+    };
+    ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'].forEach(function (d) {
+      weekData.pickups[d] = (parsed.pickups && parsed.pickups[d]) ? Object.assign({}, parsed.pickups[d]) : {};
+      weekData.dropoffs[d] = (parsed.dropoffs && parsed.dropoffs[d]) ? Object.assign({}, parsed.dropoffs[d]) : {};
+    });
+    var weeks = {}; weeks[wk] = weekData;
+    return { config: config, weeks: weeks };
+  }
+
+  function mergeIntoDefaults(parsedRaw) {
+    var parsed = migrateLegacy(parsedRaw);
+    var s = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    if (!parsed) return s;
+    if (parsed.config) {
+      ['natacion', 'ingles', 'baloncesto'].forEach(function (k) {
+        if (parsed.config[k]) {
+          s.config[k].days = Array.isArray(parsed.config[k].days) ? parsed.config[k].days.slice() : s.config[k].days;
+          if (typeof parsed.config[k].start === 'string') s.config[k].start = parsed.config[k].start;
+          if (typeof parsed.config[k].end === 'string') s.config[k].end = parsed.config[k].end;
+        }
+      });
+      ['defaultDropoffs', 'defaultPickups'].forEach(function (k) {
+        if (parsed.config[k]) {
+          Object.keys(parsed.config[k]).forEach(function (day) {
+            if (s.config[k][day]) s.config[k][day] = Object.assign({}, s.config[k][day], parsed.config[k][day]);
+          });
+        }
+      });
+    }
+    if (parsed.weeks) s.weeks = parsed.weeks;
+    if (parsed.shopping && Array.isArray(parsed.shopping.items)) s.shopping.items = parsed.shopping.items.slice();
+    if (parsed.decor) {
+      if (Array.isArray(parsed.decor.rooms) && parsed.decor.rooms.length) s.decor.rooms = parsed.decor.rooms.slice();
+      if (Array.isArray(parsed.decor.items)) s.decor.items = parsed.decor.items.slice();
+    }
+    if (Array.isArray(parsed.events)) s.events = parsed.events.slice();
+    return s;
+  }
+
+  var state = (function () {
+    var el = document.getElementById('state-data');
+    try { return mergeIntoDefaults(JSON.parse(el.textContent)); }
+    catch (e) { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+  })();
+
+  var dbReady = false;
+  var dbSeeded = false;
+  var pendingRemoteRerender = false;
+
+  function fullRerender() {
+    renderActivitiesConfig();
+    renderPickupDefaultsConfig();
+    renderWeek();
+    if (!document.getElementById('monthView').hidden) renderMonth();
+    renderShopping();
+    renderDecor();
+    renderHome();
+    if (!resumenOverlayEl.hidden) renderResumenModal();
+  }
+
+  function isEditingField() {
+    var active = document.activeElement;
+    return !!(active && active.classList && active.classList.contains('editable') &&
+      (active.tagName === 'TEXTAREA' || active.tagName === 'INPUT' || active.tagName === 'SELECT'));
+  }
+
+  // Mientras alguien está escribiendo en un campo, un cambio remoto (de otro
+  // dispositivo) NO debe tocar ni el `state` en memoria ni la pantalla: eso
+  // podría perder lo que se está tecleando en cuanto se cambia de campo. Al
+  // salir del campo, primero se guarda el cambio propio (sin esperar al
+  // debounce) y solo después se repinta con lo último que haya en `state` —
+  // la siguiente actualización real de Firestore (la propia u otra) llega
+  // enseguida por el listener normal y ya no hay nada que proteger.
+  function flushFieldEdit(field) {
+    if (field && noteTimers[field]) {
+      clearTimeout(noteTimers[field]);
+      delete noteTimers[field];
+      publishNow();
+    }
+  }
+
+  document.addEventListener('focusout', function (e) {
+    var el = e.target;
+    if (!el.classList || !el.classList.contains('editable')) return;
+    flushFieldEdit(el.dataset.field);
+    if (pendingRemoteRerender) {
+      pendingRemoteRerender = false;
+      fullRerender();
+    }
+  });
+
+  function onRemoteState(data, hasPendingWrites) {
+    if (!dbReady) {
+      dbReady = true;
+      if (!data && !dbSeeded) {
+        // Primera vez que se usa la app: no hay documento todavia en Firestore,
+        // lo creamos con el estado inicial (el que venia embebido en la pagina).
+        dbSeeded = true;
+        window.__hshDb.save(state).catch(function () {});
+        return;
+      }
+    }
+    if (hasPendingWrites) return; // eco de nuestro propio guardado, ya se ha pintado al hacer el cambio
+    if (!data) return;
+    if (isEditingField()) { pendingRemoteRerender = true; return; }
+    state = mergeIntoDefaults(data);
+    fullRerender();
+  }
+
+  function waitForDb(cb) {
+    if (window.__hshDb) { cb(); return; }
+    window.addEventListener('hshdb-ready', cb, { once: true });
+  }
+  waitForDb(function () {
+    window.__hshDb.subscribe(onRemoteState, function () {
+      showToast('No se pudo conectar con la base de datos', true);
+    });
+  });
+
+  function publishNow() {
+    if (!window.__hshDb) return;
+    window.__hshDb.save(state).then(function () {
+      showToast('Guardado para todos');
+    }).catch(function () {
+      showToast('No se pudo guardar', true);
+    });
+  }
+
+  function blankWeekData() {
+    return { travel: { lunes: false, miercoles: false }, pickups: {}, dropoffs: {}, notes: { lunes: '', martes: '', miercoles: '', jueves: '', viernes: '', sabado: '', domingo: '' }, weekNotes: '', vacations: { alicia: false } };
+  }
+  function applyDayDefaults(saved, defaults) {
+    var days = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'];
+    var out = {};
+    days.forEach(function (d) {
+      out[d] = Object.assign({}, (defaults && defaults[d]) || {}, (saved && saved[d]) || {});
+    });
+    return out;
+  }
+  function readWeek(key) {
+    var w = state.weeks[key];
+    var blank = blankWeekData();
+    if (!w) {
+      blank.pickups = applyDayDefaults(null, state.config.defaultPickups);
+      blank.dropoffs = applyDayDefaults(null, state.config.defaultDropoffs);
+      return blank;
+    }
+    return {
+      travel: Object.assign(blank.travel, w.travel),
+      pickups: applyDayDefaults(w.pickups, state.config.defaultPickups),
+      dropoffs: applyDayDefaults(w.dropoffs, state.config.defaultDropoffs),
+      notes: Object.assign(blank.notes, w.notes),
+      weekNotes: typeof w.weekNotes === 'string' ? w.weekNotes : '',
+      vacations: Object.assign(blank.vacations, w.vacations)
+    };
+  }
+  function ensureWeek(key) {
+    if (!state.weeks[key]) state.weeks[key] = blankWeekData();
+    return state.weeks[key];
+  }
+
+  function activitiesFor(dayKey) {
+    return ACTIVITIES.filter(function (a) { return state.config[a.key].days.indexOf(dayKey) !== -1; })
+      .map(function (a) {
+        var c = state.config[a.key];
+        return { key: a.key, label: a.label, time: (c.start || '?') + '–' + (c.end || '?') };
+      });
+  }
+
+  function workScheduleFor(dayKey) {
+    var jose = null, alicia = null, travelFixed = false;
+    switch (dayKey) {
+      case 'lunes':     jose = ['09:00', '19:00']; alicia = ['08:30', '16:30']; break;
+      case 'martes':    jose = ['09:00', '19:00']; alicia = ['08:30', '16:30']; travelFixed = true; break;
+      case 'miercoles': jose = ['09:00', '19:00']; alicia = ['11:00', '19:00']; break;
+      case 'jueves':    jose = ['09:00', '19:00']; alicia = ['11:00', '19:00']; travelFixed = true; break;
+      case 'viernes':   jose = ['09:00', '15:00']; alicia = ['08:30', '15:00']; break;
+    }
+    return { jose: jose, alicia: alicia, travelFixed: travelFixed };
+  }
+
+  var today = todayMidnight();
+  var viewedMonday = mondayOf(today);
+  var viewedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  try {
+    var savedWeek = localStorage.getItem('semanaEnCasa.viewedWeek');
+    if (savedWeek) viewedMonday = mondayOf(new Date(savedWeek + 'T00:00:00'));
+  } catch (e) {}
+
+  var weekDates = [];
+  var weekKey = '';
+
+  function whoSelect(pathParts, value) {
+    var sel = document.createElement('select');
+    sel.className = 'editable';
+    sel.dataset.field = pathParts.join('.');
+    PICKUP_OPTIONS.forEach(function (opt) {
+      var o = document.createElement('option');
+      o.value = opt; o.textContent = opt === '' ? 'Sin asignar' : opt;
+      if (opt === value) o.selected = true;
+      sel.appendChild(o);
+    });
+    return sel;
+  }
+
+  function personPill(name) {
+    var cls = { 'José': 'jose', 'Alicia': 'alicia', 'Gael': 'gael', 'Amparo': 'abuelos', 'Pepe y Ami Tere': 'abuelos' }[name];
+    if (!name || !cls) return null;
+    var span = document.createElement('span');
+    span.className = 'who-pill who-pill--' + cls;
+    span.textContent = name;
+    return span;
+  }
+
+  function whoField(labelText, pathParts, value) {
+    var w = document.createElement('span');
+    w.className = 'activity__who';
+    w.appendChild(document.createTextNode(labelText + ': '));
+    w.appendChild(whoSelect(pathParts, value));
+    return w;
+  }
+  function whosWrap(dayKey, actKey) {
+    var wk = readWeek(weekKey);
+    var wrap = document.createElement('div');
+    wrap.className = 'activity__whos';
+    wrap.appendChild(whoField('Lleva', ['weeks', weekKey, 'dropoffs', dayKey, actKey], (wk.dropoffs[dayKey] || {})[actKey]));
+    wrap.appendChild(whoField('Recoge', ['weeks', weekKey, 'pickups', dayKey, actKey], (wk.pickups[dayKey] || {})[actKey]));
+    return wrap;
+  }
+
+  function buildDayCard(day, index) {
+    var date = weekDates[index];
+    var isToday = isSameDay(date, today);
+    var isWeekend = day.dow === 0 || day.dow === 6;
+    var hol = holidayInfo(date);
+    var wk = readWeek(weekKey);
+
+    var card = document.createElement('article');
+    card.className = 'day-card' + (isToday ? ' is-today' : '');
+
+    var head = document.createElement('div');
+    head.className = 'day-card__head';
+    head.innerHTML =
+      '<div><div class="day-name">' + day.label + '</div>' +
+      '<div class="day-date mono">' + fmtDate(date) + '</div></div>' +
+      (isToday ? '<span class="badge-today">Hoy</span>' : '');
+    card.appendChild(head);
+
+    var madridHol = madridHolidayInfo(date);
+    if (madridHol) {
+      var mnote = document.createElement('div');
+      mnote.className = 'madrid-note';
+      mnote.textContent = 'Festivo en Madrid — ' + madridHol.label;
+      card.appendChild(mnote);
+    }
+    if (wk.vacations.alicia) {
+      var vnote = document.createElement('div');
+      vnote.className = 'vacation-note';
+      vnote.textContent = 'Alicia de vacaciones esta semana';
+      card.appendChild(vnote);
+    }
+    var trip = joseTripInfo(date);
+    if (trip) {
+      var tnote = document.createElement('div');
+      tnote.className = 'trip-note';
+      tnote.textContent = trip.label;
+      card.appendChild(tnote);
+    }
+
+    var dayEvents = eventsFor(date);
+    if (dayEvents.length) {
+      var evList = document.createElement('div');
+      evList.className = 'events-list';
+      dayEvents.forEach(function (ev) {
+        var row = document.createElement('div'); row.className = 'event-row' + (ev.type === 'plan' ? ' event-row--plan' : '');
+        var t = document.createElement('span'); t.className = 'event-row__time mono'; t.textContent = ev.time || '';
+        row.appendChild(t);
+        var title = document.createElement('span'); title.className = 'event-row__title'; title.textContent = ev.title;
+        row.appendChild(title);
+        var del = document.createElement('button'); del.type = 'button'; del.className = 'event-row__del'; del.setAttribute('aria-label', ev.type === 'plan' ? 'Eliminar plan' : 'Eliminar cita'); del.textContent = '×';
+        del.addEventListener('click', function () { removeEvent(ev.id); });
+        row.appendChild(del);
+        evList.appendChild(row);
+      });
+      card.appendChild(evList);
+    }
+
+    if (!isWeekend) {
+      var work = workScheduleFor(day.key);
+      if (wk.vacations.alicia) work = Object.assign({}, work, { alicia: null });
+      var extras = (hol && hol.activitiesSuspended) ? [] : activitiesFor(day.key);
+
+      var tl = document.createElement('div');
+      tl.className = 'timeline';
+      var ticks = document.createElement('div');
+      ticks.className = 'tl-ticks';
+      [7, 10, 13, 16, 19].forEach(function (h) {
+        var lab = document.createElement('span');
+        lab.className = 'tick-label'; lab.style.left = pct(h * 60) + '%'; lab.textContent = h + 'h';
+        ticks.appendChild(lab);
+      });
+      tl.appendChild(ticks);
+
+      function row(label, cls, ranges) {
+        var r = document.createElement('div'); r.className = 'tl-row';
+        var lab = document.createElement('span'); lab.className = 'tl-label'; lab.textContent = label;
+        r.appendChild(lab);
+        var track = document.createElement('div'); track.className = 'tl-track';
+        [7, 10, 13, 16, 19].forEach(function (h) {
+          var gl = document.createElement('span'); gl.className = 'tl-gridline'; gl.style.left = pct(h * 60) + '%';
+          track.appendChild(gl);
+        });
+        ranges.forEach(function (rg) {
+          var bar = document.createElement('span'); bar.className = 'tl-bar tl-bar--' + cls;
+          var s = timeToMin(rg[0]), e = timeToMin(rg[1]);
+          bar.style.left = pct(s) + '%'; bar.style.width = Math.max(1.5, pct(e) - pct(s)) + '%';
+          bar.title = label + ' ' + rg[0] + '–' + rg[1];
+          track.appendChild(bar);
+        });
+        r.appendChild(track);
+        return r;
+      }
+      tl.appendChild(row('José', 'jose', work.jose ? [work.jose] : []));
+      tl.appendChild(row('Alicia', 'alicia', work.alicia ? [work.alicia] : []));
+      if (!(hol && hol.schoolClosed)) tl.appendChild(row('Gael', 'gael', [['09:00', schoolEnd(date)]]));
+      card.appendChild(tl);
+
+      var acts = document.createElement('div');
+      acts.className = 'activities';
+
+      if (hol && hol.schoolClosed) {
+        var holRow = document.createElement('div');
+        holRow.className = 'activity activity--holiday';
+        holRow.innerHTML = '<span class="activity__label">Sin colegio — ' + hol.label + '</span>';
+        acts.appendChild(holRow);
+      } else {
+        var colegioRow = document.createElement('div');
+        colegioRow.className = 'activity';
+        colegioRow.innerHTML = '<span class="activity__time mono">09:00–' + schoolEnd(date) + '</span><span class="activity__label">Colegio</span>';
+        var colegioUni = uniformFor(day.key);
+        if (colegioUni) colegioRow.appendChild(uniformTag(colegioUni));
+        colegioRow.appendChild(whosWrap(day.key, 'colegio'));
+        acts.appendChild(colegioRow);
+      }
+
+      if (work.travelFixed) {
+        var trow = document.createElement('div'); trow.className = 'activity';
+        trow.innerHTML = '<span class="activity__label">Viaje a Madrid (fijo)</span>';
+        acts.appendChild(trow);
+      } else if (day.key === 'lunes' || day.key === 'miercoles') {
+        if (wk.travel[day.key]) {
+          var trow2 = document.createElement('div'); trow2.className = 'activity';
+          trow2.innerHTML = '<span class="activity__label">Viaje a Madrid (esta semana)</span>';
+          acts.appendChild(trow2);
+        }
+      }
+
+      if (hol && hol.activitiesSuspended) {
+        var susp = document.createElement('div'); susp.className = 'activity';
+        susp.innerHTML = '<span class="activity__label" style="color:var(--ink-faint)">Vacaciones — sin actividades</span>';
+        acts.appendChild(susp);
+      } else {
+        extras.forEach(function (ex) {
+          var row2 = document.createElement('div'); row2.className = 'activity';
+          row2.innerHTML = '<span class="activity__time mono">' + ex.time + '</span><span class="activity__label">' + ex.label + '</span>';
+          row2.appendChild(whosWrap(day.key, ex.key));
+          acts.appendChild(row2);
+        });
+      }
+      card.appendChild(acts);
+    } else {
+      if (hol) {
+        var wend = document.createElement('div'); wend.className = 'holiday-note';
+        wend.textContent = hol.label;
+        card.appendChild(wend);
+      } else {
+        var wnote = document.createElement('div'); wnote.className = 'weekend-note';
+        wnote.textContent = 'Sin horario fijo. Anotad aquí los planes de este fin de semana.';
+        card.appendChild(wnote);
+      }
+    }
+
+    var notesLabel = document.createElement('div');
+    notesLabel.className = 'notes-label'; notesLabel.textContent = 'Notas de la semana';
+    card.appendChild(notesLabel);
+
+    var ta = document.createElement('textarea');
+    ta.className = 'day-notes editable';
+    ta.dataset.field = 'weeks.' + weekKey + '.notes.' + day.key;
+    ta.placeholder = 'Cambios, planes, recados…';
+    ta.value = wk.notes[day.key] || '';
+    card.appendChild(ta);
+
+    return card;
+  }
+
+  function renderSummary() {
+    var table = document.getElementById('summaryTable');
+    table.innerHTML = '';
+    var wk = readWeek(weekKey);
+
+    var thead = document.createElement('thead');
+    var headRow = document.createElement('tr');
+    headRow.appendChild(document.createElement('th'));
+    DAYS.forEach(function (day, i) {
+      var date = weekDates[i], hol = holidayInfo(date);
+      var th = document.createElement('th');
+      th.className = 'summary-th' + (isSameDay(date, today) ? ' is-today' : '') + (hol ? ' is-holiday' : '');
+      th.innerHTML = '<span class="summary-day">' + day.label.slice(0, 3).toUpperCase() + '</span><span class="summary-date mono">' + fmtDate(date) + '</span>';
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    var tbody = document.createElement('tbody');
+    function addRow(label, cellFn) {
+      var tr = document.createElement('tr');
+      var rowTh = document.createElement('th'); rowTh.className = 'summary-rowlabel'; rowTh.textContent = label;
+      tr.appendChild(rowTh);
+      DAYS.forEach(function (day, i) {
+        var date = weekDates[i];
+        var td = document.createElement('td');
+        td.className = 'summary-cell' + (isSameDay(date, today) ? ' is-today' : '');
+        var content = cellFn(day, date, i);
+        if (content == null) {
+          var dash = document.createElement('span'); dash.className = 'summary-dash'; dash.textContent = '—';
+          td.appendChild(dash);
+        } else if (typeof content === 'string') { td.textContent = content; }
+        else { td.appendChild(content); }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+
+    function itemsFor(day, date, hol) {
+      var items = [];
+      if (day.dow !== 0 && day.dow !== 6 && !(hol && hol.schoolClosed)) items.push({ key: 'colegio' });
+      if (!(hol && hol.activitiesSuspended)) activitiesFor(day.key).forEach(function (a) { items.push({ key: a.key, label: a.label, time: a.time }); });
+      return items;
+    }
+
+    addRow('Colegio / Festivo', function (day, date) {
+      var hol = holidayInfo(date);
+      if (hol) { var t = document.createElement('span'); t.className = 'summary-holiday-tag'; t.textContent = hol.label; return t; }
+      if (day.dow === 0 || day.dow === 6) return null;
+      return '09:00–' + schoolEnd(date);
+    });
+
+    addRow('Ropa colegio', function (day, date) {
+      var hol = holidayInfo(date);
+      if (hol || day.dow === 0 || day.dow === 6) return null;
+      var uni = uniformFor(day.key);
+      if (!uni) return null;
+      return uniformTag(uni);
+    });
+
+    addRow('Actividad', function (day, date) {
+      var hol = holidayInfo(date);
+      var items = (hol && hol.activitiesSuspended) ? [] : activitiesFor(day.key);
+      if (!items.length) return null;
+      var wrap = document.createElement('div'); wrap.className = 'summary-acts';
+      items.forEach(function (it) {
+        var r = document.createElement('div'); r.className = 'summary-act';
+        r.innerHTML = '<span class="summary-act-name">' + it.label + '</span><span class="summary-act-time mono">' + it.time + '</span>';
+        wrap.appendChild(r);
+      });
+      return wrap;
+    });
+
+    ['Lleva', 'Recoge'].forEach(function (label) {
+      var group = label === 'Lleva' ? 'dropoffs' : 'pickups';
+      addRow(label, function (day, date) {
+        var hol = holidayInfo(date);
+        var items = itemsFor(day, date, hol);
+        if (!items.length) return null;
+        var wrap = document.createElement('div'); wrap.className = 'summary-acts';
+        items.forEach(function (it) {
+          var val = (wk[group][day.key] || {})[it.key] || '';
+          var r = document.createElement('div'); r.className = 'summary-act';
+          var nameEl = document.createElement('span'); nameEl.className = 'summary-act-name'; nameEl.textContent = SHORT[it.key] + ':';
+          r.appendChild(nameEl);
+          if (val) { var pill = personPill(val); if (pill) r.appendChild(pill); else r.appendChild(document.createTextNode(val)); }
+          else { var p = document.createElement('span'); p.className = 'summary-pending'; p.textContent = 'Sin asignar'; r.appendChild(p); }
+          wrap.appendChild(r);
+        });
+        return wrap;
+      });
+    });
+
+    addRow('Viaje José', function (day) {
+      if (day.key === 'martes' || day.key === 'jueves') { var f = document.createElement('span'); f.className = 'summary-tag summary-tag--on'; f.textContent = 'Fijo'; return f; }
+      if (day.key === 'lunes' || day.key === 'miercoles') {
+        var on = wk.travel[day.key];
+        var t = document.createElement('span'); t.className = 'summary-tag' + (on ? ' summary-tag--on' : ''); t.textContent = on ? 'Sí' : 'No';
+        return t;
+      }
+      return null;
+    });
+
+    addRow('Vacaciones', function () {
+      if (!wk.vacations.alicia) return null;
+      var t = document.createElement('span'); t.className = 'who-pill who-pill--alicia'; t.textContent = 'Alicia';
+      return t;
+    });
+
+    addRow('Viaje México', function (day, date) {
+      var trip = joseTripInfo(date);
+      if (!trip) return null;
+      var t = document.createElement('span'); t.className = 'who-pill who-pill--jose'; t.textContent = 'José';
+      return t;
+    });
+
+    addRow('Festivo Madrid', function (day, date) {
+      var mhol = madridHolidayInfo(date);
+      if (!mhol) return null;
+      var t = document.createElement('span'); t.className = 'summary-madrid-tag'; t.textContent = mhol.label;
+      return t;
+    });
+
+    addRow('Citas y planes', function (day, date) {
+      var evs = eventsFor(date);
+      if (!evs.length) return null;
+      var wrap = document.createElement('div'); wrap.className = 'summary-acts';
+      evs.forEach(function (ev) {
+        var r = document.createElement('span'); r.className = 'summary-event' + (ev.type === 'plan' ? ' summary-event--plan' : '');
+        r.textContent = (ev.time ? ev.time + ' ' : '') + ev.title;
+        wrap.appendChild(r);
+      });
+      return wrap;
+    });
+
+    addRow('Notas', function (day) {
+      if (!wk.notes[day.key]) return null;
+      var dot = document.createElement('span'); dot.className = 'summary-note-dot'; dot.title = wk.notes[day.key];
+      return dot;
+    });
+
+    table.appendChild(tbody);
+  }
+
+  function renderActivitiesConfig() {
+    var container = document.getElementById('activitiesConfig');
+    container.innerHTML = '';
+    ACTIVITIES.forEach(function (a) {
+      var cfg = state.config[a.key];
+      var row = document.createElement('div');
+      row.className = 'activity-config';
+
+      var name = document.createElement('span'); name.className = 'activity-config__name'; name.textContent = a.label;
+      row.appendChild(name);
+
+      var picker = document.createElement('div'); picker.className = 'daypicker';
+      DAYS.slice(0, 7).forEach(function (day) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'daybtn' + (cfg.days.indexOf(day.key) !== -1 ? ' is-active' : '');
+        btn.textContent = day.short;
+        btn.dataset.activity = a.key;
+        btn.dataset.day = day.key;
+        btn.addEventListener('click', function () {
+          var idx = cfg.days.indexOf(day.key);
+          if (idx === -1) cfg.days.push(day.key); else cfg.days.splice(idx, 1);
+          renderActivitiesConfig();
+          renderPickupDefaultsConfig();
+          renderWeek();
+          publishNow();
+        });
+        picker.appendChild(btn);
+      });
+      row.appendChild(picker);
+
+      var timeWrap = document.createElement('div'); timeWrap.className = 'activity-config__time';
+      var startInput = document.createElement('input'); startInput.type = 'time'; startInput.value = cfg.start;
+      startInput.addEventListener('change', function () { cfg.start = startInput.value; renderWeek(); publishNow(); });
+      var dash = document.createElement('span'); dash.textContent = '–'; dash.style.color = 'var(--ink-faint)';
+      var endInput = document.createElement('input'); endInput.type = 'time'; endInput.value = cfg.end;
+      endInput.addEventListener('change', function () { cfg.end = endInput.value; renderWeek(); publishNow(); });
+      timeWrap.appendChild(startInput); timeWrap.appendChild(dash); timeWrap.appendChild(endInput);
+      row.appendChild(timeWrap);
+
+      container.appendChild(row);
+    });
+  }
+
+  function ensureDefaultsShape() {
+    ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'].forEach(function (d) {
+      if (!state.config.defaultDropoffs[d]) state.config.defaultDropoffs[d] = {};
+      if (!state.config.defaultPickups[d]) state.config.defaultPickups[d] = {};
+    });
+  }
+
+  function defaultWhosWrap(dayKey, actKey) {
+    var wrap = document.createElement('div');
+    wrap.className = 'activity__whos';
+    wrap.appendChild(whoField('Lleva', ['config', 'defaultDropoffs', dayKey, actKey], state.config.defaultDropoffs[dayKey][actKey]));
+    wrap.appendChild(whoField('Recoge', ['config', 'defaultPickups', dayKey, actKey], state.config.defaultPickups[dayKey][actKey]));
+    return wrap;
+  }
+
+  function renderPickupDefaultsConfig() {
+    ensureDefaultsShape();
+    var container = document.getElementById('pickupDefaultsConfig');
+    container.innerHTML = '';
+    DAYS.slice(0, 5).forEach(function (day) {
+      var dayWrap = document.createElement('div');
+      dayWrap.className = 'default-pickup-day';
+
+      var name = document.createElement('div');
+      name.className = 'default-pickup-day__name';
+      name.textContent = day.label;
+      dayWrap.appendChild(name);
+
+      var items = document.createElement('div');
+      items.className = 'default-pickup-items';
+      var acts = [{ key: 'colegio', label: 'Colegio' }].concat(activitiesFor(day.key));
+      acts.forEach(function (a) {
+        var row = document.createElement('div');
+        row.className = 'activity';
+        var lab = document.createElement('span');
+        lab.className = 'activity__label';
+        lab.textContent = a.label;
+        row.appendChild(lab);
+        row.appendChild(defaultWhosWrap(day.key, a.key));
+        items.appendChild(row);
+      });
+      dayWrap.appendChild(items);
+      container.appendChild(dayWrap);
+    });
+  }
+
+  function renderWeek() {
+    weekKey = weekKeyOf(viewedMonday);
+    weekDates = DAYS.map(function (_, i) { return addDays(viewedMonday, i); });
+    document.getElementById('weekRange').textContent = 'Semana del ' + fmtDate(weekDates[0]) + ' al ' + fmtDate(weekDates[6]);
+    document.getElementById('weekJump').value = isoDate(viewedMonday);
+
+    var wk = readWeek(weekKey);
+    document.getElementById('travelLunes').checked = !!wk.travel.lunes;
+    document.getElementById('travelMiercoles').checked = !!wk.travel.miercoles;
+    document.getElementById('vacationAlicia').checked = !!wk.vacations.alicia;
+
+    var weekNotesInput = document.getElementById('weekNotesInput');
+    weekNotesInput.dataset.field = 'weeks.' + weekKey + '.weekNotes';
+    weekNotesInput.value = wk.weekNotes || '';
+
+    var grid = document.getElementById('dayGrid');
+    grid.innerHTML = '';
+    DAYS.forEach(function (day, i) { grid.appendChild(buildDayCard(day, i)); });
+
+    renderSummary();
+    renderWeekAgenda();
+
+    try { localStorage.setItem('semanaEnCasa.viewedWeek', weekKey); } catch (e) {}
+  }
+
+  function renderMonth() {
+    var label = viewedMonth.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+    document.getElementById('monthLabel').textContent = label;
+
+    var grid = document.getElementById('monthGrid');
+    grid.innerHTML = '';
+    DAYS.forEach(function (day) {
+      var el = document.createElement('div'); el.className = 'month-dow'; el.textContent = day.short;
+      grid.appendChild(el);
+    });
+
+    var firstOfMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth(), 1);
+    var startOffset = (firstOfMonth.getDay() + 6) % 7;
+    var gridStart = addDays(firstOfMonth, -startOffset);
+
+    for (var i = 0; i < 42; i++) {
+      var d = addDays(gridStart, i);
+      var cell = document.createElement('div'); cell.className = 'month-cell';
+      if (d.getMonth() !== viewedMonth.getMonth()) cell.classList.add('is-outside');
+      if (isSameDay(d, today)) cell.classList.add('is-today');
+      var hol = holidayInfo(d);
+      if (hol) cell.classList.add('is-holiday');
+      var mhol = madridHolidayInfo(d);
+      if (mhol) cell.classList.add('has-madrid');
+      var vac = aliciaVacationInfo(d);
+      if (vac) cell.classList.add('has-vacation');
+      var trip = joseTripInfo(d);
+      if (trip) cell.classList.add('has-trip');
+      var num = document.createElement('div'); num.className = 'month-daynum'; num.textContent = d.getDate();
+      cell.appendChild(num);
+      if (hol) { var lab = document.createElement('div'); lab.className = 'month-holiday-label'; lab.textContent = hol.label; lab.title = hol.label; cell.appendChild(lab); }
+      if (mhol) { var mlab = document.createElement('div'); mlab.className = 'month-madrid-label'; mlab.textContent = 'Madrid: ' + mhol.label; mlab.title = 'Madrid: ' + mhol.label; cell.appendChild(mlab); }
+      if (vac) { var vlab = document.createElement('div'); vlab.className = 'month-vacation-label'; vlab.textContent = vac.label; vlab.title = vac.label; cell.appendChild(vlab); }
+      if (trip) { var tlab = document.createElement('div'); tlab.className = 'month-trip-label'; tlab.textContent = trip.label; tlab.title = trip.label; cell.appendChild(tlab); }
+      var cellEvents = eventsFor(d);
+      cellEvents.slice(0, 2).forEach(function (ev) {
+        var elab = document.createElement('div');
+        elab.className = ev.type === 'plan' ? 'month-plan-label' : 'month-event-label';
+        elab.title = (ev.time ? ev.time + ' ' : '') + ev.title;
+        elab.textContent = (ev.time ? ev.time + ' ' : '') + ev.title;
+        cell.appendChild(elab);
+      });
+      if (cellEvents.length > 2) {
+        var moreLab = document.createElement('div'); moreLab.className = 'month-more-label';
+        moreLab.textContent = '+' + (cellEvents.length - 2) + ' más';
+        cell.appendChild(moreLab);
+      }
+      grid.appendChild(cell);
+    }
+    renderMonthAgenda();
+  }
+
+  // ---------- lista de la compra ----------
+  function addShoppingItem(name, category) {
+    name = (name || '').trim();
+    if (!name) return;
+    state.shopping.items.push({ id: genId(), name: name, category: category || SHOP_CATEGORIES[SHOP_CATEGORIES.length - 1], done: false });
+    publishNow();
+    renderShopping();
+  }
+  function toggleShoppingItem(id) {
+    var it = state.shopping.items.find(function (i) { return i.id === id; });
+    if (it) { it.done = !it.done; publishNow(); renderShopping(); }
+  }
+  function removeShoppingItem(id) {
+    state.shopping.items = state.shopping.items.filter(function (i) { return i.id !== id; });
+    publishNow();
+    renderShopping();
+  }
+  function clearDoneShopping() {
+    state.shopping.items = state.shopping.items.filter(function (i) { return !i.done; });
+    publishNow();
+    renderShopping();
+  }
+
+  function renderShopping() {
+    var catSelect = document.getElementById('shopCategorySelect');
+    if (!catSelect.options.length) {
+      SHOP_CATEGORIES.forEach(function (c) {
+        var o = document.createElement('option'); o.value = c; o.textContent = c;
+        catSelect.appendChild(o);
+      });
+    }
+
+    var list = document.getElementById('shopList');
+    list.innerHTML = '';
+    var items = state.shopping.items;
+    if (!items.length) {
+      var empty = document.createElement('div'); empty.className = 'empty-note'; empty.textContent = 'No hay nada en la lista todavía.';
+      list.appendChild(empty);
+      return;
+    }
+
+    SHOP_CATEGORIES.forEach(function (cat) {
+      var inCat = items.filter(function (i) { return i.category === cat; });
+      if (!inCat.length) return;
+      var group = document.createElement('div'); group.className = 'shop-category-group';
+      var title = document.createElement('p'); title.className = 'shop-category-title'; title.textContent = cat;
+      group.appendChild(title);
+      inCat.forEach(function (it) {
+        var row = document.createElement('div'); row.className = 'shop-item' + (it.done ? ' is-done' : '');
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'check18'; cb.checked = it.done;
+        cb.addEventListener('change', function () { toggleShoppingItem(it.id); });
+        row.appendChild(cb);
+        var name = document.createElement('span'); name.className = 'shop-item__name'; name.textContent = it.name;
+        row.appendChild(name);
+        var del = document.createElement('button'); del.type = 'button'; del.className = 'shop-item__del'; del.setAttribute('aria-label', 'Eliminar'); del.textContent = '×';
+        del.addEventListener('click', function () { removeShoppingItem(it.id); });
+        row.appendChild(del);
+        group.appendChild(row);
+      });
+      list.appendChild(group);
+    });
+  }
+
+  function submitShopItem() {
+    var input = document.getElementById('shopItemInput');
+    var cat = document.getElementById('shopCategorySelect').value;
+    addShoppingItem(input.value, cat);
+    input.value = '';
+    input.focus();
+  }
+  document.getElementById('shopAddBtn').addEventListener('click', submitShopItem);
+  document.getElementById('shopItemInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); submitShopItem(); }
+  });
+  document.getElementById('shopClearDoneBtn').addEventListener('click', clearDoneShopping);
+
+  // ---------- casa nueva / decoración ----------
+  function addRoom(name) {
+    name = (name || '').trim();
+    if (!name) return;
+    state.decor.rooms.push({ id: genId(), name: name });
+    publishNow();
+    renderDecor();
+  }
+  function renameRoom(id, name) {
+    var r = state.decor.rooms.find(function (r) { return r.id === id; });
+    if (r) { r.name = name; }
+  }
+  function removeRoom(id) {
+    state.decor.rooms = state.decor.rooms.filter(function (r) { return r.id !== id; });
+    state.decor.items = state.decor.items.filter(function (i) { return i.roomId !== id; });
+    publishNow();
+    renderDecor();
+  }
+  function normalizeUrl(url) {
+    url = (url || '').trim();
+    if (!url) return '';
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    return url;
+  }
+  function shortenUrl(url) {
+    try {
+      var u = new URL(url);
+      return u.hostname.replace(/^www\./, '');
+    } catch (e) { return url; }
+  }
+  function addDecorItem(roomId, name, priority, link) {
+    name = (name || '').trim();
+    if (!name) return;
+    var links = [];
+    var normLink = normalizeUrl(link);
+    if (normLink) links.push({ id: genId(), url: normLink });
+    state.decor.items.push({ id: genId(), roomId: roomId, name: name, priority: priority || 'pronto', done: false, links: links });
+    publishNow();
+    renderDecor();
+  }
+  function toggleDecorItem(id) {
+    var it = state.decor.items.find(function (i) { return i.id === id; });
+    if (it) { it.done = !it.done; publishNow(); renderDecor(); }
+  }
+  function removeDecorItem(id) {
+    state.decor.items = state.decor.items.filter(function (i) { return i.id !== id; });
+    publishNow();
+    renderDecor();
+  }
+  function addDecorLink(itemId, url) {
+    var normUrl = normalizeUrl(url);
+    if (!normUrl) return;
+    var it = state.decor.items.find(function (i) { return i.id === itemId; });
+    if (!it) return;
+    if (!Array.isArray(it.links)) it.links = [];
+    it.links.push({ id: genId(), url: normUrl });
+    publishNow();
+    renderDecor();
+  }
+  function removeDecorLink(itemId, linkId) {
+    var it = state.decor.items.find(function (i) { return i.id === itemId; });
+    if (!it) return;
+    it.links = (it.links || []).filter(function (l) { return l.id !== linkId; });
+    publishNow();
+    renderDecor();
+  }
+
+  var roomNameTimers = {};
+  var decorExpandedItems = {};
+  function renderDecor() {
+    var list = document.getElementById('roomList');
+    list.innerHTML = '';
+    var priorityOrder = DECOR_PRIORITIES.map(function (p) { return p.key; });
+
+    state.decor.rooms.forEach(function (room) {
+      var card = document.createElement('div'); card.className = 'room-card';
+
+      var head = document.createElement('div'); head.className = 'room-card__head';
+      var nameInput = document.createElement('input');
+      nameInput.type = 'text'; nameInput.className = 'room-name-input'; nameInput.value = room.name;
+      nameInput.addEventListener('input', function () {
+        renameRoom(room.id, nameInput.value);
+        clearTimeout(roomNameTimers[room.id]);
+        roomNameTimers[room.id] = setTimeout(function () { publishNow(); }, 900);
+      });
+      head.appendChild(nameInput);
+      var delRoom = document.createElement('button'); delRoom.type = 'button'; delRoom.className = 'room-del'; delRoom.setAttribute('aria-label', 'Eliminar estancia'); delRoom.textContent = '×';
+      delRoom.addEventListener('click', function () { removeRoom(room.id); });
+      head.appendChild(delRoom);
+      card.appendChild(head);
+
+      var roomItems = state.decor.items.filter(function (i) { return i.roomId === room.id; }).slice().sort(function (a, b) {
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        return priorityOrder.indexOf(a.priority) - priorityOrder.indexOf(b.priority);
+      });
+
+      if (!roomItems.length) {
+        var empty = document.createElement('p'); empty.className = 'empty-note'; empty.style.padding = '4px 2px 8px'; empty.style.textAlign = 'left';
+        empty.textContent = 'Nada apuntado todavía.';
+        card.appendChild(empty);
+      } else {
+        roomItems.forEach(function (it) {
+          var isExpanded = !!decorExpandedItems[it.id];
+          var wrap = document.createElement('div'); wrap.className = 'decor-item-wrap' + (isExpanded ? ' is-expanded' : '');
+          wrap.dataset.itemId = it.id;
+
+          var row = document.createElement('div'); row.className = 'decor-item' + (it.done ? ' is-done' : '');
+          var cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'check18'; cb.checked = it.done;
+          cb.addEventListener('click', function (e) { e.stopPropagation(); });
+          cb.addEventListener('change', function () { toggleDecorItem(it.id); });
+          row.appendChild(cb);
+          var name = document.createElement('span'); name.className = 'decor-item__name'; name.textContent = it.name;
+          row.appendChild(name);
+          var pInfo = DECOR_PRIORITIES.find(function (p) { return p.key === it.priority; }) || DECOR_PRIORITIES[1];
+          var tag = document.createElement('span'); tag.className = 'priority-tag priority-tag--' + pInfo.key; tag.textContent = pInfo.label;
+          row.appendChild(tag);
+          var linkCount = (it.links || []).length;
+          if (linkCount) {
+            var badge = document.createElement('span'); badge.className = 'decor-item__links-badge';
+            badge.textContent = '🔗 ' + linkCount;
+            row.appendChild(badge);
+          }
+          var chevron = document.createElement('span'); chevron.className = 'decor-item__chevron';
+          chevron.textContent = '›'; chevron.style.transform = isExpanded ? 'rotate(90deg)' : 'rotate(0deg)';
+          row.appendChild(chevron);
+          var del = document.createElement('button'); del.type = 'button'; del.className = 'shop-item__del'; del.setAttribute('aria-label', 'Eliminar'); del.textContent = '×';
+          del.addEventListener('click', function (e) { e.stopPropagation(); removeDecorItem(it.id); });
+          row.appendChild(del);
+          row.addEventListener('click', function () {
+            decorExpandedItems[it.id] = !decorExpandedItems[it.id];
+            renderDecor();
+          });
+          wrap.appendChild(row);
+
+          if (isExpanded) {
+            var linksWrap = document.createElement('div'); linksWrap.className = 'decor-links';
+            (it.links || []).forEach(function (link) {
+              var lrow = document.createElement('div'); lrow.className = 'decor-link-row';
+              var a = document.createElement('a'); a.href = link.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+              a.textContent = '🔗 ' + shortenUrl(link.url);
+              lrow.appendChild(a);
+              var ldel = document.createElement('button'); ldel.type = 'button'; ldel.className = 'decor-link-del';
+              ldel.setAttribute('aria-label', 'Eliminar enlace'); ldel.textContent = '×';
+              ldel.addEventListener('click', function () { removeDecorLink(it.id, link.id); });
+              lrow.appendChild(ldel);
+              linksWrap.appendChild(lrow);
+            });
+            var linkAddRow = document.createElement('div'); linkAddRow.className = 'decor-link-add';
+            var linkInput = document.createElement('input'); linkInput.type = 'text'; linkInput.placeholder = 'Pegar enlace de una opción…';
+            var linkBtn = document.createElement('button'); linkBtn.type = 'button'; linkBtn.className = 'btn-secondary'; linkBtn.textContent = 'Añadir enlace';
+            function submitLink() {
+              addDecorLink(it.id, linkInput.value);
+              linkInput.value = '';
+              linkInput.focus();
+            }
+            linkBtn.addEventListener('click', submitLink);
+            linkInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submitLink(); } });
+            linkAddRow.appendChild(linkInput); linkAddRow.appendChild(linkBtn);
+            linksWrap.appendChild(linkAddRow);
+            wrap.appendChild(linksWrap);
+          }
+
+          card.appendChild(wrap);
+        });
+      }
+
+      var addRow = document.createElement('div'); addRow.className = 'decor-add-row';
+      var itemInput = document.createElement('input'); itemInput.type = 'text'; itemInput.placeholder = 'Añadir cosa por comprar…';
+      var prioSelect = document.createElement('select');
+      DECOR_PRIORITIES.forEach(function (p) {
+        var o = document.createElement('option'); o.value = p.key; o.textContent = p.label;
+        if (p.key === 'pronto') o.selected = true;
+        prioSelect.appendChild(o);
+      });
+      var addBtn = document.createElement('button'); addBtn.type = 'button'; addBtn.className = 'btn-secondary'; addBtn.textContent = 'Añadir';
+      function submit() {
+        addDecorItem(room.id, itemInput.value, prioSelect.value);
+        itemInput.value = '';
+        itemInput.focus();
+      }
+      addBtn.addEventListener('click', submit);
+      itemInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+      addRow.appendChild(itemInput); addRow.appendChild(prioSelect); addRow.appendChild(addBtn);
+      card.appendChild(addRow);
+
+      list.appendChild(card);
+    });
+  }
+
+  document.getElementById('roomAddBtn').addEventListener('click', function () {
+    var input = document.getElementById('roomNameInput');
+    addRoom(input.value);
+    input.value = '';
+  });
+  document.getElementById('roomNameInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); document.getElementById('roomAddBtn').click(); }
+  });
+
+  // ---------- inicio ----------
+  function todaySummaryText() {
+    var hol = holidayInfo(today);
+    if (hol) return 'Hoy: sin colegio — ' + hol.label;
+    var dow = today.getDay();
+    if (dow === 0 || dow === 6) return 'Fin de semana — sin horario fijo.';
+    var dayKey = DAYS.filter(function (d) { return d.dow === dow; })[0].key;
+    var bits = ['Colegio 09:00–' + schoolEnd(today)];
+    activitiesFor(dayKey).forEach(function (a) { bits.push(a.label + ' ' + a.time); });
+    var todayEvents = eventsFor(today);
+    if (todayEvents.length) bits.push(todayEvents.length + ' cita' + (todayEvents.length > 1 ? 's' : ''));
+    return 'Hoy: ' + bits.join(' · ');
+  }
+
+  function currentWeekEventCount() {
+    var mon = mondayOf(today);
+    var count = 0;
+    for (var i = 0; i < 7; i++) count += eventsFor(addDays(mon, i)).length;
+    return count;
+  }
+
+  // ---------- resumen semanal (informe completo) ----------
+  var resumenMonday = null;
+  var resumenOverlayEl = document.getElementById('resumenModalOverlay');
+  var resumenSheetEl = document.getElementById('resumenModalSheet');
+
+  function datesForWeek(monday) {
+    return DAYS.map(function (_, i) { return addDays(monday, i); });
+  }
+
+  function resumenNoteTag(text, cls) {
+    var t = document.createElement('div');
+    t.className = cls;
+    t.textContent = text;
+    t.style.marginBottom = '8px';
+    return t;
+  }
+
+  function resumenLine(label, content) {
+    var row = document.createElement('div'); row.className = 'resumen-line';
+    var lab = document.createElement('span'); lab.className = 'resumen-line__label'; lab.textContent = label;
+    row.appendChild(lab);
+    var val = document.createElement('div'); val.className = 'resumen-line__value';
+    if (typeof content === 'string') val.textContent = content; else val.appendChild(content);
+    row.appendChild(val);
+    return row;
+  }
+
+  function resumenPersonInline(name) {
+    if (!name) { var p = document.createElement('span'); p.className = 'summary-pending'; p.textContent = 'Sin asignar'; return p; }
+    var pill = personPill(name);
+    if (pill) return pill;
+    return document.createTextNode(name);
+  }
+
+  function resumenActivityLine(day, wk, actKey, actLabel, timeLabel) {
+    var wrap = document.createElement('div'); wrap.className = 'resumen-activity';
+    var nameEl = document.createElement('span'); nameEl.className = 'resumen-activity__name';
+    nameEl.textContent = actLabel + (timeLabel ? ' (' + timeLabel + ')' : '') + ':';
+    wrap.appendChild(nameEl);
+    if (actKey === 'colegio') {
+      var uni = uniformFor(day.key);
+      if (uni) wrap.appendChild(uniformTag(uni));
+    }
+    var who = document.createElement('span'); who.className = 'resumen-activity__who';
+    who.appendChild(document.createTextNode('Lleva '));
+    who.appendChild(resumenPersonInline((wk.dropoffs[day.key] || {})[actKey]));
+    who.appendChild(document.createTextNode(' · Recoge '));
+    who.appendChild(resumenPersonInline((wk.pickups[day.key] || {})[actKey]));
+    wrap.appendChild(who);
+    return wrap;
+  }
+
+  function buildResumenDay(day, date, wk) {
+    var block = document.createElement('div');
+    block.className = 'resumen-day' + (isSameDay(date, today) ? ' is-today' : '');
+
+    var head = document.createElement('div'); head.className = 'resumen-day__head';
+    head.innerHTML = '<span class="day-name">' + day.label + '</span><span class="day-date mono">' + fmtDate(date) + '</span>' +
+      (isSameDay(date, today) ? '<span class="badge-today">Hoy</span>' : '');
+    block.appendChild(head);
+
+    var hol = holidayInfo(date);
+    var isWeekend = day.dow === 0 || day.dow === 6;
+
+    var madridHol = madridHolidayInfo(date);
+    if (madridHol) block.appendChild(resumenNoteTag('Festivo en Madrid — ' + madridHol.label, 'madrid-note'));
+    if (wk.vacations.alicia) block.appendChild(resumenNoteTag('Alicia de vacaciones esta semana', 'vacation-note'));
+    var trip = joseTripInfo(date);
+    if (trip) block.appendChild(resumenNoteTag(trip.label, 'trip-note'));
+
+    if (!isWeekend) {
+      if (hol && hol.schoolClosed) {
+        block.appendChild(resumenLine('Colegio', 'Sin colegio — ' + hol.label));
+      } else {
+        block.appendChild(resumenActivityLine(day, wk, 'colegio', 'Colegio', '09:00–' + schoolEnd(date)));
+      }
+
+      if (day.key === 'martes' || day.key === 'jueves') {
+        block.appendChild(resumenLine('Viaje', 'A Madrid (fijo)'));
+      } else if ((day.key === 'lunes' || day.key === 'miercoles') && wk.travel[day.key]) {
+        block.appendChild(resumenLine('Viaje', 'A Madrid (esta semana)'));
+      }
+
+      if (!(hol && hol.activitiesSuspended)) {
+        activitiesFor(day.key).forEach(function (a) {
+          block.appendChild(resumenActivityLine(day, wk, a.key, a.label, a.time));
+        });
+      } else if (hol && hol.activitiesSuspended) {
+        block.appendChild(resumenLine('Actividades', 'Suspendidas por vacaciones'));
+      }
+    } else if (hol) {
+      block.appendChild(resumenLine('Festivo', hol.label));
+    }
+
+    var dayEvents = eventsFor(date);
+    if (dayEvents.length) {
+      var evWrap = document.createElement('div'); evWrap.className = 'resumen-events';
+      dayEvents.forEach(function (ev) {
+        var r = document.createElement('span'); r.className = 'summary-event' + (ev.type === 'plan' ? ' summary-event--plan' : '');
+        r.textContent = (ev.time ? ev.time + ' ' : '') + ev.title + (ev.type === 'plan' ? ' (Plan)' : ' (Cita)');
+        evWrap.appendChild(r);
+      });
+      block.appendChild(resumenLine('Planes', evWrap));
+    }
+
+    if (wk.notes[day.key]) {
+      var notesEl = document.createElement('div'); notesEl.className = 'resumen-notes-text'; notesEl.textContent = wk.notes[day.key];
+      block.appendChild(resumenLine('Notas', notesEl));
+    }
+
+    return block;
+  }
+
+  function renderResumenModal() {
+    resumenSheetEl.innerHTML = '';
+    var monday = resumenMonday;
+    var wKey = weekKeyOf(monday);
+    var wk = readWeek(wKey);
+    var dates = datesForWeek(monday);
+
+    var head = document.createElement('div'); head.className = 'resumen-head';
+    var title = document.createElement('p'); title.className = 'modal-title'; title.textContent = 'Resumen semanal';
+    head.appendChild(title);
+    var closeBtn = document.createElement('button'); closeBtn.type = 'button'; closeBtn.className = 'resumen-close';
+    closeBtn.setAttribute('aria-label', 'Cerrar'); closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', closeResumenModal);
+    head.appendChild(closeBtn);
+    resumenSheetEl.appendChild(head);
+
+    var nav = document.createElement('div'); nav.className = 'week-nav resumen-nav';
+    var prevBtn = document.createElement('button'); prevBtn.type = 'button'; prevBtn.className = 'navbtn';
+    prevBtn.setAttribute('aria-label', 'Semana anterior'); prevBtn.textContent = '‹';
+    prevBtn.addEventListener('click', function () { resumenMonday = addDays(resumenMonday, -7); renderResumenModal(); });
+    var todayBtn = document.createElement('button'); todayBtn.type = 'button'; todayBtn.className = 'navbtn navbtn--text'; todayBtn.textContent = 'Hoy';
+    todayBtn.addEventListener('click', function () { resumenMonday = mondayOf(today); renderResumenModal(); });
+    var nextBtn = document.createElement('button'); nextBtn.type = 'button'; nextBtn.className = 'navbtn';
+    nextBtn.setAttribute('aria-label', 'Semana siguiente'); nextBtn.textContent = '›';
+    nextBtn.addEventListener('click', function () { resumenMonday = addDays(resumenMonday, 7); renderResumenModal(); });
+    var jumpInput = document.createElement('input'); jumpInput.type = 'date'; jumpInput.className = 'week-jump';
+    jumpInput.setAttribute('aria-label', 'Ir a la semana de esta fecha'); jumpInput.value = isoDate(monday);
+    jumpInput.addEventListener('change', function (e) {
+      if (!e.target.value) return;
+      resumenMonday = mondayOf(new Date(e.target.value + 'T00:00:00'));
+      renderResumenModal();
+    });
+    nav.appendChild(prevBtn); nav.appendChild(todayBtn); nav.appendChild(nextBtn); nav.appendChild(jumpInput);
+    resumenSheetEl.appendChild(nav);
+
+    var range = document.createElement('div'); range.className = 'resumen-range';
+    range.textContent = 'Semana del ' + fmtDate(dates[0]) + ' al ' + fmtDate(dates[6]);
+    resumenSheetEl.appendChild(range);
+
+    if (wk.weekNotes) {
+      var wn = document.createElement('div'); wn.className = 'resumen-weeknotes'; wn.textContent = wk.weekNotes;
+      resumenSheetEl.appendChild(wn);
+    }
+
+    DAYS.forEach(function (day, i) {
+      resumenSheetEl.appendChild(buildResumenDay(day, dates[i], wk));
+    });
+  }
+
+  function openResumenModal() {
+    resumenMonday = mondayOf(today);
+    renderResumenModal();
+    resumenOverlayEl.hidden = false;
+  }
+  function closeResumenModal() {
+    resumenOverlayEl.hidden = true;
+    resumenSheetEl.innerHTML = '';
+  }
+  resumenOverlayEl.addEventListener('click', function (e) { if (e.target === resumenOverlayEl) closeResumenModal(); });
+
+  function renderHome() {
+    var grid = document.getElementById('homeGrid');
+    grid.innerHTML = '';
+
+    var pendingShop = state.shopping.items.filter(function (i) { return !i.done; }).length;
+    var pendingDecorUrgent = state.decor.items.filter(function (i) { return !i.done && i.priority === 'urgente'; }).length;
+    var pendingDecorTotal = state.decor.items.filter(function (i) { return !i.done; }).length;
+    var weekEventCount = currentWeekEventCount();
+
+    var cards = [
+      {
+        tab: 'calendario', title: 'Calendario', stat: todaySummaryText(),
+        icon: '<rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>'
+      },
+      {
+        title: 'Resumen semanal',
+        stat: weekEventCount === 0 ? 'Nada planificado esta semana.' : (weekEventCount === 1 ? '1 cita o plan esta semana.' : weekEventCount + ' citas y planes esta semana.'),
+        icon: '<line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>',
+        onClick: openResumenModal
+      },
+      {
+        tab: 'compra', title: 'Compra', stat: pendingShop ? (pendingShop + ' producto' + (pendingShop > 1 ? 's' : '') + ' pendiente' + (pendingShop > 1 ? 's' : '')) : 'Lista vacía — todo comprado.',
+        icon: '<circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>'
+      },
+      {
+        tab: 'casa', title: 'Casa nueva', stat: pendingDecorUrgent ? (pendingDecorUrgent + ' urgente' + (pendingDecorUrgent > 1 ? 's' : '')) : (pendingDecorTotal ? (pendingDecorTotal + ' cosas pendientes') : 'Nada pendiente por ahora.'),
+        icon: '<path d="M3 9.5l9-7 9 7V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path><polyline points="9 21 9 12 15 12 15 21"></polyline>'
+      }
+    ];
+
+    cards.forEach(function (c) {
+      var card = document.createElement('button');
+      card.type = 'button'; card.className = 'home-card';
+      card.innerHTML =
+        '<svg class="home-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + c.icon + '</svg>' +
+        '<span class="home-card__title">' + c.title + '</span>' +
+        '<span class="home-card__stat">' + c.stat + '</span>';
+      card.addEventListener('click', c.onClick || function () { setTab(c.tab); });
+      grid.appendChild(card);
+    });
+  }
+
+  // ---------- añadir rápido ----------
+  var ADD_OPTIONS = [
+    { key: 'cita', label: 'Cita en el calendario', icon: '<rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>' },
+    { key: 'weekend', label: 'Plan para un día', icon: '<path d="M12 2v20M2 12h20"></path>' },
+    { key: 'compra', label: 'Algo que comprar', icon: '<circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>' },
+    { key: 'tarea', label: 'Tarea que hacer', icon: '<polyline points="20 6 9 17 4 12"></polyline>' },
+    { key: 'casa', label: 'Algo para la casa nueva', icon: '<path d="M3 9.5l9-7 9 7V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path><polyline points="9 21 9 12 15 12 15 21"></polyline>' }
+  ];
+
+  var overlayEl = document.getElementById('addModalOverlay');
+  var sheetEl = document.getElementById('addModalSheet');
+
+  function openAddModal() { renderAddMenu(); overlayEl.hidden = false; }
+  function closeAddModal() { overlayEl.hidden = true; sheetEl.innerHTML = ''; }
+  overlayEl.addEventListener('click', function (e) { if (e.target === overlayEl) closeAddModal(); });
+  document.getElementById('fabAddBtn').addEventListener('click', openAddModal);
+
+  function iconSvg(path) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
+  }
+
+  function renderAddMenu() {
+    sheetEl.innerHTML = '';
+    var title = document.createElement('p'); title.className = 'modal-title'; title.textContent = '¿Qué quieres añadir?';
+    sheetEl.appendChild(title);
+    ADD_OPTIONS.forEach(function (opt) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'add-option';
+      btn.innerHTML = iconSvg(opt.icon) + '<span>' + opt.label + '</span>';
+      btn.addEventListener('click', function () { renderAddForm(opt.key); });
+      sheetEl.appendChild(btn);
+    });
+  }
+
+  function modalBack() {
+    var back = document.createElement('button'); back.type = 'button'; back.className = 'modal-back'; back.textContent = '‹ Atrás';
+    back.addEventListener('click', renderAddMenu);
+    return back;
+  }
+  function fieldWrap(labelText, inputEl) {
+    var w = document.createElement('div'); w.className = 'modal-field';
+    var lab = document.createElement('label'); lab.textContent = labelText;
+    w.appendChild(lab); w.appendChild(inputEl);
+    return w;
+  }
+
+  function renderAddForm(key) {
+    sheetEl.innerHTML = '';
+    sheetEl.appendChild(modalBack());
+
+    if (key === 'cita') {
+      var title = document.createElement('p'); title.className = 'modal-title'; title.textContent = 'Cita en el calendario';
+      sheetEl.appendChild(title);
+      var dateInput = document.createElement('input'); dateInput.type = 'date'; dateInput.value = isoDate(today);
+      sheetEl.appendChild(fieldWrap('Día', dateInput));
+      var timeInput = document.createElement('input'); timeInput.type = 'time';
+      sheetEl.appendChild(fieldWrap('Hora (opcional)', timeInput));
+      var titleInput = document.createElement('input'); titleInput.type = 'text'; titleInput.placeholder = 'Ej. Dentista de Gael';
+      sheetEl.appendChild(fieldWrap('¿Qué es?', titleInput));
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-primary'; btn.textContent = 'Añadir cita';
+      btn.addEventListener('click', function () {
+        if (!titleInput.value.trim()) { titleInput.focus(); return; }
+        addEvent(dateInput.value, timeInput.value, titleInput.value, 'cita');
+        viewedMonday = mondayOf(new Date(dateInput.value + 'T00:00:00'));
+        viewedMonth = new Date(viewedMonday.getFullYear(), viewedMonday.getMonth(), 1);
+        renderWeek();
+        renderMonth();
+        setTab('calendario');
+        closeAddModal();
+        showToast('Cita añadida');
+      });
+      var actions = document.createElement('div'); actions.className = 'modal-actions'; actions.appendChild(btn);
+      sheetEl.appendChild(actions);
+      titleInput.focus();
+      return;
+    }
+
+    if (key === 'weekend') {
+      var title2 = document.createElement('p'); title2.className = 'modal-title'; title2.textContent = 'Plan para un día';
+      sheetEl.appendChild(title2);
+      var planDateInput = document.createElement('input'); planDateInput.type = 'date'; planDateInput.value = isoDate(addDays(viewedMonday, 5));
+      sheetEl.appendChild(fieldWrap('Día', planDateInput));
+      var planInput = document.createElement('textarea'); planInput.placeholder = 'Ej. Comida en casa de los abuelos';
+      sheetEl.appendChild(fieldWrap('Plan', planInput));
+      var btn2 = document.createElement('button'); btn2.type = 'button'; btn2.className = 'btn-primary'; btn2.textContent = 'Añadir plan';
+      btn2.addEventListener('click', function () {
+        if (!planInput.value.trim()) { planInput.focus(); return; }
+        if (!planDateInput.value) { planDateInput.focus(); return; }
+        addEvent(planDateInput.value, '', planInput.value, 'plan');
+        viewedMonday = mondayOf(new Date(planDateInput.value + 'T00:00:00'));
+        viewedMonth = new Date(viewedMonday.getFullYear(), viewedMonday.getMonth(), 1);
+        renderWeek();
+        renderMonth();
+        setTab('calendario');
+        closeAddModal();
+        showToast('Plan añadido');
+      });
+      var actions2 = document.createElement('div'); actions2.className = 'modal-actions'; actions2.appendChild(btn2);
+      sheetEl.appendChild(actions2);
+      planInput.focus();
+      return;
+    }
+
+    if (key === 'compra') {
+      var title3 = document.createElement('p'); title3.className = 'modal-title'; title3.textContent = 'Algo que comprar';
+      sheetEl.appendChild(title3);
+      var nameInput3 = document.createElement('input'); nameInput3.type = 'text'; nameInput3.placeholder = 'Ej. Aceite de oliva';
+      sheetEl.appendChild(fieldWrap('Producto', nameInput3));
+      var catSelect3 = document.createElement('select');
+      SHOP_CATEGORIES.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; catSelect3.appendChild(o); });
+      sheetEl.appendChild(fieldWrap('Categoría', catSelect3));
+      var btn3 = document.createElement('button'); btn3.type = 'button'; btn3.className = 'btn-primary'; btn3.textContent = 'Añadir a la compra';
+      btn3.addEventListener('click', function () {
+        if (!nameInput3.value.trim()) { nameInput3.focus(); return; }
+        addShoppingItem(nameInput3.value, catSelect3.value);
+        setTab('compra');
+        closeAddModal();
+        showToast('Añadido a la lista de la compra');
+      });
+      var actions3 = document.createElement('div'); actions3.className = 'modal-actions'; actions3.appendChild(btn3);
+      sheetEl.appendChild(actions3);
+      nameInput3.focus();
+      return;
+    }
+
+    if (key === 'tarea') {
+      var title4 = document.createElement('p'); title4.className = 'modal-title'; title4.textContent = 'Tarea que hacer';
+      sheetEl.appendChild(title4);
+      var taskInput = document.createElement('textarea'); taskInput.placeholder = 'Ej. Renovar el seguro del coche';
+      sheetEl.appendChild(fieldWrap('¿Qué hay que hacer? (se guarda en las notas de esta semana)', taskInput));
+      var btn4 = document.createElement('button'); btn4.type = 'button'; btn4.className = 'btn-primary'; btn4.textContent = 'Añadir tarea';
+      btn4.addEventListener('click', function () {
+        if (!taskInput.value.trim()) { taskInput.focus(); return; }
+        var wk = ensureWeek(weekKeyOf(mondayOf(today)));
+        wk.weekNotes = (wk.weekNotes ? wk.weekNotes + '\n' : '') + taskInput.value.trim();
+        publishNow();
+        viewedMonday = mondayOf(today);
+        renderWeek();
+        setTab('calendario');
+        closeAddModal();
+        showToast('Tarea añadida');
+      });
+      var actions4 = document.createElement('div'); actions4.className = 'modal-actions'; actions4.appendChild(btn4);
+      sheetEl.appendChild(actions4);
+      taskInput.focus();
+      return;
+    }
+
+    if (key === 'casa') {
+      var title5 = document.createElement('p'); title5.className = 'modal-title'; title5.textContent = 'Algo para la casa nueva';
+      sheetEl.appendChild(title5);
+      var roomSelect5 = document.createElement('select');
+      state.decor.rooms.forEach(function (r) { var o = document.createElement('option'); o.value = r.id; o.textContent = r.name; roomSelect5.appendChild(o); });
+      sheetEl.appendChild(fieldWrap('Estancia', roomSelect5));
+      var nameInput5 = document.createElement('input'); nameInput5.type = 'text'; nameInput5.placeholder = 'Ej. Lámpara de pie';
+      sheetEl.appendChild(fieldWrap('¿Qué necesitáis?', nameInput5));
+      var prioSelect5 = document.createElement('select');
+      DECOR_PRIORITIES.forEach(function (p) { var o = document.createElement('option'); o.value = p.key; o.textContent = p.label; if (p.key === 'pronto') o.selected = true; prioSelect5.appendChild(o); });
+      sheetEl.appendChild(fieldWrap('Prioridad', prioSelect5));
+      var linkInput5 = document.createElement('input'); linkInput5.type = 'text'; linkInput5.placeholder = 'Ej. enlace de Amazon, IKEA…';
+      sheetEl.appendChild(fieldWrap('Enlace (opcional)', linkInput5));
+      var btn5 = document.createElement('button'); btn5.type = 'button'; btn5.className = 'btn-primary'; btn5.textContent = 'Añadir';
+      btn5.addEventListener('click', function () {
+        if (!nameInput5.value.trim()) { nameInput5.focus(); return; }
+        addDecorItem(roomSelect5.value, nameInput5.value, prioSelect5.value, linkInput5.value);
+        setTab('casa');
+        closeAddModal();
+        showToast('Añadido a casa nueva');
+      });
+      var actions5 = document.createElement('div'); actions5.className = 'modal-actions'; actions5.appendChild(btn5);
+      sheetEl.appendChild(actions5);
+      nameInput5.focus();
+      return;
+    }
+  }
+
+  // ---------- navegación por pestañas ----------
+  function setTab(tab) {
+    document.getElementById('sectionInicio').hidden = tab !== 'inicio';
+    document.getElementById('sectionCalendario').hidden = tab !== 'calendario';
+    document.getElementById('sectionCompra').hidden = tab !== 'compra';
+    document.getElementById('sectionCasa').hidden = tab !== 'casa';
+    document.getElementById('tabInicio').classList.toggle('is-active', tab === 'inicio');
+    document.getElementById('tabCalendario').classList.toggle('is-active', tab === 'calendario');
+    document.getElementById('tabCompra').classList.toggle('is-active', tab === 'compra');
+    document.getElementById('tabCasa').classList.toggle('is-active', tab === 'casa');
+    if (tab === 'inicio') renderHome();
+    window.scrollTo(0, 0);
+    try { localStorage.setItem('semanaEnCasa.tab', tab); } catch (e) {}
+  }
+  document.getElementById('tabInicio').addEventListener('click', function () { setTab('inicio'); });
+  document.getElementById('tabCalendario').addEventListener('click', function () { setTab('calendario'); });
+  document.getElementById('tabCompra').addEventListener('click', function () { setTab('compra'); });
+  document.getElementById('tabCasa').addEventListener('click', function () { setTab('casa'); });
+
+  document.getElementById('weekPrev').addEventListener('click', function () { viewedMonday = addDays(viewedMonday, -7); renderWeek(); });
+  document.getElementById('weekNext').addEventListener('click', function () { viewedMonday = addDays(viewedMonday, 7); renderWeek(); });
+  document.getElementById('weekToday').addEventListener('click', function () { viewedMonday = mondayOf(today); renderWeek(); });
+  document.getElementById('weekJump').addEventListener('change', function (e) {
+    if (!e.target.value) return;
+    viewedMonday = mondayOf(new Date(e.target.value + 'T00:00:00'));
+    renderWeek();
+  });
+  document.getElementById('monthPrev').addEventListener('click', function () { viewedMonth = addMonths(viewedMonth, -1); renderMonth(); });
+  document.getElementById('monthNext').addEventListener('click', function () { viewedMonth = addMonths(viewedMonth, 1); renderMonth(); });
+  document.getElementById('monthToday').addEventListener('click', function () { viewedMonth = new Date(today.getFullYear(), today.getMonth(), 1); renderMonth(); });
+
+  function setView(view) {
+    var isWeek = view === 'week';
+    document.getElementById('weekView').hidden = !isWeek;
+    document.getElementById('monthView').hidden = isWeek;
+    document.getElementById('weekNav').hidden = !isWeek;
+    document.getElementById('viewWeekBtn').classList.toggle('is-active', isWeek);
+    document.getElementById('viewMonthBtn').classList.toggle('is-active', !isWeek);
+    if (!isWeek) renderMonth();
+    try { localStorage.setItem('semanaEnCasa.view', view); } catch (e) {}
+  }
+  document.getElementById('viewWeekBtn').addEventListener('click', function () { setView('week'); });
+  document.getElementById('viewMonthBtn').addEventListener('click', function () { setView('month'); });
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg, isError) {
+    toastEl.textContent = msg;
+    toastEl.className = isError ? 'show error' : 'show';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.className = ''; }, 2200);
+  }
+
+
+  function commit(path, value) { deepSet(state, path, value); publishNow(); }
+
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (!el.classList || !el.classList.contains('editable')) return;
+    if (el.id === 'travelLunes') { ensureWeek(weekKey).travel.lunes = el.checked; publishNow(); renderWeek(); return; }
+    if (el.id === 'travelMiercoles') { ensureWeek(weekKey).travel.miercoles = el.checked; publishNow(); renderWeek(); return; }
+    if (el.id === 'vacationAlicia') { ensureWeek(weekKey).vacations.alicia = el.checked; publishNow(); renderWeek(); return; }
+    if (el.tagName === 'SELECT') {
+      commit(el.dataset.field, el.value);
+      var f = el.dataset.field || '';
+      if (f.indexOf('config.defaultDropoffs') === 0 || f.indexOf('config.defaultPickups') === 0) renderWeek();
+      else renderSummary();
+    }
+  });
+  var noteTimers = {};
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.tagName === 'TEXTAREA' && el.classList.contains('editable')) {
+      var field = el.dataset.field, val = el.value;
+      deepSet(state, field, val);
+      renderSummary();
+      clearTimeout(noteTimers[field]);
+      noteTimers[field] = setTimeout(function () { publishNow(); }, 900);
+    }
+  });
+
+  renderActivitiesConfig();
+  renderPickupDefaultsConfig();
+  renderWeek();
+  renderShopping();
+  renderDecor();
+  renderHome();
+  try {
+    var savedView = localStorage.getItem('semanaEnCasa.view');
+    if (savedView === 'month') setView('month');
+  } catch (e) {}
+  try {
+    var savedTab = localStorage.getItem('semanaEnCasa.tab');
+    if (savedTab === 'compra' || savedTab === 'casa' || savedTab === 'calendario' || savedTab === 'inicio') setTab(savedTab);
+  } catch (e) {}
+
+})();
+</script>
+</body>
+</html>
