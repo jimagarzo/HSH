@@ -522,6 +522,19 @@
   .resumen-events { display: flex; flex-direction: column; gap: 3px; }
   .resumen-notes-text { white-space: pre-wrap; }
 
+  /* ---------- horario escolar (Gael) ---------- */
+  .modal-sheet--horario { max-width: 640px; max-height: 88vh; }
+  .horario-sub { color: var(--ink-soft); font-size: 13px; margin: -4px 0 16px; }
+  .horario-table-wrap { overflow-x: auto; }
+  .horario-table { border-collapse: collapse; width: 100%; min-width: 480px; }
+  .horario-table th, .horario-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; font-size: 12.5px; }
+  .horario-table thead th { font-size: 11px; color: var(--ink-soft); font-weight: 700; border-bottom: 2px solid var(--line); background: var(--surface-soft); padding-top: 10px; padding-bottom: 10px; }
+  .horario-table tbody th { font-weight: 700; font-size: 11.5px; color: var(--ink-soft); white-space: nowrap; text-align: left; }
+  .horario-table tbody tr:last-child th, .horario-table tbody tr:last-child td { border-bottom: none; }
+  .horario-tag { display: inline-block; min-width: 34px; padding: 4px 7px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: 11.5px; letter-spacing: .02em; }
+  .horario-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; font-size: 12px; color: var(--ink-soft); }
+  .horario-legend span b { color: var(--ink); }
+
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   @media (max-width: 480px) {
     .wrap { padding: 16px 12px 88px; }
@@ -695,6 +708,10 @@
   <div class="modal-sheet modal-sheet--resumen" id="resumenModalSheet"></div>
 </div>
 
+<div class="modal-overlay" id="horarioModalOverlay" hidden="">
+  <div class="modal-sheet modal-sheet--horario" id="horarioModalSheet"></div>
+</div>
+
 <div id="toast"></div>
 
 <script id="state-data" type="application/json">{"config":{"natacion":{"days":["martes","jueves"],"start":"17:30","end":"18:15"},"ingles":{"days":["martes","jueves"],"start":"16:00","end":"17:00"},"baloncesto":{"days":["lunes","miercoles"],"start":"16:00","end":"17:00"},"defaultDropoffs":{"lunes":{"colegio":"José","baloncesto":"José"},"martes":{"colegio":"Pepe y Ami Tere"},"miercoles":{},"jueves":{},"viernes":{}},"defaultPickups":{"lunes":{"colegio":"Amparo","baloncesto":"Alicia"},"martes":{"colegio":"Pepe y Ami Tere"},"miercoles":{},"jueves":{},"viernes":{}}},"weeks":{"2026-09-07":{"travel":{"lunes":false,"miercoles":false},"dropoffs":{"lunes":{"colegio":"José","natacion":""},"martes":{"colegio":"","ingles":""},"miercoles":{"colegio":"","natacion":""},"jueves":{"colegio":"","ingles":""},"viernes":{"colegio":""}},"pickups":{"lunes":{"colegio":"Amparo","natacion":""},"martes":{"colegio":"","ingles":""},"miercoles":{"colegio":"","natacion":""},"jueves":{"colegio":"","ingles":""},"viernes":{"colegio":""}},"notes":{"lunes":"","martes":"","miercoles":"","jueves":"","viernes":"","sabado":"Concierto Tikiti","domingo":""},"weekNotes":"","vacations":{"alicia":false}},"2026-09-14":{"travel":{"lunes":false,"miercoles":false},"pickups":{},"dropoffs":{},"notes":{"lunes":"Traer: Lengua Castellana (libro 1º trimestre), Matemáticas (libro 1º trimestre) y Cuadernillo de Matemáticas (1º trimestre)","martes":"Traer: C. Naturales","miercoles":"Traer: C. Sociales\nLlevar libro de plástica","jueves":"Traer: Lectura Eficaz y el librito de lectura del mismo título\nLlevar libro de música","viernes":"Traer: Religión católica","sabado":"","domingo":""},"weekNotes":"Los libros de lectura de El Barco de Vapor se dejan para más adelante; de momento no hace falta traerlos.","vacations":{"alicia":false}},"2026-11-16":{"travel":{"lunes":false,"miercoles":false},"pickups":{},"dropoffs":{},"notes":{"lunes":"","martes":"","miercoles":"","jueves":"","viernes":"","sabado":"","domingo":""},"weekNotes":"Esta semana es la Noche Blanca en Zamora","vacations":{"alicia":true}}},"shopping":{"items":[{"id":"imtv7ebcp7wr9q","name":"Melocotones","category":"Frutería y verdura","done":false}]},"decor":{"rooms":[{"id":"salon","name":"Salón"},{"id":"cocina","name":"Cocina"},{"id":"dormitorio-principal","name":"Dormitorio principal"},{"id":"habitacion-gael","name":"Habitación de Gael"},{"id":"bano","name":"Baño"},{"id":"recibidor","name":"Recibidor / Entrada"},{"id":"terraza","name":"Terraza / Exterior"},{"id":"imtvrrmsbh1pqb","name":"Habitación Arriba"}],"items":[{"id":"imtvrhfizqxv0u","roomId":"salon","name":"Mueble Salón USM","priority":"urgente","done":false},{"id":"imtvriaywy3xuz","roomId":"salon","name":"Alfombra","priority":"pronto","done":false},{"id":"imtvrjvo12v8ua","roomId":"habitacion-gael","name":"Silla Estudio","priority":"urgente","done":false,"links":[{"id":"imtyl3316lbzou","url":"https://www.zarahome.com/es/silla-escritorio-infantil-ruedas-piping-l41684073?pelement=513395940&colorId=999&utm_source=google&utm_medium=cpc&utm_campaign=ZH_PER_AO_GADS_ES_SHOPPING_BRAND_MIX_LIVINGROOM&gad_source=1&gad_campaignid=19407113718&gbraid=0AAAAADgqAbVci1IDu14YhNEJ9oyFNj5J0&gclid=Cj0KCQjw8JPVBhD-ARIsAO691sGdtve2fnZs46H7yFa-HTKcl1Z19P_vSE2K2LDtU0e9T0sDqj3AE9oaArwPEALw_wcB"},{"id":"imtyl8n18w96dd","url":"https://www.zarahome.com/es/silla-escritorio-infantil-ruedas-metal-l42698073?lk=true&pelement=507789920&colorId=305"}]},{"id":"imtvrkg1ck48p8","roomId":"habitacion-gael","name":"Mesa Escritorio","priority":"urgente","done":false,"links":[{"id":"imtyl1z52enivf","url":"https://topmueble.com/escritorios/2574-9030-escritorio-con-cajones-gabriella.html?gad_source=1&gad_campaignid=22509976683&gbraid=0AAAAADGbq1w1cnytz7TLIAWNC7CyInS49&gclid=Cj0KCQjw8JPVBhD-ARIsAO691sGFUh_8IHrsPqIyjk_2QEPLjnI7f0hPY99sGcyVCTgUod_pOu7jjcQaAm5fEALw_wcB#/306-color-blanco_naranja"},{"id":"imtyl83yjy86tm","url":"https://www.zarahome.com/es/escritorio-infantil-madera-l42630072"},{"id":"imtylcxn8kp2x6","url":"https://www.ikea.com/es/es/p/relatera-escritorio-blanco-s29552864/"},{"id":"imtzzxir2u7q0k","url":"https://www.laredoute.es/ppdp/prod-351052841.aspx?dim1=1&dim2=1&aw_affid=323889&cod=AFF00082042ES&affid=323889&idname=Cj0KCQjwk5nVBhDiARIsAHNGqadI2X2rWc9SflORD8vdDqpqCgbjzRD6iRgBLg_r3wAgFUilg5AG5SoaAlbYEALw_wcB&awc=10497_1789314931_e01608cd939f227c76eda4494952360a&_branch_referrer=H4sIAAAAAAAAA5VSW2%2BbMBT%2BNeRtxNhAYBKaCISsardpQbu%2BWAfbgBMHO4aUrg%2F97TNttYdpL5N8Offv8znup8mMb9drZX0wxldyOK13aflzKB70NDXvPBwSkwGFWQ6r5aBnYVkPw0QlzwIUppvVE3A6imcDWj0xOBuQ3ZDVvTZg5aPwMCrq2nmUZKc%2FaTTYJCkJQrepQEGMEsZTkrYYb9gmFhzCMA3TCJMYgcu1AiZ5L15BRsH0wMH%2BoubaKDn2wma3UozGan5lk0P0MN5r3akFfWFi5NA5cbLQtpI57z%2BLLOUJJkmSrtzLW1CqAcf5alXWL53ySO7hyq15nn0FVnB9nYQvRmcyhpvlchTekChAEU7CwIfRPHik4vIceKQMPBw7Eb%2BKMNOFDnfqC6qzMb2oeVUhhBKMQryrl8i%2FwyQf4CycpTii2%2BLzcT5Fw9dtX8r8cDPm7z%2FuL8Bv8Hdsv7G0btWnQ5nc8%2FJiLkXXHB8PZSwP3fauo5bMeVd9kaqL8n1Ua8hV82OX3810Zttnimwh%2B%2F8Ts6IV1rqu08bqeXQD%2BqAb%2BTIPaN3H%2BA3T%2FC0cewIAAA%3D%3D&%243p=a_awin&awin_merchant_id=10497&~ad_set_id=0&~campaign=Shoparize%20CSS&~click_id=10497_1789314931_e01608cd939f227c76eda4494952360a&~creative_id=0&~secondary_publisher=Kiesproduct%20%22Google%20Shopping%20traffic%22&~secondary_publisher_id=323889&_branch_match_id=1627711677641940298"},{"id":"imu002bz0t92fh","url":"https://premiumxl.es/collections/escritorios-infantiles/products/escritorio-infantil-ajustable-en-altura-ringe-pro-tec"},{"id":"imu1peaznetxsg","url":"https://kenayhome.com/es/17314-dalia-escritorio-natural-patas-blancas-infantil.html"},{"id":"imu1pwqmvhjn06","url":"https://kenayhome.com/es/17316-dalia-escritorio-topo-infantil.html"}]},{"id":"imtvrky9t5f6f3","roomId":"habitacion-gael","name":"Alfombra","priority":"pronto","done":false},{"id":"imtvrn8hg2g4gd","roomId":"salon","name":"Cambiar halógenos","priority":"urgente","done":false},{"id":"imtvrolmuhc602","roomId":"recibidor","name":"Mueble Recibidor","priority":"cuando-se-pueda","done":false},{"id":"imtvrq8eyy5rf8","roomId":"recibidor","name":"Lámpara Escalera","priority":"urgente","done":false},{"id":"imtvrrd9r0lc8t","roomId":"dormitorio-principal","name":"Cortinas / Estores","priority":"urgente","done":false},{"id":"imtvs20ukzmiwd","roomId":"dormitorio-principal","name":"Lámpara","priority":"cuando-se-pueda","done":false}]},"events":[{"id":"imtv2jd3zzg1yz","date":"2026-09-11","time":"","title":"Concierto Salamanca La Plazuela","type":"plan"},{"id":"imtv92oh23ayhk","date":"2026-10-01","time":"","title":"Piscina Gael. 17,30h","type":"plan"}]}</script>
@@ -764,6 +781,27 @@
     t.textContent = uni;
     return t;
   }
+  // Horario escolar fijo de Gael (1º EP-B, Colegio Amor de Dios, curso 2026-2027).
+  // Es un dato de referencia que cambia poco (normalmente una vez por trimestre),
+  // así que se guarda aquí como constante en vez de en el estado sincronizado:
+  // no hace falta editarlo desde la app, solo consultarlo.
+  var HORARIO_GAEL = {
+    colegio: 'Colegio Amor de Dios',
+    curso: '1º EP-B',
+    cursoEscolar: '2026-2027',
+    materias: {
+      MAT: 'Matemáticas', LEN: 'Lengua Castellana', ING: 'Inglés', MUS: 'Música',
+      EF: 'Educación Física', REL: 'Religión', CS: 'C. Sociales', PLAS: 'Plástica', CN: 'C. Naturales'
+    },
+    periodos: [
+      { hora: '9:00',  lunes: 'MAT', martes: 'ING',  miercoles: 'LEN', jueves: 'LEN', viernes: 'LEN' },
+      { hora: '10:00', lunes: 'LEN', martes: 'MAT',  miercoles: 'MUS', jueves: 'EF',  viernes: 'MAT' },
+      { hora: '11:00', lunes: 'ING', martes: 'LEN',  miercoles: 'EF',  jueves: 'LEN', viernes: 'REL' },
+      { hora: '12:00', lunes: 'CS',  martes: 'PLAS', miercoles: 'MAT', jueves: 'MAT', viernes: 'CN'  },
+      { hora: '13:00', lunes: 'EF',  martes: 'REL',  miercoles: 'ING', jueves: 'CN',  viernes: 'CS'  }
+    ]
+  };
+
   var WIN_START = 7 * 60, WIN_END = 20 * 60, WIN_LEN = WIN_END - WIN_START;
 
   var HOLIDAY_RANGES = [
@@ -2178,6 +2216,78 @@
   }
   resumenOverlayEl.addEventListener('click', function (e) { if (e.target === resumenOverlayEl) closeResumenModal(); });
 
+  // ---------- horario escolar (Gael) ----------
+  var horarioOverlayEl = document.getElementById('horarioModalOverlay');
+  var horarioSheetEl = document.getElementById('horarioModalSheet');
+
+  function renderHorarioModal() {
+    horarioSheetEl.innerHTML = '';
+    var h = HORARIO_GAEL;
+
+    var head = document.createElement('div'); head.className = 'resumen-head';
+    var title = document.createElement('p'); title.className = 'modal-title'; title.textContent = 'Horario colegio · Gael';
+    head.appendChild(title);
+    var closeBtn = document.createElement('button'); closeBtn.type = 'button'; closeBtn.className = 'resumen-close';
+    closeBtn.setAttribute('aria-label', 'Cerrar'); closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', closeHorarioModal);
+    head.appendChild(closeBtn);
+    horarioSheetEl.appendChild(head);
+
+    var sub = document.createElement('p'); sub.className = 'horario-sub';
+    sub.textContent = h.colegio + ' · ' + h.curso + ' · curso ' + h.cursoEscolar;
+    horarioSheetEl.appendChild(sub);
+
+    var wrap = document.createElement('div'); wrap.className = 'horario-table-wrap';
+    var table = document.createElement('table'); table.className = 'horario-table';
+
+    var thead = document.createElement('thead');
+    var headRow = document.createElement('tr');
+    headRow.appendChild(document.createElement('th'));
+    ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'].forEach(function (d) {
+      var th = document.createElement('th'); th.textContent = d; headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    var tbody = document.createElement('tbody');
+    h.periodos.forEach(function (p) {
+      var row = document.createElement('tr');
+      var rowLabel = document.createElement('th'); rowLabel.textContent = p.hora; row.appendChild(rowLabel);
+      ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'].forEach(function (dayKey) {
+        var td = document.createElement('td');
+        var code = p[dayKey];
+        if (code) {
+          var tag = document.createElement('span'); tag.className = 'horario-tag';
+          tag.textContent = code; tag.title = h.materias[code] || code;
+          td.appendChild(tag);
+        }
+        row.appendChild(td);
+      });
+      tbody.appendChild(row);
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    horarioSheetEl.appendChild(wrap);
+
+    var legend = document.createElement('div'); legend.className = 'horario-legend';
+    Object.keys(h.materias).forEach(function (code) {
+      var item = document.createElement('span');
+      item.innerHTML = '<b>' + code + '</b> ' + h.materias[code];
+      legend.appendChild(item);
+    });
+    horarioSheetEl.appendChild(legend);
+  }
+
+  function openHorarioModal() {
+    renderHorarioModal();
+    horarioOverlayEl.hidden = false;
+  }
+  function closeHorarioModal() {
+    horarioOverlayEl.hidden = true;
+    horarioSheetEl.innerHTML = '';
+  }
+  horarioOverlayEl.addEventListener('click', function (e) { if (e.target === horarioOverlayEl) closeHorarioModal(); });
+
   function renderHome() {
     var grid = document.getElementById('homeGrid');
     grid.innerHTML = '';
@@ -2201,6 +2311,11 @@
       {
         tab: 'compra', title: 'Compra', stat: pendingShop ? (pendingShop + ' producto' + (pendingShop > 1 ? 's' : '') + ' pendiente' + (pendingShop > 1 ? 's' : '')) : 'Lista vacía — todo comprado.',
         icon: '<circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>'
+      },
+      {
+        title: 'Horario colegio (Gael)', stat: HORARIO_GAEL.curso + ' · ' + HORARIO_GAEL.cursoEscolar,
+        icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>',
+        onClick: openHorarioModal
       },
       {
         tab: 'casa', title: 'Casa nueva', stat: pendingDecorUrgent ? (pendingDecorUrgent + ' urgente' + (pendingDecorUrgent > 1 ? 's' : '')) : (pendingDecorTotal ? (pendingDecorTotal + ' cosas pendientes') : 'Nada pendiente por ahora.'),
