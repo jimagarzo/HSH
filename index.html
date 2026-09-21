@@ -1674,7 +1674,7 @@
 
       var items = document.createElement('div');
       items.className = 'default-pickup-items';
-      var acts = [{ key: 'colegio', label: 'Colegio' }].concat(activitiesFor(day.key));
+      var acts = [{ key: 'colegio', label: 'Colegio' }].concat(activitiesFor(day.key, todayMidnight()));
       acts.forEach(function (a) {
         var row = document.createElement('div');
         row.className = 'activity';
