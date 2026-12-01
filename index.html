@@ -300,8 +300,6 @@
   .summary-note-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
   .notes-label { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); }
-  .menu-row { display: flex; gap: 8px; margin: 6px 0 14px; }
-  .menu-row input { flex: 1; min-width: 0; font-size: 13px; }
   textarea.day-notes { width: 100%; min-height: 56px; resize: vertical; font-size: 13px; line-height: 1.4; }
   textarea.week-notes { width: 100%; min-height: 70px; resize: vertical; font-size: 13.5px; line-height: 1.45; }
 
@@ -520,6 +518,23 @@
   .resumen-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font-size: 13px; margin-bottom: 6px; }
   .resumen-line__label { font-weight: 700; color: var(--ink-faint); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; min-width: 62px; }
   .resumen-line__value { flex: 1 1 auto; }
+
+  /* ---------- menú semanal ---------- */
+  .menu-shopping { display: flex; align-items: flex-start; gap: 10px; background: linear-gradient(135deg, var(--accent-soft), var(--surface-soft)); color: var(--accent-strong); border: 1px solid var(--accent-soft); border-radius: 12px; padding: 12px 14px; margin-bottom: 18px; }
+  .menu-shopping svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--accent); }
+  .menu-shopping__text { font-size: 13px; font-weight: 600; line-height: 1.45; }
+  .menu-shopping__text b { font-weight: 800; }
+  .menu-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .menu-day-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; display: flex; flex-direction: column; gap: 4px; transition: transform .12s ease; }
+  .menu-day-card.is-today { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow); background: var(--surface-soft); }
+  .menu-day-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .menu-day-card__head .day-name { font-size: 14.5px; }
+  .menu-meal { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding: 8px 0; }
+  .menu-meal:first-of-type { border-top: none; padding-top: 0; }
+  .menu-meal svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
+  .menu-meal input { flex: 1; min-width: 0; font-size: 13px; border: none; background: transparent; padding: 2px 0; color: var(--ink); }
+  .menu-meal input:focus { outline: none; border-bottom: 1px solid var(--accent); }
+  .menu-meal input::placeholder { color: var(--ink-faint); }
   .resumen-activity { font-size: 13px; margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
   .resumen-activity__name { font-weight: 700; }
   .resumen-activity__who { color: var(--ink-soft); display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 12px; }
@@ -715,6 +730,10 @@
 
 <div class="modal-overlay" id="horarioModalOverlay" hidden="">
   <div class="modal-sheet modal-sheet--horario" id="horarioModalSheet"></div>
+</div>
+
+<div class="modal-overlay" id="menuModalOverlay" hidden="">
+  <div class="modal-sheet modal-sheet--resumen" id="menuModalSheet"></div>
 </div>
 
 <div id="toast"></div>
@@ -1106,6 +1125,7 @@
     renderDecor();
     renderHome();
     if (!resumenOverlayEl.hidden) renderResumenModal();
+    if (!menuOverlayEl.hidden) renderMenuModal();
   }
 
   function isEditingField() {
@@ -1458,22 +1478,6 @@
       }
     }
 
-    var menuLabel = document.createElement('div');
-    menuLabel.className = 'notes-label'; menuLabel.textContent = 'Menú';
-    card.appendChild(menuLabel);
-
-    var menuRow = document.createElement('div'); menuRow.className = 'menu-row';
-    var comidaInput = document.createElement('input');
-    comidaInput.type = 'text'; comidaInput.className = 'editable';
-    comidaInput.dataset.field = 'weeks.' + weekKey + '.menu.' + day.key + '.comida';
-    comidaInput.placeholder = 'Comida'; comidaInput.value = wk.menu[day.key].comida || '';
-    var cenaInput = document.createElement('input');
-    cenaInput.type = 'text'; cenaInput.className = 'editable';
-    cenaInput.dataset.field = 'weeks.' + weekKey + '.menu.' + day.key + '.cena';
-    cenaInput.placeholder = 'Cena'; cenaInput.value = wk.menu[day.key].cena || '';
-    menuRow.appendChild(comidaInput); menuRow.appendChild(cenaInput);
-    card.appendChild(menuRow);
-
     var notesLabel = document.createElement('div');
     notesLabel.className = 'notes-label'; notesLabel.textContent = 'Notas de la semana';
     card.appendChild(notesLabel);
@@ -1627,14 +1631,6 @@
       if (!wk.notes[day.key]) return null;
       var dot = document.createElement('span'); dot.className = 'summary-note-dot'; dot.title = wk.notes[day.key];
       return dot;
-    });
-
-    addRow('Comida', function (day) {
-      return wk.menu[day.key].comida || null;
-    });
-
-    addRow('Cena', function (day) {
-      return wk.menu[day.key].cena || null;
     });
 
     table.appendChild(tbody);
@@ -2207,9 +2203,6 @@
       block.appendChild(resumenLine('Planes', evWrap));
     }
 
-    if (wk.menu[day.key].comida) block.appendChild(resumenLine('Comida', wk.menu[day.key].comida));
-    if (wk.menu[day.key].cena) block.appendChild(resumenLine('Cena', wk.menu[day.key].cena));
-
     if (wk.notes[day.key]) {
       var notesEl = document.createElement('div'); notesEl.className = 'resumen-notes-text'; notesEl.textContent = wk.notes[day.key];
       block.appendChild(resumenLine('Notas', notesEl));
@@ -2277,6 +2270,118 @@
     resumenSheetEl.innerHTML = '';
   }
   resumenOverlayEl.addEventListener('click', function (e) { if (e.target === resumenOverlayEl) closeResumenModal(); });
+
+  // ---------- menú semanal ----------
+  var menuMonday = null;
+  var menuOverlayEl = document.getElementById('menuModalOverlay');
+  var menuSheetEl = document.getElementById('menuModalSheet');
+
+  function shoppingSummaryParagraph() {
+    var pending = state.shopping.items.filter(function (i) { return !i.done; }).map(function (i) { return i.name; });
+    if (!pending.length) return 'No hay nada pendiente en la lista de la compra.';
+    var text = pending.length === 1 ? pending[0] : pending.slice(0, -1).join(', ') + ' y ' + pending[pending.length - 1];
+    return 'Queda por comprar: ' + text + '.';
+  }
+
+  var MENU_ICON_SUN = '<circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>';
+  var MENU_ICON_MOON = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+  var MENU_ICON_CART = '<circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>';
+
+  function menuMealIcon(path) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
+  }
+
+  function buildMenuDay(day, date, wk, wKey) {
+    var block = document.createElement('div');
+    block.className = 'menu-day-card' + (isSameDay(date, today) ? ' is-today' : '');
+
+    var head = document.createElement('div'); head.className = 'menu-day-card__head';
+    head.innerHTML = '<span class="day-name">' + day.label + '</span><span class="day-date mono">' + fmtDate(date) + '</span>' +
+      (isSameDay(date, today) ? '<span class="badge-today">Hoy</span>' : '');
+    block.appendChild(head);
+
+    var comidaRow = document.createElement('div'); comidaRow.className = 'menu-meal';
+    comidaRow.innerHTML = menuMealIcon(MENU_ICON_SUN);
+    var comidaInput = document.createElement('input');
+    comidaInput.type = 'text'; comidaInput.className = 'editable';
+    comidaInput.dataset.field = 'weeks.' + wKey + '.menu.' + day.key + '.comida';
+    comidaInput.placeholder = 'Comida'; comidaInput.value = wk.menu[day.key].comida || '';
+    comidaRow.appendChild(comidaInput);
+    block.appendChild(comidaRow);
+
+    var cenaRow = document.createElement('div'); cenaRow.className = 'menu-meal';
+    cenaRow.innerHTML = menuMealIcon(MENU_ICON_MOON);
+    var cenaInput = document.createElement('input');
+    cenaInput.type = 'text'; cenaInput.className = 'editable';
+    cenaInput.dataset.field = 'weeks.' + wKey + '.menu.' + day.key + '.cena';
+    cenaInput.placeholder = 'Cena'; cenaInput.value = wk.menu[day.key].cena || '';
+    cenaRow.appendChild(cenaInput);
+    block.appendChild(cenaRow);
+
+    return block;
+  }
+
+  function renderMenuModal() {
+    menuSheetEl.innerHTML = '';
+    var monday = menuMonday;
+    var wKey = weekKeyOf(monday);
+    var wk = readWeek(wKey);
+    var dates = datesForWeek(monday);
+
+    var head = document.createElement('div'); head.className = 'resumen-head';
+    var title = document.createElement('p'); title.className = 'modal-title'; title.textContent = 'Menú semanal';
+    head.appendChild(title);
+    var closeBtn = document.createElement('button'); closeBtn.type = 'button'; closeBtn.className = 'resumen-close';
+    closeBtn.setAttribute('aria-label', 'Cerrar'); closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', closeMenuModal);
+    head.appendChild(closeBtn);
+    menuSheetEl.appendChild(head);
+
+    var nav = document.createElement('div'); nav.className = 'week-nav resumen-nav';
+    var prevBtn = document.createElement('button'); prevBtn.type = 'button'; prevBtn.className = 'navbtn';
+    prevBtn.setAttribute('aria-label', 'Semana anterior'); prevBtn.textContent = '‹';
+    prevBtn.addEventListener('click', function () { menuMonday = addDays(menuMonday, -7); renderMenuModal(); });
+    var todayBtn = document.createElement('button'); todayBtn.type = 'button'; todayBtn.className = 'navbtn navbtn--text'; todayBtn.textContent = 'Hoy';
+    todayBtn.addEventListener('click', function () { menuMonday = mondayOf(today); renderMenuModal(); });
+    var nextBtn = document.createElement('button'); nextBtn.type = 'button'; nextBtn.className = 'navbtn';
+    nextBtn.setAttribute('aria-label', 'Semana siguiente'); nextBtn.textContent = '›';
+    nextBtn.addEventListener('click', function () { menuMonday = addDays(menuMonday, 7); renderMenuModal(); });
+    var jumpInput = document.createElement('input'); jumpInput.type = 'date'; jumpInput.className = 'week-jump';
+    jumpInput.setAttribute('aria-label', 'Ir a la semana de esta fecha'); jumpInput.value = isoDate(monday);
+    jumpInput.addEventListener('change', function (e) {
+      if (!e.target.value) return;
+      menuMonday = mondayOf(new Date(e.target.value + 'T00:00:00'));
+      renderMenuModal();
+    });
+    nav.appendChild(prevBtn); nav.appendChild(todayBtn); nav.appendChild(nextBtn); nav.appendChild(jumpInput);
+    menuSheetEl.appendChild(nav);
+
+    var range = document.createElement('div'); range.className = 'resumen-range';
+    range.textContent = 'Semana del ' + fmtDate(dates[0]) + ' al ' + fmtDate(dates[6]);
+    menuSheetEl.appendChild(range);
+
+    var shop = document.createElement('div'); shop.className = 'menu-shopping';
+    shop.innerHTML = menuMealIcon(MENU_ICON_CART) + '<span class="menu-shopping__text"></span>';
+    shop.querySelector('.menu-shopping__text').textContent = shoppingSummaryParagraph();
+    menuSheetEl.appendChild(shop);
+
+    var board = document.createElement('div'); board.className = 'menu-board';
+    DAYS.forEach(function (day, i) {
+      board.appendChild(buildMenuDay(day, dates[i], wk, wKey));
+    });
+    menuSheetEl.appendChild(board);
+  }
+
+  function openMenuModal() {
+    menuMonday = mondayOf(today);
+    renderMenuModal();
+    menuOverlayEl.hidden = false;
+  }
+  function closeMenuModal() {
+    menuOverlayEl.hidden = true;
+    menuSheetEl.innerHTML = '';
+  }
+  menuOverlayEl.addEventListener('click', function (e) { if (e.target === menuOverlayEl) closeMenuModal(); });
 
   // ---------- horario escolar (Gael) ----------
   var horarioOverlayEl = document.getElementById('horarioModalOverlay');
@@ -2358,11 +2463,23 @@
     var pendingDecorUrgent = state.decor.items.filter(function (i) { return !i.done && i.priority === 'urgente'; }).length;
     var pendingDecorTotal = state.decor.items.filter(function (i) { return !i.done; }).length;
     var weekEventCount = currentWeekEventCount();
+    var homeMenuWk = readWeek(weekKeyOf(mondayOf(today)));
+    var menuFilled = 0;
+    DAYS.forEach(function (day) {
+      if (homeMenuWk.menu[day.key].comida) menuFilled++;
+      if (homeMenuWk.menu[day.key].cena) menuFilled++;
+    });
 
     var cards = [
       {
         tab: 'calendario', title: 'Calendario', stat: todaySummaryText(),
         icon: '<rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>'
+      },
+      {
+        title: 'Menú semanal',
+        stat: menuFilled === 0 ? 'Nada planificado esta semana.' : menuFilled + ' de 14 comidas planificadas.',
+        icon: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>',
+        onClick: openMenuModal
       },
       {
         title: 'Resumen semanal',
