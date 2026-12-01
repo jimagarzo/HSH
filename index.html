@@ -300,6 +300,8 @@
   .summary-note-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
   .notes-label { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); }
+  .menu-row { display: flex; gap: 8px; margin: 6px 0 14px; }
+  .menu-row input { flex: 1; min-width: 0; font-size: 13px; }
   textarea.day-notes { width: 100%; min-height: 56px; resize: vertical; font-size: 13px; line-height: 1.4; }
   textarea.week-notes { width: 100%; min-height: 70px; resize: vertical; font-size: 13.5px; line-height: 1.45; }
 
@@ -1174,8 +1176,21 @@
     });
   }
 
+  function blankMenu() {
+    return {
+      lunes: { comida: '', cena: '' }, martes: { comida: '', cena: '' }, miercoles: { comida: '', cena: '' },
+      jueves: { comida: '', cena: '' }, viernes: { comida: '', cena: '' }, sabado: { comida: '', cena: '' }, domingo: { comida: '', cena: '' }
+    };
+  }
   function blankWeekData() {
-    return { travel: { lunes: false, miercoles: false }, pickups: {}, dropoffs: {}, notes: { lunes: '', martes: '', miercoles: '', jueves: '', viernes: '', sabado: '', domingo: '' }, weekNotes: '', vacations: { alicia: false } };
+    return { travel: { lunes: false, miercoles: false }, pickups: {}, dropoffs: {}, notes: { lunes: '', martes: '', miercoles: '', jueves: '', viernes: '', sabado: '', domingo: '' }, menu: blankMenu(), weekNotes: '', vacations: { alicia: false } };
+  }
+  function applyMenuDefaults(saved) {
+    var blank = blankMenu(), out = {};
+    Object.keys(blank).forEach(function (d) {
+      out[d] = Object.assign({}, blank[d], (saved && saved[d]) || {});
+    });
+    return out;
   }
   function applyDayDefaults(saved, defaults) {
     var days = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'];
@@ -1198,6 +1213,7 @@
       pickups: applyDayDefaults(w.pickups, state.config.defaultPickups),
       dropoffs: applyDayDefaults(w.dropoffs, state.config.defaultDropoffs),
       notes: Object.assign(blank.notes, w.notes),
+      menu: applyMenuDefaults(w.menu),
       weekNotes: typeof w.weekNotes === 'string' ? w.weekNotes : '',
       vacations: Object.assign(blank.vacations, w.vacations)
     };
@@ -1442,6 +1458,22 @@
       }
     }
 
+    var menuLabel = document.createElement('div');
+    menuLabel.className = 'notes-label'; menuLabel.textContent = 'Menú';
+    card.appendChild(menuLabel);
+
+    var menuRow = document.createElement('div'); menuRow.className = 'menu-row';
+    var comidaInput = document.createElement('input');
+    comidaInput.type = 'text'; comidaInput.className = 'editable';
+    comidaInput.dataset.field = 'weeks.' + weekKey + '.menu.' + day.key + '.comida';
+    comidaInput.placeholder = 'Comida'; comidaInput.value = wk.menu[day.key].comida || '';
+    var cenaInput = document.createElement('input');
+    cenaInput.type = 'text'; cenaInput.className = 'editable';
+    cenaInput.dataset.field = 'weeks.' + weekKey + '.menu.' + day.key + '.cena';
+    cenaInput.placeholder = 'Cena'; cenaInput.value = wk.menu[day.key].cena || '';
+    menuRow.appendChild(comidaInput); menuRow.appendChild(cenaInput);
+    card.appendChild(menuRow);
+
     var notesLabel = document.createElement('div');
     notesLabel.className = 'notes-label'; notesLabel.textContent = 'Notas de la semana';
     card.appendChild(notesLabel);
@@ -1595,6 +1627,14 @@
       if (!wk.notes[day.key]) return null;
       var dot = document.createElement('span'); dot.className = 'summary-note-dot'; dot.title = wk.notes[day.key];
       return dot;
+    });
+
+    addRow('Comida', function (day) {
+      return wk.menu[day.key].comida || null;
+    });
+
+    addRow('Cena', function (day) {
+      return wk.menu[day.key].cena || null;
     });
 
     table.appendChild(tbody);
@@ -2167,6 +2207,9 @@
       block.appendChild(resumenLine('Planes', evWrap));
     }
 
+    if (wk.menu[day.key].comida) block.appendChild(resumenLine('Comida', wk.menu[day.key].comida));
+    if (wk.menu[day.key].cena) block.appendChild(resumenLine('Cena', wk.menu[day.key].cena));
+
     if (wk.notes[day.key]) {
       var notesEl = document.createElement('div'); notesEl.className = 'resumen-notes-text'; notesEl.textContent = wk.notes[day.key];
       block.appendChild(resumenLine('Notas', notesEl));
@@ -2602,7 +2645,8 @@
   var noteTimers = {};
   document.addEventListener('input', function (e) {
     var el = e.target;
-    if (el.tagName === 'TEXTAREA' && el.classList.contains('editable')) {
+    var isTextEditable = el.classList.contains('editable') && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && el.type === 'text'));
+    if (isTextEditable) {
       var field = el.dataset.field, val = el.value;
       deepSet(state, field, val);
       renderSummary();
