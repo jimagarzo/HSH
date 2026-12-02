@@ -1113,6 +1113,7 @@
       if (Array.isArray(parsed.decor.items)) s.decor.items = parsed.decor.items.slice();
     }
     if (Array.isArray(parsed.events)) s.events = parsed.events.slice();
+    if (Array.isArray(parsed.menuImports)) s.menuImports = parsed.menuImports.slice();
     return s;
   }
 
@@ -1185,6 +1186,49 @@
     if (isEditingField()) { pendingRemoteRerender = true; return; }
     state = mergeIntoDefaults(data);
     fullRerender();
+    importWeeklyMenu();
+  }
+
+  // ---------- importación del menú semanal (menu-semanal.json) ----------
+  // Cada viernes, el asistente de cocina publica en el repo un archivo
+  // menu-semanal.json con el menú (sábado a viernes) y la lista de la compra.
+  // La primera vez que alguien abre la app después, se vuelca a Firestore una
+  // sola vez (se recuerda su `id` en state.menuImports).
+  var menuImportChecked = false;
+  function importWeeklyMenu() {
+    if (menuImportChecked) return;
+    menuImportChecked = true;
+    fetch('menu-semanal.json?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (json) {
+        if (!json || !json.id) return;
+        var done = Array.isArray(state.menuImports) ? state.menuImports : [];
+        if (done.indexOf(json.id) !== -1) return;
+        (json.menu || []).forEach(function (m) {
+          if (!m || !m.fecha) return;
+          var date = new Date(m.fecha + 'T00:00:00');
+          var day = DAYS.find(function (d) { return d.dow === date.getDay(); });
+          if (!day) return;
+          var wk = ensureWeek(weekKeyOf(mondayOf(date)));
+          wk.menu = applyMenuDefaults(wk.menu);
+          if (m.comida) wk.menu[day.key].comida = m.comida;
+          if (m.cena) wk.menu[day.key].cena = m.cena;
+        });
+        var pending = {};
+        state.shopping.items.forEach(function (i) { if (!i.done) pending[i.name.trim().toLowerCase()] = true; });
+        (json.compra || []).forEach(function (c) {
+          var name = (c && c.name || '').trim();
+          if (!name || pending[name.toLowerCase()]) return;
+          var cat = SHOP_CATEGORIES.indexOf(c.category) !== -1 ? c.category : 'Otros';
+          state.shopping.items.push({ id: genId(), name: name, category: cat, done: false });
+          pending[name.toLowerCase()] = true;
+        });
+        state.menuImports = done.concat([json.id]).slice(-20);
+        publishNow();
+        fullRerender();
+        showToast('Menú semanal y compra añadidos');
+      })
+      .catch(function () { /* sin menú publicado: no pasa nada */ });
   }
 
   function waitForDb(cb) {
