@@ -1,0 +1,247 @@
+{
+  "id": "2026-12-05",
+  "generado": "2026-12-02T07:36:19+00:00",
+  "menu": [
+    {
+      "fecha": "2026-12-05",
+      "comida": "Pollo en salsa de coco suave con arroz basmati (fuego)",
+      "cena": "Hamburguesa casera de ternera con patatas y ensalada (airfryer)"
+    },
+    {
+      "fecha": "2026-12-06",
+      "comida": "Dal de lentejas rojas con calabaza, coco y arroz basmati (fuego)",
+      "cena": "Bacalao con costra de hierbas, calabaza asada y judías verdes (airfryer)"
+    },
+    {
+      "fecha": "2026-12-07",
+      "comida": "Invitados: verdinas con gambón y calamar (fuego) + quesadillas con guacamole y pico de gallo (airfryer) + tartar de salmón mexicano con hojas de arroz; niños: pollo al coco con arroz",
+      "cena": "Croquetas con crema de calabaza y zanahoria (airfryer + calentar)"
+    },
+    {
+      "fecha": "2026-12-08",
+      "comida": "Comodín: lentejas de bote con verduras y arroz (fuego)",
+      "cena": "Pizzetas de tortilla de trigo con calabacín, champiñón y maíz (airfryer)"
+    },
+    {
+      "fecha": "2026-12-09",
+      "comida": "",
+      "cena": "Empanadillas de atún y pisto con ensalada (airfryer)"
+    },
+    {
+      "fecha": "2026-12-10",
+      "comida": "Comodín: arroz con verduras y tortilla francesa (fuego)",
+      "cena": "Falafel en pita con salsa de yogur y pepino (airfryer)"
+    },
+    {
+      "fecha": "2026-12-11",
+      "comida": "",
+      "cena": "Shakshuka suave con pisto y pan de pita (fuego)"
+    }
+  ],
+  "compra": [
+    {
+      "name": "Fruta: mandarinas 1 kg",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Fruta: plátanos 6 uds",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Fruta: manzanas 750 g",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Fruta: peras 750 g",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Fruta: uvas sin pepitas 500 g",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Cebollas 1,5 kg",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Ajos 1 cabeza",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Jengibre fresco 1 trozo",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Pimientos rojos 3",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Pimientos verdes 2",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Calabacines 3",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Berenjena 1",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Zanahorias 1 kg",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Puerros 2",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Patatas 1 kg",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Lechugas 2",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Tomates 1,5 kg",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Pepinos 2",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Espinacas frescas 250 g",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Champiñones 400 g",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Aguacates 5",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Limas 5",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Limón 1",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Cebolletas 3",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Cilantro fresco 2 manojos",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Perejil fresco 1 manojo",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Contramuslos de pollo deshuesados 900 g",
+      "category": "Carnicería y pescado"
+    },
+    {
+      "name": "Jamón cocido 150 g",
+      "category": "Carnicería y pescado"
+    },
+    {
+      "name": "Pescado para congelar (a decidir en la pescadería)",
+      "category": "Carnicería y pescado"
+    },
+    {
+      "name": "Pan de hamburguesa integral 3 uds",
+      "category": "Panadería"
+    },
+    {
+      "name": "Pan de pita 6 uds",
+      "category": "Panadería"
+    },
+    {
+      "name": "Tortillas de trigo 16 uds",
+      "category": "Panadería"
+    },
+    {
+      "name": "Huevos 1 docena",
+      "category": "Lácteos y huevos"
+    },
+    {
+      "name": "Yogur griego 2",
+      "category": "Lácteos y huevos"
+    },
+    {
+      "name": "Queso en lonchas 3",
+      "category": "Lácteos y huevos"
+    },
+    {
+      "name": "Queso rallado para fundir 400 g",
+      "category": "Lácteos y huevos"
+    },
+    {
+      "name": "Quesitos 2 uds",
+      "category": "Lácteos y huevos"
+    },
+    {
+      "name": "Leche de coco 2 latas (800 ml)",
+      "category": "Despensa"
+    },
+    {
+      "name": "Arroz basmati 1 kg",
+      "category": "Despensa"
+    },
+    {
+      "name": "Lentejas rojas 250 g",
+      "category": "Despensa"
+    },
+    {
+      "name": "Verdinas 500 g",
+      "category": "Despensa"
+    },
+    {
+      "name": "Garbanzos cocidos 2 botes (800 g)",
+      "category": "Despensa"
+    },
+    {
+      "name": "Harina de garbanzo 1 paquete",
+      "category": "Despensa"
+    },
+    {
+      "name": "Tomate triturado 2 botes de 800 g",
+      "category": "Despensa"
+    },
+    {
+      "name": "Atún al natural 3 latas",
+      "category": "Despensa"
+    },
+    {
+      "name": "Maíz dulce 1 lata",
+      "category": "Despensa"
+    },
+    {
+      "name": "Hojas de arroz 1 paquete",
+      "category": "Despensa"
+    },
+    {
+      "name": "Obleas para empanadillas 2 paquetes",
+      "category": "Otros"
+    },
+    {
+      "name": "Lentejas cocidas 2 botes (800 g) (opcional)",
+      "category": "Despensa"
+    },
+    {
+      "name": "Huevos 6 (opcional)",
+      "category": "Lácteos y huevos"
+    },
+    {
+      "name": "Verduras congeladas para saltear 600 g (opcional)",
+      "category": "Congelados"
+    }
+  ]
+}
