@@ -5,37 +5,385 @@
     {
       "fecha": "2026-12-05",
       "comida": "Pollo en salsa de coco suave con arroz basmati (fuego)",
-      "cena": "Hamburguesa casera de ternera con patatas y ensalada (airfryer)"
+      "cena": "Hamburguesa casera de ternera con patatas y ensalada (airfryer)",
+      "detalle": {
+        "comida": {
+          "titulo": "Pollo en salsa de coco suave con arroz basmati",
+          "aparato": "Fuego",
+          "tiempo": "40 min",
+          "raciones": "3 + 3 raciones infantiles extra para el lunes",
+          "ingredientes": [
+            "900 g contramuslo de pollo deshuesado en dados",
+            "1 cebolla",
+            "2 dientes de ajo",
+            "1 trozo de jengibre (2 cm)",
+            "1 pimiento rojo",
+            "1 lata de leche de coco (400 ml)",
+            "200 g tomate triturado",
+            "1 cdta cúrcuma",
+            "1 cdta comino",
+            "1 cdta pimentón dulce",
+            "Un puñado de espinacas frescas",
+            "300 g arroz basmati (para hoy)",
+            "AOVE y sal"
+          ],
+          "pasos": [
+            "Dorar el pollo salpimentado en una cazuela con un chorrito de AOVE, 5 min. Reservar.",
+            "En la misma cazuela, pochar cebolla, ajo, jengibre rallado y pimiento en tiras, 8 min a fuego medio.",
+            "Añadir las especias, remover 1 min, y después el tomate y la leche de coco.",
+            "Volver a meter el pollo y cocer tapado 20 min a fuego suave. Al final, las espinacas 2 min.",
+            "Arroz basmati: lavar, 1 parte de arroz por 1,5 de agua con sal, 12 min tapado a fuego mínimo y 5 min de reposo."
+          ],
+          "conservacion": "Separa las 3 raciones extra para el lunes en un táper a la nevera en cuanto se temple (aguanta 3 días). El arroz del lunes, recién hecho.",
+          "notas": "Sin picante: es un curry suave pensado para los niños."
+        },
+        "cena": {
+          "titulo": "Hamburguesa casera de ternera con patatas y ensalada",
+          "aparato": "Airfryer",
+          "tiempo": "30 min",
+          "raciones": "3",
+          "ingredientes": [
+            "500 g carne picada de ternera",
+            "3 panes de hamburguesa integrales",
+            "3 lonchas de queso",
+            "Lechuga, tomate y cebolla",
+            "3 patatas medianas",
+            "Pimentón dulce, AOVE y sal"
+          ],
+          "pasos": [
+            "Patatas en gajos con 1 cda AOVE, pimentón y sal: airfryer 200º 20 min, agitando a mitad.",
+            "Formar 3 hamburguesas de 2 cm con la carne salpimentada.",
+            "Airfryer 200º 9-10 min (dar la vuelta a los 5). Último minuto, el queso por encima.",
+            "Tostar el pan 2 min en la airfryer y montar con lechuga, tomate y cebolla."
+          ],
+          "notas": "Especial de la semana (toca hamburguesa)."
+        }
+      }
     },
     {
       "fecha": "2026-12-06",
       "comida": "Dal de lentejas rojas con calabaza, coco y arroz basmati (fuego)",
-      "cena": "Bacalao con costra de hierbas, calabaza asada y judías verdes (airfryer)"
+      "cena": "Bacalao con costra de hierbas, calabaza asada y judías verdes (airfryer)",
+      "detalle": {
+        "comida": {
+          "titulo": "Dal de lentejas rojas con calabaza, coco y arroz basmati",
+          "aparato": "Fuego",
+          "tiempo": "35 min",
+          "raciones": "3 (+ sobras)",
+          "ingredientes": [
+            "250 g lentejas rojas",
+            "300 g calabaza en dados (de la que hay en casa)",
+            "400 ml leche de coco",
+            "400 g tomate triturado",
+            "1 cebolla",
+            "2 dientes de ajo",
+            "1 trozo de jengibre",
+            "1 cdta cúrcuma, 1 cdta comino, 1 cdta garam masala suave",
+            "Espinacas frescas",
+            "1/2 limón",
+            "Arroz basmati"
+          ],
+          "pasos": [
+            "Sofreír cebolla, ajo y jengibre 5 min. Añadir especias 1 min.",
+            "Agregar calabaza, lentejas lavadas, tomate, leche de coco y 400 ml de agua.",
+            "Cocer 20 min removiendo de vez en cuando, hasta que la lenteja se deshaga.",
+            "Al final, espinacas y unas gotas de limón. Servir con arroz."
+          ],
+          "conservacion": "Aguanta 4 días en nevera y congela muy bien."
+        },
+        "cena": {
+          "titulo": "Bacalao con costra de hierbas, calabaza asada y judías verdes",
+          "aparato": "Airfryer",
+          "tiempo": "25 min",
+          "raciones": "3",
+          "ingredientes": [
+            "3 lomos de bacalao (del congelador, descongelados en nevera desde el sábado)",
+            "3 cdas pan rallado",
+            "Perejil picado, 1 diente de ajo, ralladura de limón",
+            "400 g calabaza en dados (asada en el batch)",
+            "300 g judías verdes congeladas",
+            "AOVE y sal"
+          ],
+          "pasos": [
+            "Secar bien los lomos. Mezclar pan rallado, perejil, ajo picado, ralladura de limón y 1 cda AOVE; cubrir la parte de arriba del pescado.",
+            "Judías verdes congeladas: airfryer 190º 10 min con un poco de AOVE (o hervidas 8 min).",
+            "Bacalao: airfryer 190º 9-10 min, sin darle la vuelta.",
+            "Calentar la calabaza asada 3 min en la airfryer y servir todo junto."
+          ]
+        }
+      }
     },
     {
       "fecha": "2026-12-07",
       "comida": "Invitados: verdinas con gambón y calamar (fuego) + quesadillas con guacamole y pico de gallo (airfryer) + tartar de salmón mexicano con hojas de arroz; niños: pollo al coco con arroz",
-      "cena": "Croquetas con crema de calabaza y zanahoria (airfryer + calentar)"
+      "cena": "Croquetas con crema de calabaza y zanahoria (airfryer + calentar)",
+      "detalle": {
+        "comida": [
+          {
+            "titulo": "Verdinas con gambón y calamar",
+            "aparato": "Fuego",
+            "tiempo": "Base el domingo (1 h 15) + 10 min el lunes",
+            "raciones": "7 (4 adultos + 3 niños)",
+            "ingredientes": [
+              "500 g verdinas (en remojo desde el sábado por la noche)",
+              "1,5 l de fumé casero (espinas del congelador + cabezas de gambón)",
+              "1 cebolla, 1 pimiento verde, 2 dientes de ajo",
+              "1 tomate rallado",
+              "1 hoja de laurel, pimentón dulce",
+              "Gambón (lo compras en la pescadería; pelar y guardar las cabezas)",
+              "Calamar o sepia en tiras/anillas",
+              "Perejil, AOVE y sal"
+            ],
+            "pasos": [
+              "Domingo: fumé con espinas, cabezas de gambón, puerro, zanahoria y laurel, 25-30 min. Colar.",
+              "Sofrito de cebolla, pimiento y ajo 10 min; tomate rallado 5 min; 1 cdta pimentón.",
+              "Añadir verdinas escurridas, laurel y fumé hasta cubrir. Cocer a fuego muy suave 50-60 min, 'asustando' con agua fría 2 veces. Enfriar y a la nevera.",
+              "Lunes: calentar las verdinas a fuego suave. Saltear el calamar 2 min y añadirlo; el gambón pelado, los últimos 3-4 min (que no se pase).",
+              "Rectificar de sal y terminar con perejil."
+            ],
+            "conservacion": "La base aguanta 3 días en nevera. Con el marisco ya añadido, mejor consumir en el día.",
+            "notas": "Gana de un día para otro: por eso la base se hace el domingo."
+          },
+          {
+            "titulo": "Quesadillas con guacamole y pico de gallo",
+            "aparato": "Airfryer",
+            "tiempo": "25 min",
+            "raciones": "7 (para picar)",
+            "ingredientes": [
+              "10 tortillas de trigo",
+              "300 g queso rallado para fundir",
+              "150 g jamón cocido (versión niños)",
+              "200 g champiñones, 1/2 cebolla, cilantro (versión adultos)",
+              "3 aguacates, 1 lima, sal (guacamole)",
+              "3 tomates, 1/2 cebolla, cilantro, 1 lima (pico de gallo)"
+            ],
+            "pasos": [
+              "Saltear champiñón y cebolla 6 min (versión adultos).",
+              "Montar por la mañana: media tortilla con queso + jamón (niños) o queso + champiñón + cilantro (adultos); doblar. Tapar con film en la nevera.",
+              "Guacamole: aplastar aguacate con lima y sal, justo antes de servir.",
+              "Pico de gallo: tomate, cebolla y cilantro picados con lima y sal.",
+              "En el momento: airfryer 190º 5-6 min por tandas. Cortar en triángulos."
+            ],
+            "notas": "Nada de picante en ninguna."
+          },
+          {
+            "titulo": "Tartar de salmón estilo mexicano con hojas de arroz",
+            "aparato": "Sartén (hojas) + en frío",
+            "tiempo": "25 min",
+            "raciones": "7 (para picar)",
+            "ingredientes": [
+              "400 g salmón del congelador (congelado ≥5 días: seguro frente al anisakis), descongelado en nevera desde el sábado",
+              "2 aguacates",
+              "2 limas",
+              "2 cebolletas",
+              "Cilantro",
+              "AOVE y sal",
+              "Hojas de arroz (obleas) y aceite para freír"
+            ],
+            "pasos": [
+              "Cortar el salmón en dados pequeños con buen cuchillo, manteniéndolo frío.",
+              "Picar cebolleta y cilantro; aguacate en dados.",
+              "Justo antes de servir: mezclar salmón, aguacate, cebolleta y cilantro con zumo de lima, AOVE y sal.",
+              "Hojas de arroz: cortarlas en triángulos y freír unos segundos en aceite bien caliente hasta que se inflen. Escurrir en papel.",
+              "Servir el tartar en un bol con las hojas de arroz para mojar."
+            ],
+            "notas": "Alternativa sin freír: airfryer 200º 1-2 min con un poco de aceite pulverizado (vigilar, vuelan)."
+          },
+          {
+            "titulo": "Plan B niños: pollo al coco con arroz",
+            "aparato": "Fuego",
+            "tiempo": "15 min",
+            "raciones": "3 raciones infantiles",
+            "ingredientes": [
+              "Las 3 raciones de pollo al coco que se guardaron el sábado",
+              "150 g arroz basmati"
+            ],
+            "pasos": [
+              "Arroz recién hecho: 12 min tapado + 5 de reposo.",
+              "Calentar el pollo a fuego suave con un chorrito de agua, 5-6 min."
+            ]
+          }
+        ],
+        "cena": [
+          {
+            "titulo": "Croquetas con crema de calabaza y zanahoria",
+            "aparato": "Airfryer + fuego",
+            "tiempo": "15 min",
+            "raciones": "3",
+            "ingredientes": [
+              "Croquetas del congelador",
+              "Crema de calabaza y zanahoria (hecha en el batch)"
+            ],
+            "pasos": [
+              "Croquetas directamente congeladas: airfryer 190º 10-12 min, sin aceite o con un pulverizado ligero; agitar a mitad.",
+              "Calentar la crema a fuego suave."
+            ]
+          },
+          {
+            "titulo": "Crema de calabaza y zanahoria (batch)",
+            "aparato": "Fuego",
+            "tiempo": "35 min",
+            "raciones": "3 + 1 ración para congelar",
+            "ingredientes": [
+              "800 g calabaza",
+              "3 zanahorias",
+              "1 patata",
+              "1 cebolla",
+              "Caldo de verduras o agua",
+              "2 quesitos"
+            ],
+            "pasos": [
+              "Pochar la cebolla 5 min. Añadir calabaza, zanahoria y patata troceadas.",
+              "Cubrir justo con caldo y cocer 20-25 min.",
+              "Triturar con los quesitos y ajustar de sal."
+            ],
+            "conservacion": "4 días en nevera; congela muy bien."
+          }
+        ]
+      }
     },
     {
       "fecha": "2026-12-08",
       "comida": "Comodín: lentejas de bote con verduras y arroz (fuego)",
-      "cena": "Pizzetas de tortilla de trigo con calabacín, champiñón y maíz (airfryer)"
+      "cena": "Pizzetas de tortilla de trigo con calabacín, champiñón y maíz (airfryer)",
+      "detalle": {
+        "comida": {
+          "titulo": "Comodín: lentejas de bote con verduras y arroz",
+          "aparato": "Fuego",
+          "tiempo": "15 min",
+          "raciones": "3",
+          "ingredientes": [
+            "2 botes de lentejas cocidas (800 g)",
+            "300 g verduras congeladas",
+            "100 g arroz",
+            "1 cdta pimentón",
+            "Caldo o agua"
+          ],
+          "pasos": [
+            "Rehogar las verduras congeladas 5 min con AOVE.",
+            "Añadir pimentón, arroz y 400 ml de caldo; 12 min.",
+            "Incorporar las lentejas lavadas y 3 min más."
+          ],
+          "notas": "Solo si coméis en casa ese día."
+        },
+        "cena": {
+          "titulo": "Pizzetas de tortilla de trigo con calabacín, champiñón y maíz",
+          "aparato": "Airfryer",
+          "tiempo": "15 min",
+          "raciones": "3",
+          "ingredientes": [
+            "6 tortillas de trigo",
+            "1 calabacín",
+            "200 g tomate triturado",
+            "Orégano",
+            "150 g mozzarella o queso rallado",
+            "Champiñones laminados",
+            "Maíz"
+          ],
+          "pasos": [
+            "Calabacín en láminas muy finas o rallado y escurrido.",
+            "Tomate y orégano sobre la tortilla; repartir calabacín, champiñón, maíz y queso.",
+            "Airfryer 180º 6-7 min, de 1 en 1 o de 2 en 2, hasta que la base cruja."
+          ]
+        }
+      }
     },
     {
       "fecha": "2026-12-09",
       "comida": "",
-      "cena": "Empanadillas de atún y pisto con ensalada (airfryer)"
+      "cena": "Empanadillas de atún y pisto con ensalada (airfryer)",
+      "detalle": {
+        "cena": {
+          "titulo": "Empanadillas de atún y pisto con ensalada",
+          "aparato": "Airfryer",
+          "tiempo": "15 min (montadas en el batch)",
+          "raciones": "3",
+          "ingredientes": [
+            "2 paquetes de obleas para empanadillas",
+            "3 latas de atún al natural",
+            "300 g de pisto (del batch)",
+            "2 huevos cocidos",
+            "1 huevo para pincelar",
+            "Lechuga y tomate para la ensalada"
+          ],
+          "pasos": [
+            "Batch del domingo: mezclar atún, pisto bien espeso y huevo cocido picado; rellenar, cerrar con tenedor y congelar crudas en bandeja.",
+            "Miércoles: pincelar con huevo y airfryer 180º 15 min directamente congeladas, por tandas.",
+            "Acompañar con ensalada."
+          ],
+          "conservacion": "Crudas congeladas aguantan 2-3 meses: si sobran, ya tenéis para otra semana."
+        }
+      }
     },
     {
       "fecha": "2026-12-10",
       "comida": "Comodín: arroz con verduras y tortilla francesa (fuego)",
-      "cena": "Falafel en pita con salsa de yogur y pepino (airfryer)"
+      "cena": "Falafel en pita con salsa de yogur y pepino (airfryer)",
+      "detalle": {
+        "comida": {
+          "titulo": "Comodín: arroz con verduras y tortilla francesa",
+          "aparato": "Fuego",
+          "tiempo": "20 min",
+          "raciones": "3",
+          "ingredientes": [
+            "200 g arroz",
+            "300 g verduras congeladas",
+            "5 huevos"
+          ],
+          "pasos": [
+            "Arroz 12 min; saltear las verduras congeladas y mezclar.",
+            "Tortilla francesa al momento."
+          ],
+          "notas": "Solo si coméis en casa ese día."
+        },
+        "cena": {
+          "titulo": "Falafel en pita con salsa de yogur y pepino",
+          "aparato": "Airfryer",
+          "tiempo": "15 min (bolitas formadas en el batch)",
+          "raciones": "3",
+          "ingredientes": [
+            "2 botes de garbanzos cocidos bien escurridos (800 g)",
+            "1/2 cebolla, 1 diente de ajo",
+            "Perejil y cilantro",
+            "1 cdta comino",
+            "3 cdas harina de garbanzo",
+            "2 yogures griegos y 1 pepino (salsa)",
+            "3-6 panes de pita, lechuga y tomate"
+          ],
+          "pasos": [
+            "Batch del domingo: triturar garbanzos con cebolla, ajo, hierbas, comino y harina (textura gruesa); formar bolitas aplastadas y congelar en bandeja.",
+            "Jueves: pincelar con AOVE y airfryer 190º 14-15 min directamente congeladas, dando la vuelta a mitad.",
+            "Salsa: yogur con pepino rallado y escurrido y sal.",
+            "Calentar la pita y rellenar con falafel, verdura y salsa."
+          ]
+        }
+      }
     },
     {
       "fecha": "2026-12-11",
       "comida": "",
-      "cena": "Shakshuka suave con pisto y pan de pita (fuego)"
+      "cena": "Shakshuka suave con pisto y pan de pita (fuego)",
+      "detalle": {
+        "cena": {
+          "titulo": "Shakshuka suave con pisto y pan de pita",
+          "aparato": "Fuego",
+          "tiempo": "15 min",
+          "raciones": "3",
+          "ingredientes": [
+            "400-500 g de pisto (del batch)",
+            "5-6 huevos",
+            "Comino y pimentón dulce",
+            "Perejil o cilantro",
+            "Pan de pita"
+          ],
+          "pasos": [
+            "Calentar el pisto en una sartén amplia con una pizca de comino y pimentón.",
+            "Hacer huecos y cascar los huevos dentro.",
+            "Tapar y cocinar 6-8 min a fuego suave hasta que la clara cuaje y la yema siga jugosa.",
+            "Terminar con hierbas y servir con pita para mojar."
+          ]
+        }
+      }
     }
   ],
   "compra": [
@@ -242,6 +590,46 @@
     {
       "name": "Verduras congeladas para saltear 600 g (opcional)",
       "category": "Congelados"
+    }
+  ],
+  "batch": [
+    {
+      "dia": "Viernes noche / sábado temprano",
+      "pasos": [
+        "Poner las verdinas en remojo (sábado por la noche como tarde).",
+        "Pasar a la nevera para descongelar: espinas de pescado y bacalao (sábado) y salmón del tartar (sábado noche)."
+      ]
+    },
+    {
+      "dia": "Sábado",
+      "pasos": [
+        "Fuego 1: pisto grande (2 calabacines, 1 berenjena, 2 pimientos, 1 cebolla, 800 g tomate) a fuego lento 45 min. Es para empanadillas y shakshuka.",
+        "Fuego 2: pollo en salsa de coco (comida de hoy). Separar 3 raciones infantiles para el lunes.",
+        "Fuego 3: arroz basmati de la comida.",
+        "Cena: hamburguesas y patatas en airfryer."
+      ],
+      "notas": "Pisto: la mitad a la nevera (shakshuka del viernes: mejor congelar esa mitad y sacarla el jueves) y la otra mitad para las empanadillas del domingo."
+    },
+    {
+      "dia": "Domingo",
+      "pasos": [
+        "Fuego 1: fumé con las espinas, puerro, zanahoria y laurel, 25-30 min. Colar.",
+        "Fuego 1 (después): base de las verdinas con el fumé, 50-60 min a fuego muy suave. Enfriar y a la nevera.",
+        "Fuego 2: dal de lentejas rojas con calabaza (comida de hoy).",
+        "Fuego 3: crema de calabaza y zanahoria (cena del lunes). Una ración extra al congelador.",
+        "Horno 200º: la calabaza que quede en dados con AOVE, 25 min (guarnición del bacalao).",
+        "Mesa: montar las empanadillas de atún y pisto y formar las bolitas de falafel; congelar ambas crudas en bandeja.",
+        "Cena: bacalao con costra en airfryer + judías verdes."
+      ],
+      "notas": "Nevera: verdinas (base), crema de calabaza, pollo al coco de los niños, dal sobrante. Congelador: empanadillas y falafel crudos, fumé sobrante, ración extra de crema."
+    },
+    {
+      "dia": "Lunes (invitados)",
+      "pasos": [
+        "Por la mañana: montar quesadillas, picar el pico de gallo, freír las hojas de arroz.",
+        "30 min antes: calentar verdinas y añadir el marisco al final; hacer el arroz de los niños y calentar el pollo.",
+        "Al servir: quesadillas en airfryer por tandas, guacamole y tartar recién mezclados."
+      ]
     }
   ]
 }

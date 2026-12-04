@@ -548,6 +548,20 @@
   .menu-meal textarea { flex: 1; min-width: 0; font: inherit; font-size: 13.5px; line-height: 1.45; border: none; background: transparent; padding: 2px 0; color: var(--ink); resize: none; overflow: hidden; }
   .menu-meal textarea:focus { outline: none; }
   .menu-meal textarea::placeholder { color: var(--ink-faint); }
+  .menu-meal__body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .menu-recipe-btn { align-self: flex-start; margin-top: 2px; border: none; background: var(--accent-soft); color: var(--accent-strong); font: inherit; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
+  .menu-recipe-btn:hover { filter: brightness(.97); }
+  .menu-batch-btn { display: block; width: 100%; margin: 0 0 12px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; padding: 10px 12px; border-radius: 10px; cursor: pointer; text-align: left; }
+  .recipe-view__back { border: none; background: transparent; color: var(--accent-strong); font: inherit; font-size: 13px; font-weight: 700; padding: 0; margin-bottom: 10px; cursor: pointer; }
+  .recipe-view__title { font-size: 18px; font-weight: 800; margin: 0 0 4px; line-height: 1.3; }
+  .recipe-view__when { color: var(--ink-soft); font-size: 12.5px; margin: 0 0 10px; }
+  .recipe-view__meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .recipe-view__meta span { background: var(--accent-soft); color: var(--accent-strong); font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .recipe-view h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); margin: 16px 0 6px; }
+  .recipe-view ul, .recipe-view ol { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.55; }
+  .recipe-view li { margin-bottom: 5px; }
+  .recipe-view__note { font-size: 13px; line-height: 1.5; background: var(--surface-soft); border-radius: 10px; padding: 10px 12px; margin-top: 14px; }
+  .recipe-view__sep { border: none; border-top: 1px solid var(--line); margin: 22px 0 4px; }
   .resumen-activity { font-size: 13px; margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
   .resumen-activity__name { font-weight: 700; }
   .resumen-activity__who { color: var(--ink-soft); display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 12px; }
@@ -2357,6 +2371,87 @@
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
   }
 
+  // ---------- detalle de recetas del menú (menus/<sábado>.json) ----------
+  var menuDetailCache = {};
+  function saturdayOf(date) { var d = new Date(date); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 1) % 7)); return d; }
+  function loadMenuDetail(id) {
+    if (menuDetailCache[id]) return menuDetailCache[id];
+    var bust = '?ts=' + Date.now();
+    menuDetailCache[id] = fetch('menus/' + id + '.json' + bust, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (j) return j;
+        return fetch('menu-semanal.json' + bust, { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j2) { return j2 && j2.id === id ? j2 : null; });
+      })
+      .catch(function () { return null; });
+    return menuDetailCache[id];
+  }
+  function findRecipe(json, date, meal) {
+    if (!json || !Array.isArray(json.menu)) return null;
+    var iso = isoDate(date);
+    var entry = json.menu.find(function (m) { return m.fecha === iso; });
+    var det = entry && entry.detalle && entry.detalle[meal];
+    if (!det) return null;
+    return Array.isArray(det) ? det : [det];
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function appendList(parent, tag, items) {
+    if (!Array.isArray(items) || !items.length) return;
+    var list = el(tag);
+    items.forEach(function (t) { list.appendChild(el('li', null, t)); });
+    parent.appendChild(list);
+  }
+  function renderRecipeView(recipes, whenText) {
+    menuSheetEl.innerHTML = '';
+    var view = el('div', 'recipe-view');
+    var back = el('button', 'recipe-view__back', '‹ Volver al menú'); back.type = 'button';
+    back.addEventListener('click', renderMenuModal);
+    view.appendChild(back);
+    recipes.forEach(function (r, i) {
+      if (i > 0) view.appendChild(el('hr', 'recipe-view__sep'));
+      view.appendChild(el('p', 'recipe-view__title', r.titulo || 'Receta'));
+      if (whenText && i === 0) view.appendChild(el('p', 'recipe-view__when', whenText));
+      var meta = el('div', 'recipe-view__meta');
+      [r.aparato, r.tiempo, r.raciones].forEach(function (m) { if (m) meta.appendChild(el('span', null, m)); });
+      if (meta.childNodes.length) view.appendChild(meta);
+      if (r.ingredientes && r.ingredientes.length) { view.appendChild(el('h4', null, 'Ingredientes')); appendList(view, 'ul', r.ingredientes); }
+      if (r.pasos && r.pasos.length) { view.appendChild(el('h4', null, 'Preparación')); appendList(view, 'ol', r.pasos); }
+      if (r.conservacion) view.appendChild(el('p', 'recipe-view__note', '🧊 ' + r.conservacion));
+      if (r.notas) view.appendChild(el('p', 'recipe-view__note', '💡 ' + r.notas));
+    });
+    menuSheetEl.appendChild(view);
+    menuSheetEl.scrollTop = 0;
+  }
+  function renderBatchView(json) {
+    menuSheetEl.innerHTML = '';
+    var view = el('div', 'recipe-view');
+    var back = el('button', 'recipe-view__back', '‹ Volver al menú'); back.type = 'button';
+    back.addEventListener('click', renderMenuModal);
+    view.appendChild(back);
+    view.appendChild(el('p', 'recipe-view__title', 'Batch cooking del fin de semana'));
+    view.appendChild(el('p', 'recipe-view__when', 'Semana del ' + fmtDate(new Date(json.id + 'T00:00:00'))));
+    (json.batch || []).forEach(function (b) {
+      view.appendChild(el('h4', null, b.dia || ''));
+      appendList(view, 'ol', b.pasos);
+      if (b.notas) view.appendChild(el('p', 'recipe-view__note', '🧊 ' + b.notas));
+    });
+    menuSheetEl.appendChild(view);
+    menuSheetEl.scrollTop = 0;
+  }
+  function attachRecipeButton(bodyEl, date, meal, dayLabel) {
+    loadMenuDetail(isoDate(saturdayOf(date))).then(function (json) {
+      var recipes = findRecipe(json, date, meal);
+      if (!recipes || !bodyEl.isConnected) return;
+      var btn = el('button', 'menu-recipe-btn', 'Ver receta ›'); btn.type = 'button';
+      btn.addEventListener('click', function () {
+        renderRecipeView(recipes, dayLabel + ' ' + fmtDate(date) + ' · ' + (meal === 'comida' ? 'Comida' : 'Cena'));
+      });
+      bodyEl.appendChild(btn);
+    });
+  }
+
   function buildMenuDay(day, date, wk, wKey) {
     var block = document.createElement('div');
     block.className = 'menu-day-card' + (isSameDay(date, today) ? ' is-today' : '');
@@ -2373,7 +2468,10 @@
     comidaInput.dataset.field = 'weeks.' + wKey + '.menu.' + day.key + '.comida';
     comidaInput.placeholder = 'Comida'; comidaInput.value = wk.menu[day.key].comida || '';
     comidaInput.addEventListener('input', function () { autoGrowTextarea(comidaInput); });
-    comidaRow.appendChild(comidaInput);
+    var comidaBody = document.createElement('div'); comidaBody.className = 'menu-meal__body';
+    comidaBody.appendChild(comidaInput);
+    comidaRow.appendChild(comidaBody);
+    attachRecipeButton(comidaBody, date, 'comida', day.label);
     block.appendChild(comidaRow);
 
     var cenaRow = document.createElement('div'); cenaRow.className = 'menu-meal';
@@ -2383,7 +2481,10 @@
     cenaInput.dataset.field = 'weeks.' + wKey + '.menu.' + day.key + '.cena';
     cenaInput.placeholder = 'Cena'; cenaInput.value = wk.menu[day.key].cena || '';
     cenaInput.addEventListener('input', function () { autoGrowTextarea(cenaInput); });
-    cenaRow.appendChild(cenaInput);
+    var cenaBody = document.createElement('div'); cenaBody.className = 'menu-meal__body';
+    cenaBody.appendChild(cenaInput);
+    cenaRow.appendChild(cenaBody);
+    attachRecipeButton(cenaBody, date, 'cena', day.label);
     block.appendChild(cenaRow);
 
     return block;
@@ -2445,6 +2546,19 @@
       setTab('compra');
     });
     menuSheetEl.appendChild(shop);
+
+    var batchWrap = document.createElement('div');
+    menuSheetEl.appendChild(batchWrap);
+    var batchIds = [];
+    dates.forEach(function (d) { var id = isoDate(saturdayOf(d)); if (batchIds.indexOf(id) === -1) batchIds.push(id); });
+    batchIds.forEach(function (id) {
+      loadMenuDetail(id).then(function (json) {
+        if (!json || !Array.isArray(json.batch) || !json.batch.length || !batchWrap.isConnected) return;
+        var b = el('button', 'menu-batch-btn', '🍳 Batch cooking del finde (' + fmtDate(new Date(id + 'T00:00:00')) + ') ›'); b.type = 'button';
+        b.addEventListener('click', function () { renderBatchView(json); });
+        batchWrap.appendChild(b);
+      });
+    });
 
     var board = document.createElement('div'); board.className = 'menu-board';
     DAYS.forEach(function (day, i) {
