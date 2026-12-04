@@ -5,7 +5,7 @@
     {
       "fecha": "2026-12-05",
       "comida": "Pollo en salsa de coco suave con arroz basmati (fuego)",
-      "cena": "Hamburguesa casera de ternera con patatas y ensalada (airfryer)",
+      "cena": "Bacalao con costra de hierbas, calabaza asada y judías verdes (airfryer)",
       "detalle": {
         "comida": {
           "titulo": "Pollo en salsa de coco suave con arroz basmati",
@@ -38,6 +38,58 @@
           "notas": "Sin picante: es un curry suave pensado para los niños."
         },
         "cena": {
+          "titulo": "Bacalao con costra de hierbas, calabaza asada y judías verdes",
+          "aparato": "Airfryer",
+          "tiempo": "25 min",
+          "raciones": "3",
+          "ingredientes": [
+            "3 lomos de bacalao (del congelador: pasar a la nevera HOY viernes por la noche)",
+            "3 cdas pan rallado",
+            "Perejil picado, 1 diente de ajo, ralladura de limón",
+            "400 g calabaza en dados (asada en el batch)",
+            "300 g judías verdes congeladas",
+            "AOVE y sal"
+          ],
+          "pasos": [
+            "Secar bien los lomos. Mezclar pan rallado, perejil, ajo picado, ralladura de limón y 1 cda AOVE; cubrir la parte de arriba del pescado.",
+            "Judías verdes congeladas: airfryer 190º 10 min con un poco de AOVE (o hervidas 8 min).",
+            "Bacalao: airfryer 190º 9-10 min, sin darle la vuelta.",
+            "Calabaza en dados (asada en el horno del batch del sábado) y servir todo junto."
+          ]
+        }
+      }
+    },
+    {
+      "fecha": "2026-12-06",
+      "comida": "Lasaña de calabaza, espinacas y ricotta (horno)",
+      "cena": "Hamburguesa casera de ternera con patatas y ensalada (airfryer)",
+      "detalle": {
+        "comida": {
+          "titulo": "Lasaña de calabaza, espinacas y ricotta",
+          "aparato": "Horno",
+          "tiempo": "1 h (30 min de horno)",
+          "raciones": "3 + 2-3 raciones para congelar",
+          "ingredientes": [
+            "12 placas de lasaña (de las que no necesitan cocción)",
+            "600 g calabaza asada (de la que hay en casa, asada el sábado)",
+            "250 g espinacas frescas",
+            "250 g ricotta",
+            "150 g queso rallado para fundir",
+            "Bechamel ligera: 600 ml leche, 3 cdas harina, 1 cda AOVE o mantequilla, nuez moscada",
+            "1/2 cebolla",
+            "Sal"
+          ],
+          "pasos": [
+            "Pochar la cebolla 5 min, añadir las espinacas hasta que pierdan el agua y escurrir bien.",
+            "Aplastar la calabaza asada con un tenedor y mezclarla con la ricotta y sal.",
+            "Bechamel: harina en el aceite 1 min, leche poco a poco removiendo 8-10 min hasta espesar; nuez moscada y sal.",
+            "Montar en fuente: bechamel, placas, calabaza-ricotta, espinacas; repetir 3 capas. Terminar con bechamel y queso.",
+            "Horno 190º 30 min (tapada con papel de aluminio los primeros 15) y 5 min de reposo."
+          ],
+          "conservacion": "3-4 días en nevera. Congela muy bien en raciones (ya horneada).",
+          "notas": "Sin carne a propósito: el sábado ya hay pollo y la hamburguesa va de cena del domingo."
+        },
+        "cena": {
           "titulo": "Hamburguesa casera de ternera con patatas y ensalada",
           "aparato": "Airfryer",
           "tiempo": "30 min",
@@ -56,60 +108,7 @@
             "Airfryer 200º 9-10 min (dar la vuelta a los 5). Último minuto, el queso por encima.",
             "Tostar el pan 2 min en la airfryer y montar con lechuga, tomate y cebolla."
           ],
-          "notas": "Especial de la semana (toca hamburguesa)."
-        }
-      }
-    },
-    {
-      "fecha": "2026-12-06",
-      "comida": "Dal de lentejas rojas con calabaza, coco y arroz basmati (fuego)",
-      "cena": "Bacalao con costra de hierbas, calabaza asada y judías verdes (airfryer)",
-      "detalle": {
-        "comida": {
-          "titulo": "Dal de lentejas rojas con calabaza, coco y arroz basmati",
-          "aparato": "Fuego",
-          "tiempo": "35 min",
-          "raciones": "3 (+ sobras)",
-          "ingredientes": [
-            "250 g lentejas rojas",
-            "300 g calabaza en dados (de la que hay en casa)",
-            "400 ml leche de coco",
-            "400 g tomate triturado",
-            "1 cebolla",
-            "2 dientes de ajo",
-            "1 trozo de jengibre",
-            "1 cdta cúrcuma, 1 cdta comino, 1 cdta garam masala suave",
-            "Espinacas frescas",
-            "1/2 limón",
-            "Arroz basmati"
-          ],
-          "pasos": [
-            "Sofreír cebolla, ajo y jengibre 5 min. Añadir especias 1 min.",
-            "Agregar calabaza, lentejas lavadas, tomate, leche de coco y 400 ml de agua.",
-            "Cocer 20 min removiendo de vez en cuando, hasta que la lenteja se deshaga.",
-            "Al final, espinacas y unas gotas de limón. Servir con arroz."
-          ],
-          "conservacion": "Aguanta 4 días en nevera y congela muy bien."
-        },
-        "cena": {
-          "titulo": "Bacalao con costra de hierbas, calabaza asada y judías verdes",
-          "aparato": "Airfryer",
-          "tiempo": "25 min",
-          "raciones": "3",
-          "ingredientes": [
-            "3 lomos de bacalao (del congelador, descongelados en nevera desde el sábado)",
-            "3 cdas pan rallado",
-            "Perejil picado, 1 diente de ajo, ralladura de limón",
-            "400 g calabaza en dados (asada en el batch)",
-            "300 g judías verdes congeladas",
-            "AOVE y sal"
-          ],
-          "pasos": [
-            "Secar bien los lomos. Mezclar pan rallado, perejil, ajo picado, ralladura de limón y 1 cda AOVE; cubrir la parte de arriba del pescado.",
-            "Judías verdes congeladas: airfryer 190º 10 min con un poco de AOVE (o hervidas 8 min).",
-            "Bacalao: airfryer 190º 9-10 min, sin darle la vuelta.",
-            "Calentar la calabaza asada 3 min en la airfryer y servir todo junto."
-          ]
+          "notas": "Especial de la semana (toca hamburguesa). Pasa a la cena del domingo para no repetir carne el sábado."
         }
       }
     },
@@ -244,27 +243,27 @@
     },
     {
       "fecha": "2026-12-08",
-      "comida": "Comodín: lentejas de bote con verduras y arroz (fuego)",
+      "comida": "Comodín: pasta integral con tomate, verduras y queso (fuego)",
       "cena": "Pizzetas de tortilla de trigo con calabacín, champiñón y maíz (airfryer)",
       "detalle": {
         "comida": {
-          "titulo": "Comodín: lentejas de bote con verduras y arroz",
+          "titulo": "Comodín: pasta integral con tomate, verduras y queso",
           "aparato": "Fuego",
           "tiempo": "15 min",
           "raciones": "3",
           "ingredientes": [
-            "2 botes de lentejas cocidas (800 g)",
+            "300 g pasta integral",
             "300 g verduras congeladas",
-            "100 g arroz",
-            "1 cdta pimentón",
-            "Caldo o agua"
+            "400 g tomate triturado",
+            "80 g queso rallado",
+            "Orégano, AOVE y sal"
           ],
           "pasos": [
-            "Rehogar las verduras congeladas 5 min con AOVE.",
-            "Añadir pimentón, arroz y 400 ml de caldo; 12 min.",
-            "Incorporar las lentejas lavadas y 3 min más."
+            "Cocer la pasta según el paquete.",
+            "Mientras, saltear las verduras congeladas 5 min y añadir el tomate y orégano 8 min.",
+            "Mezclar con la pasta y servir con queso rallado."
           ],
-          "notas": "Solo si coméis en casa ese día."
+          "notas": "Solo si coméis en casa ese día. Sin legumbre: el lunes ya hubo verdinas."
         },
         "cena": {
           "titulo": "Pizzetas de tortilla de trigo con calabacín, champiñón y maíz",
@@ -536,15 +535,7 @@
       "category": "Lácteos y huevos"
     },
     {
-      "name": "Leche de coco 2 latas (800 ml)",
-      "category": "Despensa"
-    },
-    {
       "name": "Arroz basmati 1 kg",
-      "category": "Despensa"
-    },
-    {
-      "name": "Lentejas rojas 250 g",
       "category": "Despensa"
     },
     {
@@ -580,53 +571,77 @@
       "category": "Otros"
     },
     {
-      "name": "Lentejas cocidas 2 botes (800 g) (opcional)",
-      "category": "Despensa"
-    },
-    {
       "name": "Huevos 6 (opcional)",
       "category": "Lácteos y huevos"
     },
     {
       "name": "Verduras congeladas para saltear 600 g (opcional)",
       "category": "Congelados"
+    },
+    {
+      "name": "Leche de coco 1 lata (400 ml)",
+      "category": "Despensa"
+    },
+    {
+      "name": "Placas de lasaña 1 paquete",
+      "category": "Despensa"
+    },
+    {
+      "name": "Ricotta 250 g",
+      "category": "Lácteos y huevos"
+    },
+    {
+      "name": "Leche 1 l",
+      "category": "Lácteos y huevos"
+    },
+    {
+      "name": "Espinacas frescas 250 g (lasaña)",
+      "category": "Frutería y verdura"
+    },
+    {
+      "name": "Pasta integral 500 g (opcional)",
+      "category": "Despensa"
+    },
+    {
+      "name": "Tomate triturado 1 bote 400 g (opcional)",
+      "category": "Despensa"
     }
   ],
   "batch": [
     {
-      "dia": "Viernes noche / sábado temprano",
+      "dia": "Viernes noche",
       "pasos": [
-        "Poner las verdinas en remojo (sábado por la noche como tarde).",
-        "Pasar a la nevera para descongelar: espinas de pescado y bacalao (sábado) y salmón del tartar (sábado noche)."
+        "Poner las verdinas en remojo.",
+        "Pasar a la nevera para descongelar: bacalao (cena del sábado), espinas de pescado y salmón del tartar."
       ]
     },
     {
       "dia": "Sábado",
       "pasos": [
+        "Horno 200º: toda la calabaza en dados con AOVE y sal, 25-30 min. Una parte para el bacalao de esta noche y el resto para la lasaña y la crema.",
         "Fuego 1: pisto grande (2 calabacines, 1 berenjena, 2 pimientos, 1 cebolla, 800 g tomate) a fuego lento 45 min. Es para empanadillas y shakshuka.",
         "Fuego 2: pollo en salsa de coco (comida de hoy). Separar 3 raciones infantiles para el lunes.",
         "Fuego 3: arroz basmati de la comida.",
-        "Cena: hamburguesas y patatas en airfryer."
+        "Cena: bacalao con costra en airfryer + judías verdes."
       ],
-      "notas": "Pisto: la mitad a la nevera (shakshuka del viernes: mejor congelar esa mitad y sacarla el jueves) y la otra mitad para las empanadillas del domingo."
+      "notas": "Pisto: la mitad para las empanadillas del domingo; la otra mitad al congelador y se saca el jueves para la shakshuka del viernes."
     },
     {
       "dia": "Domingo",
       "pasos": [
         "Fuego 1: fumé con las espinas, puerro, zanahoria y laurel, 25-30 min. Colar.",
         "Fuego 1 (después): base de las verdinas con el fumé, 50-60 min a fuego muy suave. Enfriar y a la nevera.",
-        "Fuego 2: dal de lentejas rojas con calabaza (comida de hoy).",
+        "Fuego 2: bechamel y espinacas para la lasaña. Horno 190º: lasaña de calabaza (comida de hoy).",
         "Fuego 3: crema de calabaza y zanahoria (cena del lunes). Una ración extra al congelador.",
-        "Horno 200º: la calabaza que quede en dados con AOVE, 25 min (guarnición del bacalao).",
         "Mesa: montar las empanadillas de atún y pisto y formar las bolitas de falafel; congelar ambas crudas en bandeja.",
-        "Cena: bacalao con costra en airfryer + judías verdes."
+        "Cena: hamburguesas y patatas en airfryer."
       ],
-      "notas": "Nevera: verdinas (base), crema de calabaza, pollo al coco de los niños, dal sobrante. Congelador: empanadillas y falafel crudos, fumé sobrante, ración extra de crema."
+      "notas": "Nevera: base de verdinas, crema de calabaza, pollo al coco de los niños, lasaña sobrante (o congelar en raciones). Congelador: empanadillas y falafel crudos, fumé sobrante, ración extra de crema."
     },
     {
       "dia": "Lunes (invitados)",
       "pasos": [
-        "Por la mañana: montar quesadillas, picar el pico de gallo, freír las hojas de arroz.",
+        "Por la mañana: montar quesadillas, picar el pico de gallo, preparar las hojas de arroz.",
         "30 min antes: calentar verdinas y añadir el marisco al final; hacer el arroz de los niños y calentar el pollo.",
         "Al servir: quesadillas en airfryer por tandas, guacamole y tartar recién mezclados."
       ]

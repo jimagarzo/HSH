@@ -1231,6 +1231,11 @@
           if (m.comida) wk.menu[day.key].comida = m.comida;
           if (m.cena) wk.menu[day.key].cena = m.cena;
         });
+        if (Array.isArray(json.quitar) && json.quitar.length) {
+          var drop = {};
+          json.quitar.forEach(function (n) { if (n) drop[String(n).trim().toLowerCase()] = true; });
+          state.shopping.items = state.shopping.items.filter(function (i) { return i.done || !drop[i.name.trim().toLowerCase()]; });
+        }
         var pending = {};
         state.shopping.items.forEach(function (i) { if (!i.done) pending[i.name.trim().toLowerCase()] = true; });
         (json.compra || []).forEach(function (c) {
