@@ -549,6 +549,7 @@
   .menu-meal textarea:focus { outline: none; }
   .menu-meal textarea::placeholder { color: var(--ink-faint); }
   .menu-meal__body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .menu-batch-tag { margin: 0 auto 0 4px; align-self: center; border: none; background: var(--accent); color: var(--paper); font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .02em; padding: 3px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
   .menu-recipe-btn { align-self: flex-start; margin-top: 2px; border: none; background: var(--accent-soft); color: var(--accent-strong); font: inherit; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
   .menu-recipe-btn:hover { filter: brightness(.97); }
   .menu-batch-btn { display: block; width: 100%; margin: 0 0 12px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; padding: 10px 12px; border-radius: 10px; cursor: pointer; text-align: left; }
@@ -2457,6 +2458,18 @@
     });
   }
 
+  // Etiqueta "Batch Cooking" en la tarjeta del sábado: abre el batch de esa semana.
+  function attachBatchTag(headEl, date) {
+    loadMenuDetail(isoDate(saturdayOf(date))).then(function (json) {
+      if (!json || !Array.isArray(json.batch) || !json.batch.length || !headEl.isConnected) return;
+      var tag = el('button', 'menu-batch-tag', '🍳 Batch Cooking'); tag.type = 'button';
+      tag.setAttribute('aria-label', 'Ver el batch cooking del fin de semana');
+      tag.addEventListener('click', function () { renderBatchView(json); });
+      var name = headEl.querySelector('.day-name');
+      if (name && name.nextSibling) headEl.insertBefore(tag, name.nextSibling); else headEl.appendChild(tag);
+    });
+  }
+
   function buildMenuDay(day, date, wk, wKey) {
     var block = document.createElement('div');
     block.className = 'menu-day-card' + (isSameDay(date, today) ? ' is-today' : '');
@@ -2465,6 +2478,7 @@
     head.innerHTML = '<span class="day-name">' + day.label + '</span><span class="day-date mono">' + fmtDate(date) + '</span>' +
       (isSameDay(date, today) ? '<span class="badge-today">Hoy</span>' : '');
     block.appendChild(head);
+    if (date.getDay() === 6) attachBatchTag(head, date);
 
     var comidaRow = document.createElement('div'); comidaRow.className = 'menu-meal';
     comidaRow.innerHTML = menuMealIcon(MENU_ICON_SUN);

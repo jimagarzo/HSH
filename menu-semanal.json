@@ -1,6 +1,6 @@
 {
-  "id": "2026-12-05-v2",
-  "generado": "2026-12-02T07:36:19+00:00",
+  "id": "2026-12-05-v3",
+  "generado": "2026-12-04T19:19:56+00:00",
   "menu": [
     {
       "fecha": "2026-12-05",
@@ -115,7 +115,7 @@
     {
       "fecha": "2026-12-07",
       "comida": "Invitados: verdinas con gambón y calamar (fuego) + quesadillas con guacamole y pico de gallo (airfryer) + tartar de salmón mexicano con hojas de arroz; niños: pollo al coco con arroz",
-      "cena": "Croquetas con crema de calabaza y zanahoria (airfryer + calentar)",
+      "cena": "Crema de calabaza y zanahoria con taquitos de queso fresco (calentar)",
       "detalle": {
         "comida": [
           {
@@ -205,18 +205,23 @@
         ],
         "cena": [
           {
-            "titulo": "Croquetas con crema de calabaza y zanahoria",
-            "aparato": "Airfryer + fuego",
-            "tiempo": "15 min",
+            "titulo": "Crema de calabaza y zanahoria con taquitos de queso fresco",
+            "aparato": "Fuego (calentar)",
+            "tiempo": "10 min",
             "raciones": "3",
             "ingredientes": [
-              "Croquetas del congelador",
-              "Crema de calabaza y zanahoria (hecha en el batch)"
+              "Crema de calabaza y zanahoria (hecha el domingo en el batch)",
+              "150 g queso fresco en taquitos",
+              "Un chorrito de AOVE",
+              "Fruta o yogur de postre si alguien tiene hambre"
             ],
             "pasos": [
-              "Croquetas directamente congeladas: airfryer 190º 10-12 min, sin aceite o con un pulverizado ligero; agitar a mitad.",
-              "Calentar la crema a fuego suave."
-            ]
+              "Batch del domingo: crema de calabaza y zanahoria (fuego 25 min y triturada con 2 quesitos), guardada en nevera.",
+              "Calentar la crema a fuego suave 5-6 min removiendo (o en el microondas 3-4 min).",
+              "Servir con los taquitos de queso fresco por encima y un hilo de AOVE."
+            ],
+            "conservacion": "La crema aguanta 4 días en nevera; la ración extra va al congelador.",
+            "notas": "Cena ligera después de la comida con invitados. Las croquetas se adelantaron al viernes 4 de diciembre."
           },
           {
             "titulo": "Crema de calabaza y zanahoria (batch)",
@@ -387,32 +392,8 @@
   ],
   "compra": [
     {
-      "name": "Leche de coco 1 lata (400 ml)",
-      "category": "Despensa"
-    },
-    {
-      "name": "Placas de lasaña 1 paquete",
-      "category": "Despensa"
-    },
-    {
-      "name": "Ricotta 250 g",
+      "name": "Queso fresco 150 g",
       "category": "Lácteos y huevos"
-    },
-    {
-      "name": "Leche 1 l",
-      "category": "Lácteos y huevos"
-    },
-    {
-      "name": "Espinacas frescas 250 g (lasaña)",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Pasta integral 500 g (opcional)",
-      "category": "Despensa"
-    },
-    {
-      "name": "Tomate triturado 1 bote 400 g (opcional)",
-      "category": "Despensa"
     }
   ],
   "batch": [
@@ -440,7 +421,7 @@
         "Fuego 1: fumé con las espinas, puerro, zanahoria y laurel, 25-30 min. Colar.",
         "Fuego 1 (después): base de las verdinas con el fumé, 50-60 min a fuego muy suave. Enfriar y a la nevera.",
         "Fuego 2: bechamel y espinacas para la lasaña. Horno 190º: lasaña de calabaza (comida de hoy).",
-        "Fuego 3: crema de calabaza y zanahoria (cena del lunes). Una ración extra al congelador.",
+        "Fuego 3: crema de calabaza y zanahoria (cena ligera del lunes, con queso fresco). Una ración extra al congelador.",
         "Mesa: montar las empanadillas de atún y pisto y formar las bolitas de falafel; congelar ambas crudas en bandeja.",
         "Cena: hamburguesas y patatas en airfryer."
       ],
@@ -455,9 +436,5 @@
       ]
     }
   ],
-  "quitar": [
-    "Lentejas rojas 250 g",
-    "Lentejas cocidas 2 botes (800 g) (opcional)",
-    "Leche de coco 2 latas (800 ml)"
-  ]
+  "quitar": []
 }
