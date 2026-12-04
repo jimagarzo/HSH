@@ -1,9 +1,62 @@
 {
   "id": "2026-12-05",
-  "generado": "2026-12-04T19:19:56+00:00",
+  "generado": "2026-12-04T19:28:41+00:00",
   "menu": [
     {
       "fecha": "2026-12-05",
+      "comida": "Lasaña de calabaza, espinacas y ricotta (horno)",
+      "cena": "Hamburguesa casera de ternera con boniato y ensalada (airfryer)",
+      "detalle": {
+        "comida": {
+          "titulo": "Lasaña de calabaza, espinacas y ricotta",
+          "aparato": "Horno",
+          "tiempo": "1 h (30 min de horno)",
+          "raciones": "3 + 2-3 raciones para congelar",
+          "ingredientes": [
+            "12 placas de lasaña (de las que no necesitan cocción)",
+            "600 g calabaza asada (asada esta misma mañana en el batch)",
+            "250 g espinacas frescas",
+            "250 g ricotta",
+            "150 g queso rallado para fundir",
+            "Bechamel ligera: 600 ml leche, 3 cdas harina, 1 cda AOVE o mantequilla, nuez moscada",
+            "1/2 cebolla",
+            "Sal"
+          ],
+          "pasos": [
+            "Pochar la cebolla 5 min, añadir las espinacas hasta que pierdan el agua y escurrir bien.",
+            "Aplastar la calabaza asada con un tenedor y mezclarla con la ricotta y sal.",
+            "Bechamel: harina en el aceite 1 min, leche poco a poco removiendo 8-10 min hasta espesar; nuez moscada y sal.",
+            "Montar en fuente: bechamel, placas, calabaza-ricotta, espinacas; repetir 3 capas. Terminar con bechamel y queso.",
+            "Horno 190º 30 min (tapada con papel de aluminio los primeros 15) y 5 min de reposo."
+          ],
+          "conservacion": "3-4 días en nevera. Congela muy bien en raciones (ya horneada).",
+          "notas": "Sin carne a propósito: la hamburguesa es la cena de hoy."
+        },
+        "cena": {
+          "titulo": "Hamburguesa casera de ternera con boniato y ensalada",
+          "aparato": "Airfryer",
+          "tiempo": "30 min",
+          "raciones": "3",
+          "ingredientes": [
+            "500 g carne picada de ternera",
+            "3 panes de hamburguesa integrales",
+            "3 lonchas de queso",
+            "Lechuga, tomate y cebolla",
+            "2 boniatos medianos (unos 600 g)",
+            "Pimentón dulce, AOVE y sal"
+          ],
+          "pasos": [
+            "Boniato en gajos con 1 cda AOVE, pimentón y sal: airfryer 200º 18-20 min, agitando a mitad.",
+            "Formar 3 hamburguesas de 2 cm con la carne salpimentada.",
+            "Airfryer 200º 9-10 min (dar la vuelta a los 5). Último minuto, el queso por encima.",
+            "Tostar el pan 2 min en la airfryer y montar con lechuga, tomate y cebolla."
+          ],
+          "notas": "Especial de la semana (toca hamburguesa). Con boniato en vez de patata porque el viernes hubo patatas gajo."
+        }
+      }
+    },
+    {
+      "fecha": "2026-12-06",
       "comida": "Pollo en salsa de coco suave con arroz basmati (fuego)",
       "cena": "Bacalao con costra de hierbas, calabaza asada y judías verdes (airfryer)",
       "detalle": {
@@ -34,7 +87,7 @@
             "Volver a meter el pollo y cocer tapado 20 min a fuego suave. Al final, las espinacas 2 min.",
             "Arroz basmati: lavar, 1 parte de arroz por 1,5 de agua con sal, 12 min tapado a fuego mínimo y 5 min de reposo."
           ],
-          "conservacion": "Separa las 3 raciones extra para el lunes en un táper a la nevera en cuanto se temple (aguanta 3 días). El arroz del lunes, recién hecho.",
+          "conservacion": "Separa las 3 raciones extra para el lunes en un táper a la nevera en cuanto se temple (aguanta 3 días).",
           "notas": "Sin picante: es un curry suave pensado para los niños."
         },
         "cena": {
@@ -43,7 +96,7 @@
           "tiempo": "25 min",
           "raciones": "3",
           "ingredientes": [
-            "3 lomos de bacalao (del congelador: pasar a la nevera HOY viernes por la noche)",
+            "3 lomos de bacalao (del congelador: pasar a la nevera el sábado por la noche; si ya lo sacaste el viernes, aguanta en nevera hasta el domingo)",
             "3 cdas pan rallado",
             "Perejil picado, 1 diente de ajo, ralladura de limón",
             "400 g calabaza en dados (asada en el batch)",
@@ -54,67 +107,14 @@
             "Secar bien los lomos. Mezclar pan rallado, perejil, ajo picado, ralladura de limón y 1 cda AOVE; cubrir la parte de arriba del pescado.",
             "Judías verdes congeladas: airfryer 190º 10 min con un poco de AOVE (o hervidas 8 min).",
             "Bacalao: airfryer 190º 9-10 min, sin darle la vuelta.",
-            "Calabaza en dados (asada en el horno del batch del sábado) y servir todo junto."
+            "Calabaza en dados (asada en el horno el sábado; calentar 3 min en la airfryer) y servir todo junto."
           ]
         }
       }
     },
     {
-      "fecha": "2026-12-06",
-      "comida": "Lasaña de calabaza, espinacas y ricotta (horno)",
-      "cena": "Hamburguesa casera de ternera con patatas y ensalada (airfryer)",
-      "detalle": {
-        "comida": {
-          "titulo": "Lasaña de calabaza, espinacas y ricotta",
-          "aparato": "Horno",
-          "tiempo": "1 h (30 min de horno)",
-          "raciones": "3 + 2-3 raciones para congelar",
-          "ingredientes": [
-            "12 placas de lasaña (de las que no necesitan cocción)",
-            "600 g calabaza asada (de la que hay en casa, asada el sábado)",
-            "250 g espinacas frescas",
-            "250 g ricotta",
-            "150 g queso rallado para fundir",
-            "Bechamel ligera: 600 ml leche, 3 cdas harina, 1 cda AOVE o mantequilla, nuez moscada",
-            "1/2 cebolla",
-            "Sal"
-          ],
-          "pasos": [
-            "Pochar la cebolla 5 min, añadir las espinacas hasta que pierdan el agua y escurrir bien.",
-            "Aplastar la calabaza asada con un tenedor y mezclarla con la ricotta y sal.",
-            "Bechamel: harina en el aceite 1 min, leche poco a poco removiendo 8-10 min hasta espesar; nuez moscada y sal.",
-            "Montar en fuente: bechamel, placas, calabaza-ricotta, espinacas; repetir 3 capas. Terminar con bechamel y queso.",
-            "Horno 190º 30 min (tapada con papel de aluminio los primeros 15) y 5 min de reposo."
-          ],
-          "conservacion": "3-4 días en nevera. Congela muy bien en raciones (ya horneada).",
-          "notas": "Sin carne a propósito: el sábado ya hay pollo y la hamburguesa va de cena del domingo."
-        },
-        "cena": {
-          "titulo": "Hamburguesa casera de ternera con patatas y ensalada",
-          "aparato": "Airfryer",
-          "tiempo": "30 min",
-          "raciones": "3",
-          "ingredientes": [
-            "500 g carne picada de ternera",
-            "3 panes de hamburguesa integrales",
-            "3 lonchas de queso",
-            "Lechuga, tomate y cebolla",
-            "3 patatas medianas",
-            "Pimentón dulce, AOVE y sal"
-          ],
-          "pasos": [
-            "Patatas en gajos con 1 cda AOVE, pimentón y sal: airfryer 200º 20 min, agitando a mitad.",
-            "Formar 3 hamburguesas de 2 cm con la carne salpimentada.",
-            "Airfryer 200º 9-10 min (dar la vuelta a los 5). Último minuto, el queso por encima.",
-            "Tostar el pan 2 min en la airfryer y montar con lechuga, tomate y cebolla."
-          ],
-          "notas": "Especial de la semana (toca hamburguesa). Pasa a la cena del domingo para no repetir carne el sábado."
-        }
-      }
-    },
-    {
       "fecha": "2026-12-07",
-      "comida": "Invitados: verdinas con gambón y calamar (fuego) + quesadillas con guacamole y pico de gallo (airfryer) + tartar de salmón mexicano con hojas de arroz; niños: pollo al coco con arroz",
+      "comida": "Invitados: verdinas con gambón y calamar (fuego) + quesadillas con guacamole y pico de gallo (airfryer) + tartar de salmón mexicano con hojas de arroz; niños: pollo al coco con quesadillas de jamón y queso",
       "cena": "Crema de calabaza y zanahoria con taquitos de queso fresco (calentar)",
       "detalle": {
         "comida": [
@@ -189,17 +189,17 @@
             "notas": "Alternativa sin freír: airfryer 200º 1-2 min con un poco de aceite pulverizado (vigilar, vuelan)."
           },
           {
-            "titulo": "Plan B niños: pollo al coco con arroz",
+            "titulo": "Plan B niños: pollo al coco con quesadillas",
             "aparato": "Fuego",
             "tiempo": "15 min",
             "raciones": "3 raciones infantiles",
             "ingredientes": [
-              "Las 3 raciones de pollo al coco que se guardaron el sábado",
-              "150 g arroz basmati"
+              "Las 3 raciones de pollo al coco que se guardaron el domingo",
+              "Quesadillas de jamón y queso (las de los niños)"
             ],
             "pasos": [
-              "Arroz recién hecho: 12 min tapado + 5 de reposo.",
-              "Calentar el pollo a fuego suave con un chorrito de agua, 5-6 min."
+              "Calentar el pollo a fuego suave con un chorrito de agua, 5-6 min.",
+              "Servir con las quesadillas de jamón y queso (sin arroz: ya hubo el domingo)."
             ]
           }
         ],
@@ -614,6 +614,10 @@
     {
       "name": "Queso fresco 150 g",
       "category": "Lácteos y huevos"
+    },
+    {
+      "name": "Boniatos 2 (600 g)",
+      "category": "Frutería y verdura"
     }
   ],
   "batch": [
@@ -621,37 +625,39 @@
       "dia": "Viernes noche",
       "pasos": [
         "Poner las verdinas en remojo.",
-        "Pasar a la nevera para descongelar: bacalao (cena del sábado), espinas de pescado y salmón del tartar."
+        "Pasar a la nevera para descongelar: espinas de pescado y salmón del tartar.",
+        "El bacalao es ahora para el domingo: si ya está fuera, se queda en la nevera; si no, se saca el sábado por la noche."
       ]
     },
     {
       "dia": "Sábado",
       "pasos": [
-        "Horno 200º: toda la calabaza en dados con AOVE y sal, 25-30 min. Una parte para el bacalao de esta noche y el resto para la lasaña y la crema.",
+        "Horno 200º (lo primero): toda la calabaza en dados con AOVE y sal, 25-30 min. 600 g para la lasaña de hoy; el resto a la nevera para el bacalao y la crema del domingo.",
         "Fuego 1: pisto grande (2 calabacines, 1 berenjena, 2 pimientos, 1 cebolla, 800 g tomate) a fuego lento 45 min. Es para empanadillas y shakshuka.",
-        "Fuego 2: pollo en salsa de coco (comida de hoy). Separar 3 raciones infantiles para el lunes.",
-        "Fuego 3: arroz basmati de la comida.",
-        "Cena: bacalao con costra en airfryer + judías verdes."
+        "Fuego 2: cebolla y espinacas para la lasaña; después, bechamel ligera 10 min.",
+        "Montar la lasaña y horno 190º 30 min (comida de hoy). Lo que sobre, en raciones a la nevera o al congelador.",
+        "Noche: pasar el bacalao a la nevera (si no se sacó el viernes).",
+        "Cena: hamburguesas y boniato en gajos en la airfryer."
       ],
-      "notas": "Pisto: la mitad para las empanadillas del domingo; la otra mitad al congelador y se saca el jueves para la shakshuka del viernes."
+      "notas": "Nevera: calabaza asada sobrante, pisto, lasaña sobrante. Pisto: la mitad para las empanadillas del domingo; la otra mitad al congelador y se saca el jueves para la shakshuka del viernes."
     },
     {
       "dia": "Domingo",
       "pasos": [
         "Fuego 1: fumé con las espinas, puerro, zanahoria y laurel, 25-30 min. Colar.",
         "Fuego 1 (después): base de las verdinas con el fumé, 50-60 min a fuego muy suave. Enfriar y a la nevera.",
-        "Fuego 2: bechamel y espinacas para la lasaña. Horno 190º: lasaña de calabaza (comida de hoy).",
-        "Fuego 3: crema de calabaza y zanahoria (cena ligera del lunes, con queso fresco). Una ración extra al congelador.",
+        "Fuego 2: pollo en salsa de coco (comida de hoy). Separar 3 raciones infantiles para el lunes.",
+        "Fuego 3: arroz basmati de la comida; después, crema de calabaza y zanahoria (cena ligera del lunes, con queso fresco). Una ración extra al congelador.",
         "Mesa: montar las empanadillas de atún y pisto y formar las bolitas de falafel; congelar ambas crudas en bandeja.",
-        "Cena: hamburguesas y patatas en airfryer."
+        "Cena: bacalao con costra y judías verdes en la airfryer; calentar la calabaza asada."
       ],
-      "notas": "Nevera: base de verdinas, crema de calabaza, pollo al coco de los niños, lasaña sobrante (o congelar en raciones). Congelador: empanadillas y falafel crudos, fumé sobrante, ración extra de crema."
+      "notas": "Nevera: base de verdinas, crema de calabaza, pollo al coco de los niños. Congelador: empanadillas y falafel crudos, fumé sobrante, ración extra de crema."
     },
     {
       "dia": "Lunes (invitados)",
       "pasos": [
         "Por la mañana: montar quesadillas, picar el pico de gallo, preparar las hojas de arroz.",
-        "30 min antes: calentar verdinas y añadir el marisco al final; hacer el arroz de los niños y calentar el pollo.",
+        "30 min antes: calentar verdinas y añadir el marisco al final; calentar el pollo de los niños.",
         "Al servir: quesadillas en airfryer por tandas, guacamole y tartar recién mezclados."
       ]
     }
