@@ -1,11 +1,11 @@
 {
-  "id": "2026-12-05-v4",
+  "id": "2026-12-05-v3",
   "generado": "2026-12-04T19:28:41+00:00",
   "menu": [
     {
       "fecha": "2026-12-05",
       "comida": "Lasaña de calabaza, espinacas y ricotta (horno)",
-      "cena": "Hamburguesa casera de ternera con boniato y ensalada (airfryer)",
+      "cena": "Sardinas abiertas con romesco, calabaza asada y judías verdes (airfryer)",
       "detalle": {
         "comida": {
           "titulo": "Lasaña de calabaza, espinacas y ricotta",
@@ -33,25 +33,26 @@
           "notas": "Sin carne a propósito: la hamburguesa es la cena de hoy."
         },
         "cena": {
-          "titulo": "Hamburguesa casera de ternera con boniato y ensalada",
+          "titulo": "Sardinas abiertas en airfryer con romesco y judías verdes",
           "aparato": "Airfryer",
-          "tiempo": "30 min",
+          "tiempo": "15 min",
           "raciones": "3",
           "ingredientes": [
-            "500 g carne picada de ternera",
-            "3 panes de hamburguesa integrales",
-            "3 lonchas de queso",
-            "Lechuga, tomate y cebolla",
-            "2 boniatos medianos (unos 600 g)",
-            "Pimentón dulce, AOVE y sal"
+            "12-15 sardinas abiertas (sin espina central)",
+            "1 diente de ajo y perejil picados",
+            "AOVE y sal",
+            "Salsa romesco",
+            "300 g judías verdes congeladas",
+            "Calabaza asada del batch"
           ],
           "pasos": [
-            "Boniato en gajos con 1 cda AOVE, pimentón y sal: airfryer 200º 18-20 min, agitando a mitad.",
-            "Formar 3 hamburguesas de 2 cm con la carne salpimentada.",
-            "Airfryer 200º 9-10 min (dar la vuelta a los 5). Último minuto, el queso por encima.",
-            "Tostar el pan 2 min en la airfryer y montar con lechuga, tomate y cebolla."
+            "Secar bien las sardinas con papel. Sal, un hilo de AOVE y el ajo y perejil por encima.",
+            "Papel de horno perforado en la cesta, sardinas con la piel hacia abajo sin amontonar.",
+            "Airfryer 200º 6-8 min (sin darles la vuelta), por tandas si no caben.",
+            "Judías verdes: airfryer 190º 10 min o hervidas 8 min. Calentar la calabaza asada 3 min.",
+            "Servir con una cucharada de romesco."
           ],
-          "notas": "Especial de la semana (toca hamburguesa). Con boniato en vez de patata porque el viernes hubo patatas gajo."
+          "notas": "Pescado azul de la semana. Para Gael, repasar que no quede ninguna espina."
         }
       }
     },
@@ -390,12 +391,7 @@
       }
     }
   ],
-  "compra": [
-    {
-      "name": "Boniatos 2 (600 g)",
-      "category": "Frutería y verdura"
-    }
-  ],
+  "compra": [],
   "batch": [
     {
       "dia": "Viernes noche",
@@ -413,7 +409,7 @@
         "Fuego 2: cebolla y espinacas para la lasaña; después, bechamel ligera 10 min.",
         "Montar la lasaña y horno 190º 30 min (comida de hoy). Lo que sobre, en raciones a la nevera o al congelador.",
         "Noche: pasar el bacalao a la nevera (si no se sacó el viernes).",
-        "Cena: hamburguesas y boniato en gajos en la airfryer."
+        "Cena: sardinas abiertas en airfryer + judías verdes y calabaza asada."
       ],
       "notas": "Nevera: calabaza asada sobrante, pisto, lasaña sobrante. Pisto: la mitad para las empanadillas del domingo; la otra mitad al congelador y se saca el jueves para la shakshuka del viernes."
     },
@@ -437,6 +433,5 @@
         "Al servir: quesadillas en airfryer por tandas, guacamole y tartar recién mezclados."
       ]
     }
-  ],
-  "quitar": []
+  ]
 }
