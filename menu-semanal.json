@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-05-v5",
+  "id": "2026-12-05-v6",
   "generado": "2026-12-04T19:28:41+00:00",
   "menu": [
     {
@@ -151,7 +151,7 @@
     },
     {
       "fecha": "2026-12-07",
-      "comida": "Invitados: verdinas con gambón y calamar + quesadillas de picadillo y de champiñón + tartar de salmón en obleas de arroz + puerros con romesco",
+      "comida": "Invitados: verdinas con gambón y calamar + quesadillas de chichas y de champiñón + tartar de salmón en obleas de arroz + puerros con romesco",
       "cena": "Crema de puerro, brócoli y romanescu con chips de kale (calentar + airfryer)",
       "detalle": {
         "comida": [
@@ -183,26 +183,26 @@
             "descripcion": "Las verdinas son unas alubias pequeñas, de color verde pálido y piel muy fina, típicas de Asturias. Se suelen guisar con marisco o pescado y quedan cremosas sin deshacerse."
           },
           {
-            "titulo": "Quesadillas de picadillo y de champiñón con guacamole y pico de gallo",
+            "titulo": "Quesadillas de chichas y de champiñón con guacamole y pico de gallo",
             "aparato": "Airfryer",
             "tiempo": "25 min",
             "raciones": "7 (para picar)",
             "ingredientes": [
               "10 tortillas de trigo",
               "300 g queso rallado para fundir",
-              "El picadillo de cerdo",
+              "Las chichas (pasadas del congelador a la nevera el domingo por la mañana)",
               "200 g champiñones, 1/2 cebolla, cilantro",
               "3 aguacates, 1 lima, sal (guacamole)",
               "3 tomates, 1/2 cebolla, cilantro, 1 lima (pico de gallo)"
             ],
             "pasos": [
-              "Domingo: sofreír el picadillo 8-10 min hasta que esté hecho y saltear champiñón y cebolla 6 min. Guardar los dos rellenos en la nevera.",
-              "Lunes por la mañana: montar media tortilla con queso + picadillo o queso + champiñón y cilantro, doblar y tapar con film en la nevera.",
+              "Domingo: sofreír las chichas 8-10 min hasta que esté hecho y saltear champiñón y cebolla 6 min. Guardar los dos rellenos en la nevera.",
+              "Lunes por la mañana: montar media tortilla con queso + chichas o queso + champiñón y cilantro, doblar y tapar con film en la nevera.",
               "Pico de gallo: tomate, cebolla y cilantro picados con lima y sal (por la mañana).",
               "Guacamole: justo antes de servir, para que no se oxide.",
               "Al servir: airfryer 190º 5-6 min por tandas y cortar en triángulos."
             ],
-            "notas": "Las de picadillo, mejor para los niños. Nada de picante.",
+            "notas": "Las de chichas, mejor para los niños. Nada de picante.",
             "origen": "México",
             "descripcion": "Tortilla doblada con queso fundido dentro, a veces con otros rellenos. En México son un antojito de comida callejera y se acompañan con salsas como el guacamole o el pico de gallo."
           },
@@ -520,20 +520,7 @@
       }
     }
   ],
-  "compra": [
-    {
-      "name": "Almendras tostadas 40 g (romesco, si no hay en casa)",
-      "category": "Despensa"
-    },
-    {
-      "name": "Avellanas tostadas 30 g (romesco, si no hay en casa)",
-      "category": "Despensa"
-    },
-    {
-      "name": "Ñoras 2 o pimentón dulce (romesco)",
-      "category": "Despensa"
-    }
-  ],
+  "compra": [],
   "batch": [
     {
       "dia": "Domingo — mañana (9:30-13:30)",
@@ -554,7 +541,7 @@
       "pasos": [
         "Horno 190º 30 min: montar y hornear la lasaña. Enfriar y a la nevera (para el martes).",
         "Fuego 1: crema de puerro, brócoli y romanescu, 20 min. Triturar con los quesitos.",
-        "Fuego 2: sofreír el picadillo (8-10 min) y saltear champiñón y cebolla (6 min) para las quesadillas. A la nevera.",
+        "Fuego 2: sofreír las chichas (8-10 min) y saltear champiñón y cebolla (6 min) para las quesadillas. A la nevera.",
         "Mesa: formar las bolitas de falafel y congelarlas crudas en bandeja (para el jueves).",
         "Cena: hamburguesas y patatas en airfryer."
       ],
