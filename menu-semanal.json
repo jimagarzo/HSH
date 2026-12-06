@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-05-v6",
+  "id": "2026-12-05-v7",
   "generado": "2026-12-04T19:28:41+00:00",
   "menu": [
     {
@@ -91,20 +91,14 @@
             "origen": "Cocina tradicional española (muy típica en Andalucía y Extremadura con cerdo ibérico)",
             "descripcion": "La carrillera es la mejilla del cerdo o la ternera: una pieza con mucho colágeno que, guisada despacio, queda melosa y se deshace. Se suele estofar con verduras y vino.",
             "aparato": "Fuego (olla exprés) + airfryer",
-            "tiempo": "Si está cruda: 45 min en olla exprés o 2 h 30 en cazuela; si ya está guisada: 10 min",
+            "tiempo": "10 min (ya está guisada)",
             "raciones": "3",
             "ingredientes": [
-              "La carrillera de la nevera",
-              "1 cebolla, 2 zanahorias, 1 puerro, 2 dientes de ajo (si está cruda)",
-              "200 ml caldo o agua (y un chorrito de vino si queréis; se evapora)",
-              "Laurel, sal y pimienta",
-              "Guarnición: 3 zanahorias y medio brócoli"
+              "La carrillera ya guisada",
+              "3 zanahorias y medio brócoli"
             ],
             "pasos": [
-              "Si está cruda: dorar la carrillera salpimentada en la olla, retirar y pochar cebolla, zanahoria, puerro y ajo 10 min.",
-              "Volver la carne con laurel y el caldo. Olla exprés 45 min desde que sube la válvula (o cazuela tapada a fuego mínimo 2 h 30).",
-              "Sacar la carne y triturar las verduras con el caldo para hacer la salsa.",
-              "Si ya estaba guisada: calentarla con su salsa a fuego suave 10 min.",
+              "La carrillera ya está guisada: calentarla con su salsa a fuego suave 10 min.",
               "Guarnición: zanahoria en bastones y brócoli en ramitos con AOVE y sal, airfryer 200º 12-14 min."
             ],
             "notas": "Es la carne roja de la semana. Si sobra, aguanta 3 días en nevera y congela bien con su salsa."
@@ -333,39 +327,35 @@
     },
     {
       "fecha": "2026-12-08",
-      "comida": "Lasaña de calabaza, espinacas y ricotta con ensalada de escarola (horno; festivo)",
+      "comida": "Gratén de calabaza, pisto y espinacas con ricotta + ensalada de escarola (horno; festivo)",
       "cena": "Merluza con brócoli y romanescu asados (airfryer)",
       "detalle": {
         "comida": {
-          "titulo": "Lasaña de calabaza, espinacas y ricotta con ensalada de escarola",
+          "titulo": "Gratén de calabaza, pisto y espinacas con ricotta, con ensalada de escarola",
+          "origen": "Inspirado en la lasaña italiana y el pisto manchego",
+          "descripcion": "Una 'lasaña sin pasta': las láminas de calabaza asada hacen de placas, con capas de pisto y de espinacas con ricotta, y gratinado con bechamel y queso.",
           "aparato": "Horno",
-          "tiempo": "1 h (30 min de horno)",
-          "raciones": "3 + 2-3 raciones para congelar",
+          "tiempo": "Hecho el domingo (1 h); el martes, 20 min",
+          "raciones": "3 + sobras",
           "ingredientes": [
-            "12 placas de lasaña (de las que no necesitan cocción)",
-            "600 g calabaza asada (asada esta misma mañana en el batch)",
+            "Calabaza en láminas de 1 cm (unos 800 g)",
+            "La mitad del pisto del batch",
             "250 g espinacas frescas",
             "250 g ricotta",
-            "150 g queso rallado para fundir",
-            "Bechamel ligera: 600 ml leche, 3 cdas harina, 1 cda AOVE o mantequilla, nuez moscada",
-            "1/2 cebolla",
-            "Sal",
-            "Ensalada: escarola, AOVE, vinagre y sal"
+            "Bechamel ligera: 500 ml leche, 2 cdas harina, 1 cda AOVE o mantequilla, nuez moscada",
+            "100 g queso rallado",
+            "Escarola para la ensalada"
           ],
           "pasos": [
-            "Domingo: Asar la calabaza en dados con AOVE y sal: horno 200º 25 min (o airfryer 200º 15-18 min).",
-            "Pochar la cebolla 5 min, añadir las espinacas hasta que pierdan el agua y escurrir bien.",
-            "Aplastar la calabaza asada con un tenedor y mezclarla con la ricotta y sal.",
-            "Bechamel: harina en el aceite 1 min, leche poco a poco removiendo 8-10 min hasta espesar; nuez moscada y sal.",
-            "Montar en fuente: bechamel, placas, calabaza-ricotta, espinacas; repetir 3 capas. Terminar con bechamel y queso.",
-            "Horno 190º 30 min (tapada con papel de aluminio los primeros 15) y 5 min de reposo.",
-            "Ensalada de escarola aliñada al momento.",
-            "Martes: horno 180º 20 min tapada con papel de aluminio."
+            "Domingo: láminas de calabaza con AOVE y sal en el horno a 200º, 20-25 min.",
+            "Pochar las espinacas, escurrir bien y mezclar con la ricotta y sal.",
+            "Bechamel ligera: harina en el aceite 1 min, leche poco a poco, 8 min removiendo.",
+            "Montar en fuente: pisto, calabaza, espinacas con ricotta, pisto y calabaza. Terminar con bechamel y queso.",
+            "Horno 190º 25 min. Enfriar y a la nevera.",
+            "Martes: horno 180º 15-20 min. Ensalada de escarola aliñada al momento."
           ],
-          "conservacion": "3-4 días en nevera. Congela muy bien en raciones (ya horneada).",
-          "notas": "Hecha el domingo; el martes, calentar en horno 180º 20 min tapada (o raciones en microondas).",
-          "origen": "Italia; la lasaña tradicional es de Emilia-Romaña",
-          "descripcion": "Capas de pasta con bechamel. Esta versión vegetariana cambia el ragú de carne por calabaza asada, ricotta y espinacas, una combinación muy típica del norte de Italia en otoño."
+          "conservacion": "3 días en nevera; congela bien en raciones.",
+          "notas": "Sustituye a la lasaña (no había placas)."
         },
         "cena": {
           "titulo": "Merluza en airfryer con brócoli y romanescu asados",
@@ -527,25 +517,24 @@
       "pasos": [
         "Ya: comprobar que el salmón del tartar está en la nevera descongelándose. Si sigue congelado, pásalo YA.",
         "Fuego 1: fumé con las espinas o cabezas de gambón, puerro, zanahoria y laurel, 25-30 min. Colar.",
-        "Horno 200º: calabaza en dados con AOVE y sal, 25 min (para la lasaña).",
+        "Horno 200º: calabaza en láminas de 1 cm con AOVE y sal, 20-25 min (para el gratén).",
         "Airfryer 200º 20 min: tomates, cabeza de ajos y pimiento para el romesco. Mientras, hidratar las ñoras en agua caliente.",
-        "Fuego 2: carrillera (si está cruda, olla exprés 45 min desde que sube la válvula).",
         "Fuego 1 (con el fumé): base de las verdinas, 50-60 min a fuego muy suave, asustando 2 veces con agua fría. Sin marisco.",
-        "Fuego 3: pisto (calabacín, berenjena, pimientos, cebolla, tomate) a fuego lento 45 min, para la shakshuka del viernes.",
+        "Fuego 3: pisto (calabacín, berenjena, pimientos, cebolla, tomate) a fuego lento 45 min: la mitad para el gratén y la otra mitad para la shakshuka del viernes.",
         "Triturar el romesco y guardarlo en un bote en la nevera.",
-        "13:30: sopa de cocido con fideos (5 min), guarnición de la carrillera en airfryer y pizza al horno."
+        "13:30: sopa de cocido con fideos (5 min), calentar la carrillera, su guarnición en airfryer y pizza al horno."
       ]
     },
     {
       "dia": "Domingo — tarde",
       "pasos": [
-        "Horno 190º 30 min: montar y hornear la lasaña. Enfriar y a la nevera (para el martes).",
+        "Horno 190º 25 min: montar el gratén (pisto, calabaza, espinacas con ricotta, bechamel y queso). Enfriar y a la nevera para el martes.",
         "Fuego 1: crema de puerro, brócoli y romanescu, 20 min. Triturar con los quesitos.",
         "Fuego 2: sofreír las chichas (8-10 min) y saltear champiñón y cebolla (6 min) para las quesadillas. A la nevera.",
         "Mesa: formar las bolitas de falafel y congelarlas crudas en bandeja (para el jueves).",
         "Cena: hamburguesas y patatas en airfryer."
       ],
-      "notas": "A la nevera: verdinas (base), romesco, lasaña, crema, rellenos de quesadillas y carrillera sobrante. Al congelador: falafel crudo y la mitad del pisto (sacarlo el jueves por la noche)."
+      "notas": "A la nevera: verdinas (base), romesco, gratén, crema, rellenos de quesadillas y carrillera sobrante. Al congelador: falafel crudo y la otra mitad del pisto (sacarla el jueves por la noche para la shakshuka)."
     },
     {
       "dia": "Lunes — mañana (invitados)",
@@ -564,5 +553,8 @@
         "Pasar las pechugas del congelador a la nevera para el miércoles."
       ]
     }
+  ],
+  "quitar": [
+    "Placas de lasaña 1 paquete"
   ]
 }
