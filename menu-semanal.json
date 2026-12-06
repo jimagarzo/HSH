@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-05-v4",
+  "id": "2026-12-05-v5",
   "generado": "2026-12-04T19:28:41+00:00",
   "menu": [
     {
@@ -65,8 +65,8 @@
     },
     {
       "fecha": "2026-12-06",
-      "comida": "Sopa de cocido con fideos + carrillera con zanahoria y brócoli (fuego + airfryer)",
-      "cena": "Lasaña de calabaza, espinacas y ricotta con ensalada de escarola (horno)",
+      "comida": "Sopa de cocido con fideos + carrillera + pizza para compartir (fuego + horno)",
+      "cena": "Hamburguesas con patatas y ensalada (airfryer)",
       "detalle": {
         "comida": [
           {
@@ -108,44 +108,51 @@
               "Guarnición: zanahoria en bastones y brócoli en ramitos con AOVE y sal, airfryer 200º 12-14 min."
             ],
             "notas": "Es la carne roja de la semana. Si sobra, aguanta 3 días en nevera y congela bien con su salsa."
+          },
+          {
+            "titulo": "Pizza para compartir",
+            "origen": "Italia (la pizza nace en Nápoles)",
+            "descripcion": "La pizza para dos de la nevera, en el centro de la mesa para acompañar la sopa y la carrillera.",
+            "aparato": "Horno",
+            "tiempo": "12 min",
+            "raciones": "Para compartir",
+            "ingredientes": [
+              "Pizza para dos de la nevera"
+            ],
+            "pasos": [
+              "Horno según el envase (normalmente 220º 10-12 min).",
+              "Cortar en porciones pequeñas para compartir."
+            ]
           }
         ],
         "cena": {
-          "titulo": "Lasaña de calabaza, espinacas y ricotta con ensalada de escarola",
-          "aparato": "Horno",
-          "tiempo": "1 h (30 min de horno)",
-          "raciones": "3 + 2-3 raciones para congelar",
+          "titulo": "Hamburguesas con patatas y ensalada",
+          "origen": "Estados Unidos (el nombre viene de la ciudad alemana de Hamburgo)",
+          "descripcion": "Hamburguesas a la plancha o en airfryer, con pan, queso y verduras, y patatas en gajos sin freír.",
+          "aparato": "Airfryer",
+          "tiempo": "30 min",
+          "raciones": "3",
           "ingredientes": [
-            "12 placas de lasaña (de las que no necesitan cocción)",
-            "600 g calabaza asada (asada esta misma mañana en el batch)",
-            "250 g espinacas frescas",
-            "250 g ricotta",
-            "150 g queso rallado para fundir",
-            "Bechamel ligera: 600 ml leche, 3 cdas harina, 1 cda AOVE o mantequilla, nuez moscada",
-            "1/2 cebolla",
-            "Sal",
-            "Ensalada: escarola, AOVE, vinagre y sal"
+            "Las hamburguesas descongeladas",
+            "3 panes de hamburguesa",
+            "3 lonchas de queso",
+            "Lechuga o escarola, tomate y cebolla",
+            "3 patatas",
+            "Pimentón dulce, AOVE y sal"
           ],
           "pasos": [
-            "Asar la calabaza en dados con AOVE y sal: horno 200º 25 min (o airfryer 200º 15-18 min).",
-            "Pochar la cebolla 5 min, añadir las espinacas hasta que pierdan el agua y escurrir bien.",
-            "Aplastar la calabaza asada con un tenedor y mezclarla con la ricotta y sal.",
-            "Bechamel: harina en el aceite 1 min, leche poco a poco removiendo 8-10 min hasta espesar; nuez moscada y sal.",
-            "Montar en fuente: bechamel, placas, calabaza-ricotta, espinacas; repetir 3 capas. Terminar con bechamel y queso.",
-            "Horno 190º 30 min (tapada con papel de aluminio los primeros 15) y 5 min de reposo.",
-            "Ensalada de escarola aliñada al momento."
+            "Patatas en gajos con 1 cda AOVE, pimentón y sal: airfryer 200º 20 min, agitando a mitad.",
+            "Hamburguesas: airfryer 200º 9-10 min (vuelta a los 5); el último minuto, el queso encima.",
+            "Tostar el pan 2 min y montar con la verdura."
           ],
-          "conservacion": "3-4 días en nevera. Congela muy bien en raciones (ya horneada).",
-          "notas": "Cena sin carne: la carrillera ha sido la carne del día.",
-          "origen": "Italia; la lasaña tradicional es de Emilia-Romaña",
-          "descripcion": "Capas de pasta con bechamel. Esta versión vegetariana cambia el ragú de carne por calabaza asada, ricotta y espinacas, una combinación muy típica del norte de Italia en otoño."
+          "notas": "Especial de la semana."
         }
       }
     },
     {
       "fecha": "2026-12-07",
-      "comida": "Invitados: verdinas con gambón y calamar (fuego) + quesadillas con guacamole y pico de gallo (airfryer) + tartar de salmón mexicano; segundo opcional: entrecot; niños: croquetas si no quieren verdinas",
-      "cena": "Crema de puerro, brócoli y romanescu con taquitos de queso fresco (calentar)",
+      "comida": "Invitados: verdinas con gambón y calamar + quesadillas de picadillo y de champiñón + tartar de salmón en obleas de arroz + puerros con romesco",
+      "cena": "Crema de puerro, brócoli y romanescu con chips de kale (calentar + airfryer)",
       "detalle": {
         "comida": [
           {
@@ -176,31 +183,31 @@
             "descripcion": "Las verdinas son unas alubias pequeñas, de color verde pálido y piel muy fina, típicas de Asturias. Se suelen guisar con marisco o pescado y quedan cremosas sin deshacerse."
           },
           {
-            "titulo": "Quesadillas con guacamole y pico de gallo",
+            "titulo": "Quesadillas de picadillo y de champiñón con guacamole y pico de gallo",
             "aparato": "Airfryer",
             "tiempo": "25 min",
             "raciones": "7 (para picar)",
             "ingredientes": [
               "10 tortillas de trigo",
               "300 g queso rallado para fundir",
-              "150 g jamón cocido (versión niños)",
-              "200 g champiñones, 1/2 cebolla, cilantro (versión adultos)",
+              "El picadillo de cerdo",
+              "200 g champiñones, 1/2 cebolla, cilantro",
               "3 aguacates, 1 lima, sal (guacamole)",
               "3 tomates, 1/2 cebolla, cilantro, 1 lima (pico de gallo)"
             ],
             "pasos": [
-              "Saltear champiñón y cebolla 6 min (versión adultos).",
-              "Montar por la mañana: media tortilla con queso + jamón (niños) o queso + champiñón + cilantro (adultos); doblar. Tapar con film en la nevera.",
-              "Guacamole: aplastar aguacate con lima y sal, justo antes de servir.",
-              "Pico de gallo: tomate, cebolla y cilantro picados con lima y sal.",
-              "En el momento: airfryer 190º 5-6 min por tandas. Cortar en triángulos."
+              "Domingo: sofreír el picadillo 8-10 min hasta que esté hecho y saltear champiñón y cebolla 6 min. Guardar los dos rellenos en la nevera.",
+              "Lunes por la mañana: montar media tortilla con queso + picadillo o queso + champiñón y cilantro, doblar y tapar con film en la nevera.",
+              "Pico de gallo: tomate, cebolla y cilantro picados con lima y sal (por la mañana).",
+              "Guacamole: justo antes de servir, para que no se oxide.",
+              "Al servir: airfryer 190º 5-6 min por tandas y cortar en triángulos."
             ],
-            "notas": "Nada de picante en ninguna.",
+            "notas": "Las de picadillo, mejor para los niños. Nada de picante.",
             "origen": "México",
             "descripcion": "Tortilla doblada con queso fundido dentro, a veces con otros rellenos. En México son un antojito de comida callejera y se acompañan con salsas como el guacamole o el pico de gallo."
           },
           {
-            "titulo": "Tartar de salmón estilo mexicano con hojas de arroz",
+            "titulo": "Tartar de salmón estilo mexicano en obleas de arroz",
             "aparato": "Sartén (hojas) + en frío",
             "tiempo": "25 min",
             "raciones": "7 (para picar)",
@@ -214,15 +221,34 @@
               "Hojas de arroz (obleas) y aceite para freír"
             ],
             "pasos": [
-              "Cortar el salmón en dados pequeños con buen cuchillo, manteniéndolo frío.",
-              "Picar cebolleta y cilantro; aguacate en dados.",
-              "Justo antes de servir: mezclar salmón, aguacate, cebolleta y cilantro con zumo de lima, AOVE y sal.",
-              "Hojas de arroz: cortarlas en triángulos y freír unos segundos en aceite bien caliente hasta que se inflen. Escurrir en papel.",
-              "Servir el tartar en un bol con las hojas de arroz para mojar."
+              "El salmón tiene que estar ya descongelándose en la nevera (24 h).",
+              "Lunes por la mañana: cortarlo en dados pequeños y guardarlo tapado en la parte más fría de la nevera, SIN aliñar.",
+              "Picar cebolleta y cilantro y guardarlos aparte.",
+              "Hojas de arroz: cortarlas en triángulos e inflarlas (sartén con aceite muy caliente unos segundos, o airfryer 200º 1-2 min) y guardarlas en un recipiente seco.",
+              "Justo antes de servir (como mucho 10-15 min antes): mezclar salmón, aguacate, cebolleta y cilantro con lima, AOVE y sal, y servir sobre las obleas."
             ],
-            "notas": "Alternativa sin freír: airfryer 200º 1-2 min con un poco de aceite pulverizado (vigilar, vuelan).",
+            "notas": "No dejarlo macerando: la lima 'cocina' el pescado y lo vuelve gomoso, y el aguacate se oscurece.",
             "origen": "El tartar viene de la cocina francesa; esta versión toma sabores mexicanos",
             "descripcion": "Pescado crudo cortado a cuchillo en dados pequeños y aliñado al momento. Aquí lleva aguacate, lima, cebolleta y cilantro, en una línea parecida al ceviche o a las tostadas de pescado mexicanas."
+          },
+          {
+            "titulo": "Puerros asados con romesco",
+            "origen": "Cataluña: recuerda a los calçots con salsa romesco de Tarragona",
+            "descripcion": "Puerros tiernos asados hasta quedar melosos, servidos con salsa romesco por encima. Es la versión de casa de una calçotada.",
+            "aparato": "Airfryer (o fuego)",
+            "tiempo": "20 min el lunes (romesco hecho el domingo)",
+            "raciones": "7 (entrante)",
+            "ingredientes": [
+              "5-6 puerros",
+              "AOVE y sal",
+              "Salsa romesco (hecha el domingo; receta en el recetario)"
+            ],
+            "pasos": [
+              "Domingo: hacer el romesco y guardarlo en la nevera en un bote cerrado.",
+              "Lunes por la mañana: limpiar los puerros y cortarlos en trozos de 10 cm (o por la mitad a lo largo si son gruesos).",
+              "Airfryer 200º 15-20 min con un poco de AOVE y sal, hasta que estén tiernos y algo tostados (o cocidos 12-15 min en agua con sal).",
+              "Servir templados o a temperatura ambiente con el romesco por encima (sacarlo de la nevera 30 min antes)."
+            ]
           },
           {
             "titulo": "Segundo opcional: entrecot a la plancha",
@@ -258,57 +284,88 @@
             ]
           }
         ],
-        "cena": {
-          "titulo": "Crema de puerro, brócoli y romanescu con taquitos de queso fresco",
-          "origen": "Cocina casera europea",
-          "descripcion": "Crema verde y suave de puerro y brásicas, terminada con dados de queso fresco que se templan con el calor. Cena ligera para después de la comida con invitados.",
-          "aparato": "Fuego (hecha el domingo; el lunes, calentar)",
-          "tiempo": "30 min el domingo + 5 min el lunes",
-          "raciones": "3 + 1 para congelar",
-          "ingredientes": [
-            "2 puerros",
-            "1/2 brócoli",
-            "1/2 romanescu",
-            "1 patata",
-            "Caldo de verduras o agua",
-            "2 quesitos",
-            "150 g queso fresco en taquitos"
-          ],
-          "pasos": [
-            "Domingo: pochar el puerro 5 min, añadir brócoli, romanescu y patata troceados.",
-            "Cubrir justo con caldo y cocer 15-18 min (no más, para que no amargue).",
-            "Triturar con los quesitos y ajustar de sal.",
-            "Lunes: calentar y servir con los taquitos de queso fresco."
-          ],
-          "conservacion": "3 días en nevera; congela bien."
-        }
+        "cena": [
+          {
+            "titulo": "Crema de puerro, brócoli y romanescu con chips de kale",
+            "origen": "Cocina casera europea",
+            "descripcion": "Crema verde y suave de puerro y brásicas, terminada con dados de queso fresco que se templan con el calor. Cena ligera para después de la comida con invitados.",
+            "aparato": "Fuego (hecha el domingo; el lunes, calentar)",
+            "tiempo": "30 min el domingo + 5 min el lunes",
+            "raciones": "3 + 1 para congelar",
+            "ingredientes": [
+              "2 puerros",
+              "1/2 brócoli",
+              "1/2 romanescu",
+              "1 patata",
+              "Caldo de verduras o agua",
+              "2 quesitos",
+              "150 g queso fresco en taquitos"
+            ],
+            "pasos": [
+              "Domingo: pochar el puerro 5 min, añadir brócoli, romanescu y patata troceados.",
+              "Cubrir justo con caldo y cocer 15-18 min (no más, para que no amargue).",
+              "Triturar con los quesitos y ajustar de sal.",
+              "Lunes: calentar y servir con los taquitos de queso fresco."
+            ],
+            "conservacion": "3 días en nevera; congela bien."
+          },
+          {
+            "titulo": "Chips de kale",
+            "origen": "Popularizados en Estados Unidos como snack saludable",
+            "descripcion": "Hojas de kale secas y crujientes, tostadas con un poco de aceite y sal. Se comen como patatas fritas.",
+            "aparato": "Airfryer",
+            "tiempo": "10 min",
+            "raciones": "3",
+            "ingredientes": [
+              "Todo el kale",
+              "1 cda AOVE",
+              "Sal (y pimentón dulce o parmesano rallado si queréis)"
+            ],
+            "pasos": [
+              "Quitar el tallo central y cortar en trozos grandes. Lavar y secar MUY bien.",
+              "Masajear con el aceite y la sal.",
+              "Airfryer 160º 4-6 min en una sola capa, por tandas, agitando a mitad y vigilando que no se quemen.",
+              "Dejar enfriar 2 min: terminan de ponerse crujientes."
+            ]
+          }
+        ]
       }
     },
     {
       "fecha": "2026-12-08",
-      "comida": "Comodín: pasta integral con tomate, verduras y queso (fuego)",
+      "comida": "Lasaña de calabaza, espinacas y ricotta con ensalada de escarola (horno; festivo)",
       "cena": "Merluza con brócoli y romanescu asados (airfryer)",
       "detalle": {
         "comida": {
-          "titulo": "Comodín: pasta integral con tomate, verduras y queso",
-          "aparato": "Fuego",
-          "tiempo": "15 min",
-          "raciones": "3",
+          "titulo": "Lasaña de calabaza, espinacas y ricotta con ensalada de escarola",
+          "aparato": "Horno",
+          "tiempo": "1 h (30 min de horno)",
+          "raciones": "3 + 2-3 raciones para congelar",
           "ingredientes": [
-            "300 g pasta integral",
-            "300 g verduras congeladas",
-            "400 g tomate triturado",
-            "80 g queso rallado",
-            "Orégano, AOVE y sal"
+            "12 placas de lasaña (de las que no necesitan cocción)",
+            "600 g calabaza asada (asada esta misma mañana en el batch)",
+            "250 g espinacas frescas",
+            "250 g ricotta",
+            "150 g queso rallado para fundir",
+            "Bechamel ligera: 600 ml leche, 3 cdas harina, 1 cda AOVE o mantequilla, nuez moscada",
+            "1/2 cebolla",
+            "Sal",
+            "Ensalada: escarola, AOVE, vinagre y sal"
           ],
           "pasos": [
-            "Cocer la pasta según el paquete.",
-            "Mientras, saltear las verduras congeladas 5 min y añadir el tomate y orégano 8 min.",
-            "Mezclar con la pasta y servir con queso rallado."
+            "Domingo: Asar la calabaza en dados con AOVE y sal: horno 200º 25 min (o airfryer 200º 15-18 min).",
+            "Pochar la cebolla 5 min, añadir las espinacas hasta que pierdan el agua y escurrir bien.",
+            "Aplastar la calabaza asada con un tenedor y mezclarla con la ricotta y sal.",
+            "Bechamel: harina en el aceite 1 min, leche poco a poco removiendo 8-10 min hasta espesar; nuez moscada y sal.",
+            "Montar en fuente: bechamel, placas, calabaza-ricotta, espinacas; repetir 3 capas. Terminar con bechamel y queso.",
+            "Horno 190º 30 min (tapada con papel de aluminio los primeros 15) y 5 min de reposo.",
+            "Ensalada de escarola aliñada al momento.",
+            "Martes: horno 180º 20 min tapada con papel de aluminio."
           ],
-          "notas": "Solo si coméis en casa ese día. Sin legumbre: el lunes ya hubo verdinas.",
-          "origen": "Italia (cocina casera)",
-          "descripcion": "Pasta integral con una salsa rápida de tomate y verduras, terminada con queso. Es un plato de despensa para un día sin planificar."
+          "conservacion": "3-4 días en nevera. Congela muy bien en raciones (ya horneada).",
+          "notas": "Hecha el domingo; el martes, calentar en horno 180º 20 min tapada (o raciones en microondas).",
+          "origen": "Italia; la lasaña tradicional es de Emilia-Romaña",
+          "descripcion": "Capas de pasta con bechamel. Esta versión vegetariana cambia el ragú de carne por calabaza asada, ricotta y espinacas, una combinación muy típica del norte de Italia en otoño."
         },
         "cena": {
           "titulo": "Merluza en airfryer con brócoli y romanescu asados",
@@ -334,34 +391,60 @@
     },
     {
       "fecha": "2026-12-09",
-      "comida": "",
-      "cena": "Pizza de la nevera + pizzetas de calabacín con ensalada de escarola y aguacate (horno/airfryer)",
+      "comida": "Comodín: judías verdes con patata y huevo (fuego)",
+      "cena": "Pollo al limón y miel con sésamo y verduras (airfryer)",
       "detalle": {
-        "cena": {
-          "titulo": "Pizza de la nevera + pizzetas de calabacín, con ensalada de escarola y aguacate",
-          "origen": "Italia (la pizza nace en Nápoles)",
-          "descripcion": "Especial de la semana: la pizza para dos que tenéis en la nevera, completada con un par de pizzetas de tortilla para que haya para los tres, y una ensalada fresca.",
-          "aparato": "Horno/airfryer",
-          "tiempo": "15 min",
+        "comida": {
+          "titulo": "Comodín: judías verdes con patata y huevo",
+          "origen": "Cocina casera española",
+          "descripcion": "Plato humilde y muy de casa: judías verdes y patata cocidas, rehogadas con ajo y servidas con huevo cocido.",
+          "aparato": "Fuego",
+          "tiempo": "20 min",
           "raciones": "3",
           "ingredientes": [
-            "Pizza para dos de la nevera",
-            "2 tortillas de trigo, tomate, calabacín, queso (pizzetas)",
-            "Escarola, 1 aguacate, AOVE, vinagre y sal"
+            "400 g judías verdes congeladas",
+            "2 patatas",
+            "3 huevos",
+            "2 dientes de ajo",
+            "Pimentón dulce, AOVE y sal"
           ],
           "pasos": [
-            "Pizza: según el envase (normalmente horno 220º 10-12 min).",
-            "Pizzetas: tomate, calabacín en láminas finas y queso sobre la tortilla; airfryer 180º 6-7 min.",
-            "Ensalada de escarola con aguacate en dados, aliñada al momento."
+            "Cocer las patatas en trozos 10 min y añadir las judías 8 min más. Cocer los huevos 10 min aparte.",
+            "Escurrir. Dorar el ajo laminado en AOVE, apartar del fuego, añadir el pimentón y verter sobre las verduras.",
+            "Servir con el huevo en cuartos."
           ],
-          "notas": "Cuenta como el especial de pizza de esta semana y como las pizzetas quincenales."
+          "notas": "Solo si coméis en casa ese día."
+        },
+        "cena": {
+          "titulo": "Pollo al limón y miel con sésamo y verduras",
+          "origen": "Inspirado en el pollo al limón de la cocina chino-cantonesa",
+          "descripcion": "Dados de pechuga crujientes en airfryer con una salsa brillante de limón, miel y soja, y sésamo por encima. Esta versión va con verduras en lugar de arroz.",
+          "aparato": "Airfryer + sartén",
+          "tiempo": "25 min",
+          "raciones": "3",
+          "ingredientes": [
+            "500 g pechuga de pollo del congelador (pasada a la nevera el martes por la noche), en dados",
+            "2 cdas maicena",
+            "Ralladura y zumo de 1 limón",
+            "2 cdas miel",
+            "2 cdas salsa de soja",
+            "1 diente de ajo",
+            "Sésamo",
+            "Zanahoria y judías verdes o el brócoli que quede"
+          ],
+          "pasos": [
+            "Rebozar el pollo en maicena con sal y rociar AOVE. Airfryer 200º 12-14 min, agitando a mitad.",
+            "Verduras: airfryer 190º 10 min o salteadas.",
+            "Salsa en sartén: limón, miel, soja, ajo y 1 cdta maicena con 3 cdas agua, 2 min.",
+            "Mezclar el pollo con la salsa y el sésamo."
+          ]
         }
       }
     },
     {
       "fecha": "2026-12-10",
       "comida": "Comodín: arroz con verduras y tortilla francesa (fuego)",
-      "cena": "Bowl de falafel con kale, zanahoria, aguacate y yogur (airfryer)",
+      "cena": "Bowl de falafel con escarola, zanahoria, aguacate y yogur (airfryer)",
       "detalle": {
         "comida": {
           "titulo": "Comodín: arroz con verduras y tortilla francesa",
@@ -382,7 +465,7 @@
           "descripcion": "Arroz blanco salteado con verduras y acompañado de una tortilla francesa. Una comida rápida de despensa."
         },
         "cena": {
-          "titulo": "Bowl de falafel con kale, zanahoria, aguacate y salsa de yogur",
+          "titulo": "Bowl de falafel con escarola, zanahoria, aguacate y salsa de yogur",
           "aparato": "Airfryer",
           "tiempo": "15 min (bolitas formadas en el batch)",
           "raciones": "3",
@@ -393,17 +476,17 @@
             "1 cdta comino",
             "3 cdas harina de garbanzo",
             "2 yogures griegos y 1 pepino (salsa)",
-            "Kale, 2 zanahorias, 1 aguacate, 1/2 limón"
+            "Escarola, 2 zanahorias, 1 aguacate, 1/2 limón"
           ],
           "pasos": [
             "Batch del domingo: triturar garbanzos con cebolla, ajo, hierbas, comino y harina (textura gruesa); formar bolitas aplastadas y congelar en bandeja.",
             "Jueves: pincelar con AOVE y airfryer 190º 14-15 min directamente congeladas, dando la vuelta a mitad.",
             "Salsa: yogur con pepino rallado y escurrido y sal.",
-            "Kale sin el tallo, en tiras, masajeado 1 min con limón, AOVE y sal. Zanahoria rallada y aguacate en dados.",
-            "Montar el bol con la verdura, el falafel y la salsa de yogur por encima."
+            "Montar el bol con la verdura, el falafel y la salsa de yogur por encima.",
+            "Escarola en tiras, zanahoria rallada y aguacate en dados con limón y AOVE."
           ],
           "origen": "Oriente Medio: Egipto (donde se llama ta'amiya y se hace con habas) y el Levante (Líbano, Siria, Palestina, Israel), donde se hace con garbanzos",
-          "descripcion": "Croquetas de garbanzo crudo con hierbas, comino y ajo, típicas de la comida callejera de Oriente Medio. Esta semana van en bol, sin pan, con kale masajeado, zanahoria y aguacate.",
+          "descripcion": "Croquetas de garbanzo crudo con hierbas, comino y ajo, típicas de la comida callejera de Oriente Medio. Esta semana van en bol, sin pan, con escarola, zanahoria y aguacate.",
           "notas": "Sin pan para no repetir base con la pizza del miércoles."
         }
       }
@@ -437,27 +520,61 @@
       }
     }
   ],
-  "compra": [],
-  "batch": [
+  "compra": [
     {
-      "dia": "Domingo (hoy)",
-      "pasos": [
-        "Fuego 1: fumé con espinas o cabezas de gambón, puerro, zanahoria y laurel, 25-30 min. Después, base de las verdinas con ese fumé, 50-60 min a fuego muy suave. Enfriar y a la nevera.",
-        "Fuego 2: carrillera (si está cruda, olla exprés 45 min) y, justo antes de comer, la sopa de cocido con fideos.",
-        "Fuego 3: pisto (calabacín, berenjena, pimientos, cebolla, tomate) 45 min, para la shakshuka del viernes. Después, la crema de puerro, brócoli y romanescu.",
-        "Horno: lasaña de calabaza (cena de hoy). Antes, la calabaza asada 25 min a 200º.",
-        "Airfryer: guarnición de la carrillera (zanahoria y brócoli, 200º 12-14 min).",
-        "Mesa: formar las bolitas de falafel y congelarlas crudas. Si da tiempo, montar las empanadillas de atún y pisto y congelarlas para la semana que viene."
-      ],
-      "notas": "Nevera: base de verdinas, crema verde (lunes), lasaña sobrante, carrillera sobrante. Congelador: falafel crudo (jueves), pisto para la shakshuka (sacarlo el jueves), empanadillas crudas, picadillo de cerdo."
+      "name": "Almendras tostadas 40 g (romesco, si no hay en casa)",
+      "category": "Despensa"
     },
     {
-      "dia": "Lunes (invitados)",
+      "name": "Avellanas tostadas 30 g (romesco, si no hay en casa)",
+      "category": "Despensa"
+    },
+    {
+      "name": "Ñoras 2 o pimentón dulce (romesco)",
+      "category": "Despensa"
+    }
+  ],
+  "batch": [
+    {
+      "dia": "Domingo — mañana (9:30-13:30)",
       "pasos": [
-        "Por la mañana: montar quesadillas, picar el pico de gallo, preparar las hojas de arroz.",
-        "30 min antes: calentar las verdinas y añadir el marisco al final.",
-        "Al servir: quesadillas en airfryer por tandas, guacamole y tartar recién mezclados. Entrecot y croquetas solo si hacen falta.",
-        "Noche: congelar el entrecot si no se ha comido y pasar la merluza a la nevera (tienes recordatorios)."
+        "Ya: comprobar que el salmón del tartar está en la nevera descongelándose. Si sigue congelado, pásalo YA.",
+        "Fuego 1: fumé con las espinas o cabezas de gambón, puerro, zanahoria y laurel, 25-30 min. Colar.",
+        "Horno 200º: calabaza en dados con AOVE y sal, 25 min (para la lasaña).",
+        "Airfryer 200º 20 min: tomates, cabeza de ajos y pimiento para el romesco. Mientras, hidratar las ñoras en agua caliente.",
+        "Fuego 2: carrillera (si está cruda, olla exprés 45 min desde que sube la válvula).",
+        "Fuego 1 (con el fumé): base de las verdinas, 50-60 min a fuego muy suave, asustando 2 veces con agua fría. Sin marisco.",
+        "Fuego 3: pisto (calabacín, berenjena, pimientos, cebolla, tomate) a fuego lento 45 min, para la shakshuka del viernes.",
+        "Triturar el romesco y guardarlo en un bote en la nevera.",
+        "13:30: sopa de cocido con fideos (5 min), guarnición de la carrillera en airfryer y pizza al horno."
+      ]
+    },
+    {
+      "dia": "Domingo — tarde",
+      "pasos": [
+        "Horno 190º 30 min: montar y hornear la lasaña. Enfriar y a la nevera (para el martes).",
+        "Fuego 1: crema de puerro, brócoli y romanescu, 20 min. Triturar con los quesitos.",
+        "Fuego 2: sofreír el picadillo (8-10 min) y saltear champiñón y cebolla (6 min) para las quesadillas. A la nevera.",
+        "Mesa: formar las bolitas de falafel y congelarlas crudas en bandeja (para el jueves).",
+        "Cena: hamburguesas y patatas en airfryer."
+      ],
+      "notas": "A la nevera: verdinas (base), romesco, lasaña, crema, rellenos de quesadillas y carrillera sobrante. Al congelador: falafel crudo y la mitad del pisto (sacarlo el jueves por la noche)."
+    },
+    {
+      "dia": "Lunes — mañana (invitados)",
+      "pasos": [
+        "Puerros asados en airfryer 200º 15-20 min; servir templados con el romesco.",
+        "Montar las quesadillas y taparlas. Picar el pico de gallo.",
+        "Cortar el salmón en dados SIN aliñar y guardarlo bien frío. Inflar las obleas de arroz y guardarlas en seco.",
+        "30 min antes: calentar las verdinas y añadir el calamar 5 min y el gambón los últimos 3 min.",
+        "Al servir: quesadillas en airfryer por tandas; guacamole y tartar recién mezclados.",
+        "Noche: congelar el entrecot si no se comió y pasar la merluza a la nevera (tienes recordatorios). Cena: calentar la crema y hacer los chips de kale."
+      ]
+    },
+    {
+      "dia": "Martes noche",
+      "pasos": [
+        "Pasar las pechugas del congelador a la nevera para el miércoles."
       ]
     }
   ]
