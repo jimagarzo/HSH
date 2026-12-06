@@ -30,7 +30,9 @@
             "Horno 190º 30 min (tapada con papel de aluminio los primeros 15) y 5 min de reposo."
           ],
           "conservacion": "3-4 días en nevera. Congela muy bien en raciones (ya horneada).",
-          "notas": "Sin carne a propósito: la hamburguesa es la cena de hoy."
+          "notas": "Sin carne a propósito: la hamburguesa es la cena de hoy.",
+          "origen": "Italia; la lasaña tradicional es de Emilia-Romaña",
+          "descripcion": "Capas de pasta con bechamel. Esta versión vegetariana cambia el ragú de carne por calabaza asada, ricotta y espinacas, una combinación muy típica del norte de Italia en otoño."
         },
         "cena": {
           "titulo": "Sardinas abiertas en airfryer con romesco y judías verdes",
@@ -52,7 +54,9 @@
             "Judías verdes: airfryer 190º 10 min o hervidas 8 min. Calentar la calabaza asada 3 min.",
             "Servir con una cucharada de romesco."
           ],
-          "notas": "Pescado azul de la semana. Para Gael, repasar que no quede ninguna espina."
+          "notas": "Pescado azul de la semana. Para Gael, repasar que no quede ninguna espina.",
+          "origen": "Cocina mediterránea española; el romesco es catalán (Tarragona)",
+          "descripcion": "Sardinas limpias y abiertas en libro, asadas con ajo y perejil. El romesco es una salsa de tomate, ajo y ñora asados, con almendras y avellanas, que los pescadores de Tarragona tomaban con el pescado."
         }
       }
     },
@@ -89,7 +93,9 @@
             "Arroz basmati: lavar, 1 parte de arroz por 1,5 de agua con sal, 12 min tapado a fuego mínimo y 5 min de reposo."
           ],
           "conservacion": "Separa las 3 raciones extra para el lunes en un táper a la nevera en cuanto se temple (aguanta 3 días).",
-          "notas": "Sin picante: es un curry suave pensado para los niños."
+          "notas": "Sin picante: es un curry suave pensado para los niños.",
+          "origen": "Inspirado en los curries de coco de India y el sudeste asiático (Tailandia, Malasia)",
+          "descripcion": "Guiso de pollo en una salsa cremosa de leche de coco con jengibre y especias suaves como la cúrcuma y el comino. Es un curry amable, sin picante, que se sirve con arroz basmati."
         },
         "cena": {
           "titulo": "Bacalao con costra de hierbas, calabaza asada y judías verdes",
@@ -109,7 +115,9 @@
             "Judías verdes congeladas: airfryer 190º 10 min con un poco de AOVE (o hervidas 8 min).",
             "Bacalao: airfryer 190º 9-10 min, sin darle la vuelta.",
             "Calabaza en dados (asada en el horno el sábado; calentar 3 min en la airfryer) y servir todo junto."
-          ]
+          ],
+          "origen": "Cocina española y portuguesa, con la costra de hierbas como toque mediterráneo",
+          "descripcion": "Lomos de bacalao cubiertos con pan rallado, perejil, ajo y ralladura de limón, que se doran por encima mientras el pescado queda jugoso. El bacalao es uno de los pescados más tradicionales de la Península."
         }
       }
     },
@@ -142,7 +150,9 @@
               "Rectificar de sal y terminar con perejil."
             ],
             "conservacion": "La base aguanta 3 días en nevera. Con el marisco ya añadido, mejor consumir en el día.",
-            "notas": "Gana de un día para otro: por eso la base se hace el domingo."
+            "notas": "Gana de un día para otro: por eso la base se hace el domingo.",
+            "origen": "Asturias (norte de España)",
+            "descripcion": "Las verdinas son unas alubias pequeñas, de color verde pálido y piel muy fina, típicas de Asturias. Se suelen guisar con marisco o pescado y quedan cremosas sin deshacerse."
           },
           {
             "titulo": "Quesadillas con guacamole y pico de gallo",
@@ -164,7 +174,9 @@
               "Pico de gallo: tomate, cebolla y cilantro picados con lima y sal.",
               "En el momento: airfryer 190º 5-6 min por tandas. Cortar en triángulos."
             ],
-            "notas": "Nada de picante en ninguna."
+            "notas": "Nada de picante en ninguna.",
+            "origen": "México",
+            "descripcion": "Tortilla doblada con queso fundido dentro, a veces con otros rellenos. En México son un antojito de comida callejera y se acompañan con salsas como el guacamole o el pico de gallo."
           },
           {
             "titulo": "Tartar de salmón estilo mexicano con hojas de arroz",
@@ -187,7 +199,9 @@
               "Hojas de arroz: cortarlas en triángulos y freír unos segundos en aceite bien caliente hasta que se inflen. Escurrir en papel.",
               "Servir el tartar en un bol con las hojas de arroz para mojar."
             ],
-            "notas": "Alternativa sin freír: airfryer 200º 1-2 min con un poco de aceite pulverizado (vigilar, vuelan)."
+            "notas": "Alternativa sin freír: airfryer 200º 1-2 min con un poco de aceite pulverizado (vigilar, vuelan).",
+            "origen": "El tartar viene de la cocina francesa; esta versión toma sabores mexicanos",
+            "descripcion": "Pescado crudo cortado a cuchillo en dados pequeños y aliñado al momento. Aquí lleva aguacate, lima, cebolleta y cilantro, en una línea parecida al ceviche o a las tostadas de pescado mexicanas."
           },
           {
             "titulo": "Plan B niños: pollo al coco con quesadillas",
@@ -201,7 +215,9 @@
             "pasos": [
               "Calentar el pollo a fuego suave con un chorrito de agua, 5-6 min.",
               "Servir con las quesadillas de jamón y queso (sin arroz: ya hubo el domingo)."
-            ]
+            ],
+            "origen": "Inspirado en los curries de coco de India y el sudeste asiático",
+            "descripcion": "El pollo al coco del domingo, recalentado para los niños y acompañado de las quesadillas de jamón y queso del aperitivo."
           }
         ],
         "cena": [
@@ -222,7 +238,9 @@
               "Servir con los taquitos de queso fresco por encima y un hilo de AOVE."
             ],
             "conservacion": "La crema aguanta 4 días en nevera; la ración extra va al congelador.",
-            "notas": "Cena ligera después de la comida con invitados. Las croquetas se adelantaron al viernes 4 de diciembre."
+            "notas": "Cena ligera después de la comida con invitados. Las croquetas se adelantaron al viernes 4 de diciembre.",
+            "origen": "Cocina casera europea",
+            "descripcion": "Cena ligera tras la comida con invitados: la crema de calabaza del batch con dados de queso fresco por encima, que se templan con el calor de la crema."
           },
           {
             "titulo": "Crema de calabaza y zanahoria (batch)",
@@ -242,7 +260,9 @@
               "Cubrir justo con caldo y cocer 20-25 min.",
               "Triturar con los quesitos y ajustar de sal."
             ],
-            "conservacion": "4 días en nevera; congela muy bien."
+            "conservacion": "4 días en nevera; congela muy bien.",
+            "origen": "Cocina casera europea",
+            "descripcion": "Crema suave de calabaza, zanahoria y patata, triturada con quesitos para darle cremosidad. Es un clásico de otoño e invierno."
           }
         ]
       }
@@ -269,7 +289,9 @@
             "Mientras, saltear las verduras congeladas 5 min y añadir el tomate y orégano 8 min.",
             "Mezclar con la pasta y servir con queso rallado."
           ],
-          "notas": "Solo si coméis en casa ese día. Sin legumbre: el lunes ya hubo verdinas."
+          "notas": "Solo si coméis en casa ese día. Sin legumbre: el lunes ya hubo verdinas.",
+          "origen": "Italia (cocina casera)",
+          "descripcion": "Pasta integral con una salsa rápida de tomate y verduras, terminada con queso. Es un plato de despensa para un día sin planificar."
         },
         "cena": {
           "titulo": "Pizzetas de tortilla de trigo con calabacín, champiñón y maíz",
@@ -289,7 +311,9 @@
             "Calabacín en láminas muy finas o rallado y escurrido.",
             "Tomate y orégano sobre la tortilla; repartir calabacín, champiñón, maíz y queso.",
             "Airfryer 180º 6-7 min, de 1 en 1 o de 2 en 2, hasta que la base cruja."
-          ]
+          ],
+          "origen": "Inspiradas en la pizza napolitana (Italia); versión rápida casera",
+          "descripcion": "Mini pizzas sobre tortilla de trigo en vez de masa, con tomate, queso y verduras. Quedan crujientes en pocos minutos en la airfryer."
         }
       }
     },
@@ -316,7 +340,9 @@
             "Miércoles: pincelar con huevo y airfryer 180º 15 min directamente congeladas, por tandas.",
             "Acompañar con ensalada."
           ],
-          "conservacion": "Crudas congeladas aguantan 2-3 meses: si sobran, ya tenéis para otra semana."
+          "conservacion": "Crudas congeladas aguantan 2-3 meses: si sobran, ya tenéis para otra semana.",
+          "origen": "España; la empanada es tradicional de Galicia",
+          "descripcion": "Obleas de masa rellenas y cerradas en forma de media luna. La de atún con tomate o pisto es una de las más típicas de la cocina casera española."
         }
       }
     },
@@ -339,7 +365,9 @@
             "Arroz 12 min; saltear las verduras congeladas y mezclar.",
             "Tortilla francesa al momento."
           ],
-          "notas": "Solo si coméis en casa ese día."
+          "notas": "Solo si coméis en casa ese día.",
+          "origen": "Cocina casera española",
+          "descripcion": "Arroz blanco salteado con verduras y acompañado de una tortilla francesa. Una comida rápida de despensa."
         },
         "cena": {
           "titulo": "Falafel en pita con salsa de yogur y pepino",
@@ -360,7 +388,9 @@
             "Jueves: pincelar con AOVE y airfryer 190º 14-15 min directamente congeladas, dando la vuelta a mitad.",
             "Salsa: yogur con pepino rallado y escurrido y sal.",
             "Calentar la pita y rellenar con falafel, verdura y salsa."
-          ]
+          ],
+          "origen": "Oriente Medio: Egipto (donde se llama ta'amiya y se hace con habas) y el Levante (Líbano, Siria, Palestina, Israel), donde se hace con garbanzos",
+          "descripcion": "Croquetas de garbanzo crudo triturado con hierbas frescas, cebolla, ajo y comino. Son un clásico de la comida callejera: se comen en pan de pita con verdura y salsa de yogur o de tahini. Aquí se hacen en airfryer en lugar de fritas."
         }
       }
     },
@@ -386,7 +416,9 @@
             "Hacer huecos y cascar los huevos dentro.",
             "Tapar y cocinar 6-8 min a fuego suave hasta que la clara cuaje y la yema siga jugosa.",
             "Terminar con hierbas y servir con pita para mojar."
-          ]
+          ],
+          "origen": "Magreb (Túnez y Libia); muy popular en Israel y en todo Oriente Medio",
+          "descripcion": "Huevos cuajados directamente en una salsa de tomate y pimiento con comino y pimentón, en la misma sartén. Se come mojando pan. Es parecida a unos huevos al plato con pisto."
         }
       }
     }

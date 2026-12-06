@@ -556,6 +556,8 @@
   .recipe-view__back { border: none; background: transparent; color: var(--accent-strong); font: inherit; font-size: 13px; font-weight: 700; padding: 0; margin-bottom: 10px; cursor: pointer; }
   .recipe-view__title { font-size: 18px; font-weight: 800; margin: 0 0 4px; line-height: 1.3; }
   .recipe-view__when { color: var(--ink-soft); font-size: 12.5px; margin: 0 0 10px; }
+  .recipe-view__desc { font-size: 14px; line-height: 1.55; color: var(--ink); margin: 0 0 12px; }
+  .recipe-view__origin { font-size: 12.5px; color: var(--ink-soft); margin: 0 0 12px; }
   .recipe-view__meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
   .recipe-view__meta span { background: var(--accent-soft); color: var(--accent-strong); font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
   .recipe-view h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); margin: 16px 0 6px; }
@@ -2419,6 +2421,8 @@
       if (i > 0) view.appendChild(el('hr', 'recipe-view__sep'));
       view.appendChild(el('p', 'recipe-view__title', r.titulo || 'Receta'));
       if (whenText && i === 0) view.appendChild(el('p', 'recipe-view__when', whenText));
+      if (r.origen) view.appendChild(el('p', 'recipe-view__origin', '🌍 ' + r.origen));
+      if (r.descripcion) view.appendChild(el('p', 'recipe-view__desc', r.descripcion));
       var meta = el('div', 'recipe-view__meta');
       [r.aparato, r.tiempo, r.raciones].forEach(function (m) { if (m) meta.appendChild(el('span', null, m)); });
       if (meta.childNodes.length) view.appendChild(meta);
