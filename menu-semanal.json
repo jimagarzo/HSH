@@ -382,7 +382,7 @@
     {
       "fecha": "2026-12-09",
       "comida": "Comodín: judías verdes con patata y huevo (fuego)",
-      "cena": "Lasaña de calabaza y verduras (horno, sobrante)",
+      "cena": "Gratén (lasaña) de calabaza, pisto y espinacas, sobrante del martes (horno)",
       "detalle": {
         "comida": {
           "titulo": "Comodín: judías verdes con patata y huevo",
@@ -406,12 +406,12 @@
           "notas": "Solo si coméis en casa ese día."
         },
         "cena": {
-          "titulo": "Lasaña de calabaza y verduras",
+          "titulo": "Gratén (lasaña) de calabaza, pisto y espinacas",
           "aparato": "Horno",
           "tiempo": "15-20 min",
           "raciones": "3",
           "ingredientes": [
-            "Lasaña de calabaza y verduras ya hecha"
+            "El gratén de calabaza, pisto y espinacas que sobró del martes"
           ],
           "pasos": [
             "Horno 180º 15-20 min tapada con papel de aluminio (o airfryer 170º 10-12 min en raciones)."
