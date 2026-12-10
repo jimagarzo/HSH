@@ -1,6 +1,6 @@
 {
-  "id": "2026-12-05-v7",
-  "generado": "2026-12-04T19:28:41+00:00",
+  "id": "2026-12-05-v8",
+  "generado": "2026-12-10T17:01:58+00:00",
   "menu": [
     {
       "fecha": "2026-12-05",
@@ -382,7 +382,7 @@
     {
       "fecha": "2026-12-09",
       "comida": "Comodín: judías verdes con patata y huevo (fuego)",
-      "cena": "Pollo al limón y miel con sésamo y verduras (airfryer)",
+      "cena": "Lasaña de calabaza y verduras (horno, sobrante)",
       "detalle": {
         "comida": {
           "titulo": "Comodín: judías verdes con patata y huevo",
@@ -406,35 +406,24 @@
           "notas": "Solo si coméis en casa ese día."
         },
         "cena": {
-          "titulo": "Pollo al limón y miel con sésamo y verduras",
-          "origen": "Inspirado en el pollo al limón de la cocina chino-cantonesa",
-          "descripcion": "Dados de pechuga crujientes en airfryer con una salsa brillante de limón, miel y soja, y sésamo por encima. Esta versión va con verduras en lugar de arroz.",
-          "aparato": "Airfryer + sartén",
-          "tiempo": "25 min",
+          "titulo": "Lasaña de calabaza y verduras",
+          "aparato": "Horno",
+          "tiempo": "15-20 min",
           "raciones": "3",
           "ingredientes": [
-            "500 g pechuga de pollo del congelador (pasada a la nevera el martes por la noche), en dados",
-            "2 cdas maicena",
-            "Ralladura y zumo de 1 limón",
-            "2 cdas miel",
-            "2 cdas salsa de soja",
-            "1 diente de ajo",
-            "Sésamo",
-            "Zanahoria y judías verdes o el brócoli que quede"
+            "Lasaña de calabaza y verduras ya hecha"
           ],
           "pasos": [
-            "Rebozar el pollo en maicena con sal y rociar AOVE. Airfryer 200º 12-14 min, agitando a mitad.",
-            "Verduras: airfryer 190º 10 min o salteadas.",
-            "Salsa en sartén: limón, miel, soja, ajo y 1 cdta maicena con 3 cdas agua, 2 min.",
-            "Mezclar el pollo con la salsa y el sésamo."
-          ]
+            "Horno 180º 15-20 min tapada con papel de aluminio (o airfryer 170º 10-12 min en raciones)."
+          ],
+          "notas": "Cambio sobre la marcha: sustituye al pollo al limón, que pasa al viernes."
         }
       }
     },
     {
       "fecha": "2026-12-10",
       "comida": "Comodín: arroz con verduras y tortilla francesa (fuego)",
-      "cena": "Bowl de falafel con escarola, zanahoria, aguacate y yogur (airfryer)",
+      "cena": "Bacalao con kale y romanescu (airfryer)",
       "detalle": {
         "comida": {
           "titulo": "Comodín: arroz con verduras y tortilla francesa",
@@ -455,57 +444,57 @@
           "descripcion": "Arroz blanco salteado con verduras y acompañado de una tortilla francesa. Una comida rápida de despensa."
         },
         "cena": {
-          "titulo": "Bowl de falafel con escarola, zanahoria, aguacate y salsa de yogur",
+          "titulo": "Bacalao con kale y romanescu",
           "aparato": "Airfryer",
-          "tiempo": "15 min (bolitas formadas en el batch)",
+          "tiempo": "25 min",
           "raciones": "3",
           "ingredientes": [
-            "2 botes de garbanzos cocidos bien escurridos (800 g)",
-            "1/2 cebolla, 1 diente de ajo",
-            "Perejil y cilantro",
-            "1 cdta comino",
-            "3 cdas harina de garbanzo",
-            "2 yogures griegos y 1 pepino (salsa)",
-            "Escarola, 2 zanahorias, 1 aguacate, 1/2 limón"
+            "3 lomos de bacalao ya descongelados (unos 450 g)",
+            "1 romanescu en ramitos",
+            "1 manojo de kale sin el tallo duro",
+            "1 diente de ajo",
+            "1/2 limón",
+            "AOVE y sal"
           ],
           "pasos": [
-            "Batch del domingo: triturar garbanzos con cebolla, ajo, hierbas, comino y harina (textura gruesa); formar bolitas aplastadas y congelar en bandeja.",
-            "Jueves: pincelar con AOVE y airfryer 190º 14-15 min directamente congeladas, dando la vuelta a mitad.",
-            "Salsa: yogur con pepino rallado y escurrido y sal.",
-            "Montar el bol con la verdura, el falafel y la salsa de yogur por encima.",
-            "Escarola en tiras, zanahoria rallada y aguacate en dados con limón y AOVE."
+            "Romanescu en ramitos con 1 cda AOVE y sal: airfryer 190º 12 min, agitando a mitad. Reservar.",
+            "Bacalao seco con papel, un hilo de AOVE y sal (si está desalado, sin sal): airfryer 190º 9-10 min, sin darle la vuelta.",
+            "Kale: saltear 3-4 min al fuego con el ajo laminado y un chorrito de AOVE (o chips de kale: airfryer 160º 4-5 min, vigilando).",
+            "Servir el bacalao con unas gotas de limón sobre el romanescu y el kale."
           ],
-          "origen": "Oriente Medio: Egipto (donde se llama ta'amiya y se hace con habas) y el Levante (Líbano, Siria, Palestina, Israel), donde se hace con garbanzos",
-          "descripcion": "Croquetas de garbanzo crudo con hierbas, comino y ajo, típicas de la comida callejera de Oriente Medio. Esta semana van en bol, sin pan, con escarola, zanahoria y aguacate.",
-          "notas": "Sin pan para no repetir base con la pizza del miércoles."
+          "notas": "Cambio sobre la marcha: el falafel se queda congelado para otra semana."
         }
       }
     },
     {
       "fecha": "2026-12-11",
       "comida": "",
-      "cena": "Shakshuka suave con pisto y espinacas, con pan de pita (fuego)",
+      "cena": "Pollo al limón y miel con sésamo y verduras (airfryer)",
       "detalle": {
         "cena": {
-          "titulo": "Shakshuka suave con pisto y espinacas, con pan de pita",
-          "aparato": "Fuego",
-          "tiempo": "15 min",
+          "titulo": "Pollo al limón y miel con sésamo y verduras",
+          "origen": "Inspirado en el pollo al limón de la cocina chino-cantonesa",
+          "descripcion": "Dados de pechuga crujientes en airfryer con una salsa brillante de limón, miel y soja, y sésamo por encima. Esta versión va con verduras en lugar de arroz.",
+          "aparato": "Airfryer + sartén",
+          "tiempo": "25 min",
           "raciones": "3",
           "ingredientes": [
-            "400-500 g de pisto (del batch)",
-            "5-6 huevos",
-            "Comino y pimentón dulce",
-            "Perejil o cilantro",
-            "Pan de pita"
+            "500 g pechuga de pollo (la que se pasó a la nevera el martes: hay que gastarla ya), en dados",
+            "2 cdas maicena",
+            "Ralladura y zumo de 1 limón",
+            "2 cdas miel",
+            "2 cdas salsa de soja",
+            "1 diente de ajo",
+            "Sésamo",
+            "Zanahoria y judías verdes o el brócoli que quede"
           ],
           "pasos": [
-            "Calentar el pisto en una sartén amplia con una pizca de comino y pimentón.",
-            "Hacer huecos y cascar los huevos dentro.",
-            "Tapar y cocinar 6-8 min a fuego suave hasta que la clara cuaje y la yema siga jugosa.",
-            "Terminar con hierbas y servir con pita para mojar."
+            "Rebozar el pollo en maicena con sal y rociar AOVE. Airfryer 200º 12-14 min, agitando a mitad.",
+            "Verduras: airfryer 190º 10 min o salteadas.",
+            "Salsa en sartén: limón, miel, soja, ajo y 1 cdta maicena con 3 cdas agua, 2 min.",
+            "Mezclar el pollo con la salsa y el sésamo."
           ],
-          "origen": "Magreb (Túnez y Libia); muy popular en Israel y en todo Oriente Medio",
-          "descripcion": "Huevos cuajados directamente en una salsa de tomate y pimiento con comino y pimentón, en la misma sartén. Se come mojando pan. Es parecida a unos huevos al plato con pisto."
+          "notas": "Pasa del miércoles al viernes. Si no llegaste a descongelar el pollo, cambia esta cena por el falafel (está crudo en el congelador: airfryer 190º 14-15 min)."
         }
       }
     }
@@ -554,7 +543,5 @@
       ]
     }
   ],
-  "quitar": [
-    "Placas de lasaña 1 paquete"
-  ]
+  "quitar": []
 }
