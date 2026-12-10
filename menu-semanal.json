@@ -1,5 +1,5 @@
 {
-  "id": "2026-12-05-v8",
+  "id": "2026-12-05-v9",
   "generado": "2026-12-10T17:01:58+00:00",
   "menu": [
     {
@@ -468,7 +468,7 @@
     },
     {
       "fecha": "2026-12-11",
-      "comida": "",
+      "comida": "Garbanzos",
       "cena": "Pollo al limón y miel con sésamo y verduras (airfryer)",
       "detalle": {
         "cena": {
@@ -479,7 +479,7 @@
           "tiempo": "25 min",
           "raciones": "3",
           "ingredientes": [
-            "500 g pechuga de pollo (la que se pasó a la nevera el martes: hay que gastarla ya), en dados",
+            "500 g pechuga de pollo del congelador (pasar a la nevera el jueves por la noche), en dados",
             "2 cdas maicena",
             "Ralladura y zumo de 1 limón",
             "2 cdas miel",
@@ -494,7 +494,7 @@
             "Salsa en sartén: limón, miel, soja, ajo y 1 cdta maicena con 3 cdas agua, 2 min.",
             "Mezclar el pollo con la salsa y el sésamo."
           ],
-          "notas": "Pasa del miércoles al viernes. Si no llegaste a descongelar el pollo, cambia esta cena por el falafel (está crudo en el congelador: airfryer 190º 14-15 min)."
+          "notas": "Pasa del miércoles al viernes."
         }
       }
     }
