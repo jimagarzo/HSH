@@ -1,6 +1,6 @@
 {
-  "id": "2026-12-12-c",
-  "generado": "2026-12-12T11:22:04+00:00",
+  "id": "2026-12-12-compra",
+  "generado": "2026-12-12T11:30:13+00:00",
   "menu": [
     {
       "fecha": "2026-12-12",
@@ -366,5 +366,22 @@
       "notas": "Nevera: 200 g de arroz basmati para el martes (3 días). Congelar: el chili y los otros 200 g de arroz, para el jueves (sacar el miércoles noche). Recordatorios: lunes noche, salmón a la nevera; miércoles noche, chili y arroz a la nevera; jueves noche, pisto a la nevera. Congelar también 1 ración de fish pie."
     }
   ],
-  "compra": []
+  "compra": [
+    {
+      "name": "Masas de pizza frescas 2",
+      "category": "Panadería"
+    },
+    {
+      "name": "Bacon",
+      "category": "Carnicería y pescado"
+    },
+    {
+      "name": "Huevos 12",
+      "category": "Lácteos y huevos"
+    },
+    {
+      "name": "Mozzarella rallada 350 g",
+      "category": "Lácteos y huevos"
+    }
+  ]
 }
