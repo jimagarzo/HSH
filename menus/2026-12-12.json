@@ -1,6 +1,6 @@
 {
-  "id": "2026-12-12-b",
-  "generado": "2026-12-12T11:17:15+00:00",
+  "id": "2026-12-12-c",
+  "generado": "2026-12-12T11:22:04+00:00",
   "menu": [
     {
       "fecha": "2026-12-12",
@@ -366,51 +366,5 @@
       "notas": "Nevera: 200 g de arroz basmati para el martes (3 días). Congelar: el chili y los otros 200 g de arroz, para el jueves (sacar el miércoles noche). Recordatorios: lunes noche, salmón a la nevera; miércoles noche, chili y arroz a la nevera; jueves noche, pisto a la nevera. Congelar también 1 ración de fish pie."
     }
   ],
-  "compra": [],
-  "quitar": [
-    "Fruta: mandarinas 1 kg",
-    "Fruta: plátanos 6 uds",
-    "Fruta: manzanas 800 g",
-    "Fruta: peras 600 g",
-    "Fruta: uvas sin pepitas 500 g",
-    "Patatas 1 kg",
-    "Cebollas 2",
-    "Ajos 1 cabeza",
-    "Pimientos rojos 2",
-    "Calabacines 2",
-    "Champiñones 300 g",
-    "Boniato 1",
-    "Brócoli 1",
-    "Pepinos 2",
-    "Tomates 1 kg",
-    "Lechugas 2",
-    "Espinacas frescas 150 g",
-    "Jengibre 1 trozo",
-    "Perejil 1 manojo",
-    "Salmón sin piel 750 g (450 g a congelar)",
-    "Jamón cocido 100 g",
-    "Masas de pizza frescas 2",
-    "Tortillas de trigo integrales 6",
-    "Pan de pita 3",
-    "Huevos 12",
-    "Leche 1 l",
-    "Mozzarella rallada 350 g",
-    "Rulo de queso de cabra 100 g",
-    "Yogures griegos 3",
-    "Queso rallado 50 g",
-    "Queso rallado 80 g (opcional)",
-    "Arroz bomba 300 g",
-    "Arroz basmati 400 g",
-    "Caldo de pollo 1 l",
-    "Alubias rojas cocidas 2 botes",
-    "Maíz dulce 1 lata",
-    "Tomate triturado 1,2 kg",
-    "Salsa de soja baja en sal",
-    "Sésamo",
-    "Cacao puro en polvo",
-    "Azafrán",
-    "Pasta integral 300 g (opcional)",
-    "Tomate triturado 400 g (opcional)",
-    "Gambas peladas 150 g"
-  ]
+  "compra": []
 }
