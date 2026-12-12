@@ -1,46 +1,41 @@
 {
-  "id": "2026-12-12",
-  "generado": "2026-12-11T08:44:09+00:00",
+  "id": "2026-12-12-b",
+  "generado": "2026-12-12T11:17:15+00:00",
   "menu": [
     {
       "fecha": "2026-12-12",
-      "comida": "Fish pie de salmón y merluza con puré (horno)",
-      "cena": "Pizza casera de jamón, champiñón y verduras + ensalada (horno) — especial",
+      "comida": "Pollo al limón y miel con sésamo y brócoli (airfryer)",
+      "cena": "Pizza casera de champiñón y verduras + ensalada (horno) — especial",
       "detalle": {
         "comida": {
-          "titulo": "Fish pie (pastel de salmón y merluza con puré)",
-          "origen": "Reino Unido e Irlanda, cocina casera tradicional",
-          "descripcion": "Pastel de pescado en salsa blanca cubierto de puré de patata y gratinado al horno, típico de los domingos británicos. Esta versión lleva salmón, merluza del congelador, gambas y guisantes, con una bechamel ligera de puerro.",
-          "aparato": "Fuego + Horno",
-          "tiempo": "50 min",
-          "raciones": "3 + 1 ración extra para congelar",
+          "titulo": "Pollo al limón y miel con sésamo y brócoli",
+          "origen": "Inspirado en el pollo al limón de la cocina chino-cantonesa",
+          "descripcion": "Dados de pechuga crujientes en airfryer con una salsa brillante de limón, miel y soja, y sésamo por encima. Esta versión va con verduras en lugar de arroz.",
+          "aparato": "Airfryer + sartén",
+          "tiempo": "25 min",
+          "raciones": "3",
           "ingredientes": [
-            "300 g salmón sin piel ni espinas",
-            "300 g merluza (del congelador)",
-            "150 g gambas peladas congeladas",
-            "150 g guisantes congelados (de casa)",
-            "1 puerro (de casa)",
-            "400 ml leche",
-            "2 cdas harina",
-            "1 cda mantequilla o AOVE",
-            "1 kg patatas",
-            "50 g queso rallado",
-            "Perejil, nuez moscada y sal"
+            "500 g pechuga de pollo (ya descongelada en la nevera), en dados",
+            "2 cdas maicena",
+            "Ralladura y zumo de 1 limón",
+            "2 cdas miel",
+            "2 cdas salsa de soja",
+            "1 diente de ajo",
+            "Sésamo",
+            "1 brócoli"
           ],
           "pasos": [
-            "Fuego 1: patatas peladas en trozos, cocer 18-20 min en agua con sal. Escurrir y hacer puré con un chorrito de leche y nuez moscada.",
-            "Fuego 2: pochar el puerro picado con la mantequilla 6 min. Añadir la harina, 1 min, y la leche poco a poco removiendo hasta tener una bechamel ligera (8 min). Perejil y sal.",
-            "Mezclar en una fuente el salmón y la merluza en dados (crudos), las gambas y los guisantes; cubrir con la bechamel.",
-            "Extender el puré por encima, rayar con un tenedor y espolvorear el queso.",
-            "Horno 200º 25 min hasta que dore. Reposar 5 min antes de servir."
+            "Rebozar el pollo en maicena con sal y rociar AOVE. Airfryer 200º 12-14 min, agitando a mitad.",
+            "Brócoli en ramitos con AOVE y sal: airfryer 190º 8 min (o al vapor).",
+            "Salsa en sartén: limón, miel, soja, ajo y 1 cdta maicena con 3 cdas agua, 2 min.",
+            "Mezclar el pollo con la salsa y el sésamo."
           ],
-          "conservacion": "3 días en nevera. Congela muy bien en raciones (recalentar horno 180º 20 min o airfryer 170º 12 min).",
-          "notas": "Revisar espinas en la merluza antes de cortar."
+          "notas": "Pasa de la cena del viernes 11 a la comida del sábado."
         },
         "cena": {
-          "titulo": "Pizza casera de jamón, champiñón y verduras",
+          "titulo": "Pizza casera de champiñón y verduras",
           "origen": "Italia (Nápoles), en versión casera familiar",
-          "descripcion": "La pizza nació en Nápoles como masa fina horneada con tomate y queso. Esta versión es el especial de la semana: masa fresca, mucho champiñón, pimiento y calabacín, y jamón cocido para los niños; se monta en familia.",
+          "descripcion": "La pizza nació en Nápoles como masa fina horneada con tomate y queso. Esta versión es el especial de la semana: masa fresca, mucho champiñón, pimiento y calabacín; se monta en familia.",
           "aparato": "Horno",
           "tiempo": "30 min",
           "raciones": "3",
@@ -48,7 +43,6 @@
             "2 masas de pizza frescas",
             "200 g tomate triturado",
             "200 g mozzarella rallada",
-            "100 g jamón cocido",
             "150 g champiñones laminados",
             "1/2 pimiento rojo en tiras finas",
             "1/2 calabacín en láminas finas",
@@ -58,18 +52,18 @@
           "pasos": [
             "Precalentar el horno a 230º con la bandeja dentro.",
             "Extender la masa sobre papel de horno; tomate triturado con orégano y sal.",
-            "Repartir mozzarella, champiñón, pimiento, calabacín y jamón (cada uno decora su parte).",
+            "Repartir mozzarella, champiñón, pimiento y calabacín (cada uno decora su parte).",
             "Horno 230º 12-15 min hasta que el borde dore. Segunda pizza igual.",
             "Servir con ensalada de lechuga, tomate y pepino."
           ],
-          "notas": "Especial de la semana (toca pizza tras la hamburguesa). Versión airfryer para una pizza pequeña: 200º 8-10 min."
+          "notas": "Especial de la semana. Sin jamón: el pollo va en la comida."
         }
       }
     },
     {
       "fecha": "2026-12-13",
       "comida": "Arroz de conejo con alcachofas y judías verdes (fuego)",
-      "cena": "Frittata de calabaza, espinacas y queso de cabra + ensalada (airfryer + horno)",
+      "cena": "Fish pie de salmón y merluza con puré y romanescu (horno + airfryer)",
       "detalle": {
         "comida": {
           "titulo": "Arroz de conejo con alcachofas y judías verdes",
@@ -102,31 +96,35 @@
           "notas": "Para el niño, desmenuzar el conejo y quitar huesecillos."
         },
         "cena": {
-          "titulo": "Frittata de calabaza, espinacas y queso de cabra",
-          "origen": "Italia, cocina casera (tortilla al horno)",
-          "descripcion": "La frittata es la tortilla italiana: huevos con verdura que se cuajan despacio y se terminan en el horno, sin darle la vuelta. Esta versión aprovecha la calabaza y las espinacas de casa, con rodajas de queso de cabra gratinado.",
-          "aparato": "Airfryer + Horno",
-          "tiempo": "40 min",
-          "raciones": "3",
+          "titulo": "Fish pie (pastel de salmón y merluza con puré)",
+          "origen": "Reino Unido e Irlanda, cocina casera tradicional",
+          "descripcion": "Pastel de pescado en salsa blanca cubierto de puré de patata y gratinado al horno, típico de los domingos británicos. Esta versión lleva salmón, merluza del congelador, gambas y guisantes, con una bechamel ligera de puerro.",
+          "aparato": "Fuego + Horno",
+          "tiempo": "50 min",
+          "raciones": "3 + 1 ración extra para congelar",
           "ingredientes": [
-            "7 huevos",
-            "400 g calabaza en dados pequeños (de casa)",
-            "150 g espinacas (de casa)",
-            "1/2 cebolla",
-            "100 g rulo de queso de cabra",
-            "50 ml leche",
-            "Tomates y lechuga para la ensalada",
-            "AOVE y sal"
+            "300 g salmón sin piel ni espinas",
+            "300 g merluza (del congelador)",
+            "150 g gambas peladas congeladas",
+            "150 g guisantes congelados (de casa)",
+            "1 puerro (de casa)",
+            "400 ml leche",
+            "2 cdas harina",
+            "1 cda mantequilla o AOVE",
+            "1 kg patatas",
+            "50 g queso rallado",
+            "Perejil, nuez moscada y sal",
+            "1 romanescu (de casa)"
           ],
           "pasos": [
-            "Calabaza en dados con AOVE y sal: airfryer 200º 12-14 min.",
-            "Pochar la cebolla 6 min y añadir las espinacas hasta que pierdan el agua; escurrir.",
-            "Batir huevos con leche y sal; mezclar con calabaza y espinacas en un molde engrasado. Rodajas de queso de cabra encima.",
-            "Horno 180º 20-25 min hasta que esté cuajada (versión airfryer: molde, 160º 18 min).",
-            "Servir templada con ensalada de tomate."
+            "Fuego 1: patatas peladas en trozos, cocer 18-20 min en agua con sal. Escurrir y hacer puré con un chorrito de leche y nuez moscada.",
+            "Fuego 2: pochar el puerro picado con la mantequilla 6 min. Añadir la harina, 1 min, y la leche poco a poco removiendo hasta tener una bechamel ligera (8 min). Perejil y sal.",
+            "Mezclar en una fuente el salmón y la merluza en dados (crudos), las gambas y los guisantes; cubrir con la bechamel.",
+            "Extender el puré por encima, rayar con un tenedor y espolvorear el queso.",
+            "Horno 200º 25 min hasta que dore. Reposar 5 min antes de servir."
           ],
-          "conservacion": "Lo que sobre, 3 días en nevera; se come fría o templada.",
-          "notas": "Si al niño no le gusta el queso de cabra, ponerle mozzarella en su lado."
+          "conservacion": "3 días en nevera. Congela muy bien en raciones (recalentar horno 180º 20 min o airfryer 170º 12 min).",
+          "notas": "Revisar espinas en la merluza antes de cortar. Pasa de la comida del sábado a la cena del domingo. Con romanescu: airfryer 190º 12 min."
         }
       }
     },
@@ -349,14 +347,12 @@
     {
       "dia": "Sábado",
       "pasos": [
-        "Al volver de la compra: congelar 450 g de salmón en una bolsa plana (teriyaki del martes); los otros 300 g, a la nevera para el fish pie.",
-        "Fuego 1: patatas para el puré, 18-20 min.",
-        "Fuego 2: bechamel ligera de puerro (8 min). Mientras, cortar salmón y merluza en dados.",
-        "Montar el fish pie y horno 200º 25 min (comida). Guardar 1 ración en el congelador.",
-        "Mientras se hornea: fuego pequeño, salsa teriyaki (soja + miel + jengibre + ajo + maicena + 3 cdas agua, 2 min) y a un bote en la nevera.",
-        "Tarde (cena): pizza casera horno 230º 12-15 min; montarla con Gael."
+        "Al volver de la compra: congelar 450 g de salmón en una bolsa plana (teriyaki del martes); los otros 300 g, a la nevera para el fish pie del domingo.",
+        "Comida: pollo al limón en airfryer 200º 12-14 min + brócoli 190º 8 min; salsa en sartén 2 min.",
+        "Fuego pequeño: salsa teriyaki (soja + miel + jengibre + ajo + maicena + 3 cdas agua, 2 min) y a un bote en la nevera.",
+        "Tarde (cena): pizza casera de champiñón y verduras, horno 230º 12-15 min; montarla con Gael."
       ],
-      "notas": "Nevera: salsa teriyaki (5 días). Congelador: 1 ración de fish pie y el salmón del martes."
+      "notas": "Nevera: salsa teriyaki (5 días), salmón y merluza para el fish pie del domingo."
     },
     {
       "dia": "Domingo",
@@ -364,188 +360,57 @@
         "Fuego 1: arroz de conejo (dorar 10 min, verduras, caldo 15 min, arroz 18 min) para comer.",
         "Fuego 2 a la vez: chili de alubias rojas y boniato, 40 min.",
         "Fuego 3: arroz basmati 400 g, 12 min + 5 de reposo.",
-        "Airfryer 200º 12-14 min: calabaza en dados para la frittata; después pochar cebolla y espinacas.",
-        "Tarde: frittata en horno 180º 20-25 min para la cena."
+        "Tarde, fuegos: patatas para el puré 18-20 min y bechamel ligera de puerro 8 min; montar el fish pie y horno 200º 25 min (cena). Guardar 1 ración en el congelador.",
+        "Airfryer a la vez: romanescu en ramitos 190º 12 min."
       ],
-      "notas": "Nevera: 200 g de arroz basmati para el martes (3 días). Congelar: el chili y los otros 200 g de arroz, para el jueves (sacar el miércoles noche). Recordatorios: lunes noche, salmón a la nevera; miércoles noche, chili y arroz a la nevera; jueves noche, pisto a la nevera."
+      "notas": "Nevera: 200 g de arroz basmati para el martes (3 días). Congelar: el chili y los otros 200 g de arroz, para el jueves (sacar el miércoles noche). Recordatorios: lunes noche, salmón a la nevera; miércoles noche, chili y arroz a la nevera; jueves noche, pisto a la nevera. Congelar también 1 ración de fish pie."
     }
   ],
-  "compra": [
-    {
-      "name": "Fruta: mandarinas 1 kg",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Fruta: plátanos 6 uds",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Fruta: manzanas 800 g",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Fruta: peras 600 g",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Fruta: uvas sin pepitas 500 g",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Patatas 1 kg",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Cebollas 2",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Ajos 1 cabeza",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Pimientos rojos 2",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Calabacines 2",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Champiñones 300 g",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Boniato 1",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Brócoli 1",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Pepinos 2",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Tomates 1 kg",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Lechugas 2",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Espinacas frescas 150 g",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Jengibre 1 trozo",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Perejil 1 manojo",
-      "category": "Frutería y verdura"
-    },
-    {
-      "name": "Salmón sin piel 750 g (450 g a congelar)",
-      "category": "Carnicería y pescado"
-    },
-    {
-      "name": "Jamón cocido 100 g",
-      "category": "Carnicería y pescado"
-    },
-    {
-      "name": "Masas de pizza frescas 2",
-      "category": "Panadería"
-    },
-    {
-      "name": "Tortillas de trigo integrales 6",
-      "category": "Panadería"
-    },
-    {
-      "name": "Pan de pita 3",
-      "category": "Panadería"
-    },
-    {
-      "name": "Huevos 12",
-      "category": "Lácteos y huevos"
-    },
-    {
-      "name": "Leche 1 l",
-      "category": "Lácteos y huevos"
-    },
-    {
-      "name": "Mozzarella rallada 350 g",
-      "category": "Lácteos y huevos"
-    },
-    {
-      "name": "Rulo de queso de cabra 100 g",
-      "category": "Lácteos y huevos"
-    },
-    {
-      "name": "Yogures griegos 3",
-      "category": "Lácteos y huevos"
-    },
-    {
-      "name": "Queso rallado 50 g",
-      "category": "Lácteos y huevos"
-    },
-    {
-      "name": "Queso rallado 80 g (opcional)",
-      "category": "Lácteos y huevos"
-    },
-    {
-      "name": "Arroz bomba 300 g",
-      "category": "Despensa"
-    },
-    {
-      "name": "Arroz basmati 400 g",
-      "category": "Despensa"
-    },
-    {
-      "name": "Caldo de pollo 1 l",
-      "category": "Despensa"
-    },
-    {
-      "name": "Alubias rojas cocidas 2 botes",
-      "category": "Despensa"
-    },
-    {
-      "name": "Maíz dulce 1 lata",
-      "category": "Despensa"
-    },
-    {
-      "name": "Tomate triturado 1,2 kg",
-      "category": "Despensa"
-    },
-    {
-      "name": "Salsa de soja baja en sal",
-      "category": "Despensa"
-    },
-    {
-      "name": "Sésamo",
-      "category": "Despensa"
-    },
-    {
-      "name": "Cacao puro en polvo",
-      "category": "Despensa"
-    },
-    {
-      "name": "Azafrán",
-      "category": "Despensa"
-    },
-    {
-      "name": "Pasta integral 300 g (opcional)",
-      "category": "Despensa"
-    },
-    {
-      "name": "Tomate triturado 400 g (opcional)",
-      "category": "Despensa"
-    },
-    {
-      "name": "Gambas peladas 150 g",
-      "category": "Congelados"
-    }
+  "compra": [],
+  "quitar": [
+    "Fruta: mandarinas 1 kg",
+    "Fruta: plátanos 6 uds",
+    "Fruta: manzanas 800 g",
+    "Fruta: peras 600 g",
+    "Fruta: uvas sin pepitas 500 g",
+    "Patatas 1 kg",
+    "Cebollas 2",
+    "Ajos 1 cabeza",
+    "Pimientos rojos 2",
+    "Calabacines 2",
+    "Champiñones 300 g",
+    "Boniato 1",
+    "Brócoli 1",
+    "Pepinos 2",
+    "Tomates 1 kg",
+    "Lechugas 2",
+    "Espinacas frescas 150 g",
+    "Jengibre 1 trozo",
+    "Perejil 1 manojo",
+    "Salmón sin piel 750 g (450 g a congelar)",
+    "Jamón cocido 100 g",
+    "Masas de pizza frescas 2",
+    "Tortillas de trigo integrales 6",
+    "Pan de pita 3",
+    "Huevos 12",
+    "Leche 1 l",
+    "Mozzarella rallada 350 g",
+    "Rulo de queso de cabra 100 g",
+    "Yogures griegos 3",
+    "Queso rallado 50 g",
+    "Queso rallado 80 g (opcional)",
+    "Arroz bomba 300 g",
+    "Arroz basmati 400 g",
+    "Caldo de pollo 1 l",
+    "Alubias rojas cocidas 2 botes",
+    "Maíz dulce 1 lata",
+    "Tomate triturado 1,2 kg",
+    "Salsa de soja baja en sal",
+    "Sésamo",
+    "Cacao puro en polvo",
+    "Azafrán",
+    "Pasta integral 300 g (opcional)",
+    "Tomate triturado 400 g (opcional)",
+    "Gambas peladas 150 g"
   ]
 }
