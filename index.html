@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Semana en Casa">
 <title>Semana en Casa</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
 
@@ -126,7 +128,8 @@
   }
   .auth-gate__card h1 { font-family: 'Archivo', system-ui, sans-serif; font-size: 22px; margin: 0 0 10px; }
   .auth-gate__card p { font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 22px; }
-  .auth-gate__card .btn-primary, .auth-gate__card .btn-secondary { display: flex; width: 100%; justify-content: center; }
+  .auth-gate__card .btn-secondary { display: flex; width: 100%; justify-content: center; }
+  .auth-gate__gsi { display: flex; justify-content: center; min-height: 44px; }
 
   /* ---------- app tab bar ---------- */
   .tabbar {
@@ -620,7 +623,7 @@
   <div class="auth-gate__card">
     <h1>Semana en casa</h1>
     <p id="authGateMessage">Inicia sesión con tu cuenta de Google para continuar.</p>
-    <button type="button" class="btn-primary" id="authSignInBtn">Iniciar sesión con Google</button>
+    <div id="googleSignInBtn" class="auth-gate__gsi"></div>
     <button type="button" class="btn-secondary" id="authSignOutBtn" hidden="">Cerrar sesión</button>
   </div>
 </div>
@@ -804,7 +807,7 @@
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
   import { getFirestore, doc, onSnapshot, setDoc, runTransaction, enableIndexedDbPersistence } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
-  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+  import { getAuth, GoogleAuthProvider, signInWithCredential, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 
   // Rellenar con la configuracion copiada de Firebase Console (Configuracion del
   // proyecto -> Tus apps -> app web). Estos valores identifican el proyecto,
@@ -836,7 +839,10 @@
   ];
 
   var auth = getAuth(app);
-  var googleProvider = new GoogleAuthProvider();
+
+  // ID de cliente web de Google (Firebase Console -> Authentication ->
+  // Sign-in method -> Google -> Configuración del SDK web). No es secreto.
+  var GOOGLE_CLIENT_ID = '995918481375-2l57ln3a9fnr3qofhic0ui5h4nk1n6fi.apps.googleusercontent.com';
 
   function matchAllowedUser(email) {
     if (!email) return null;
@@ -847,31 +853,67 @@
     return null;
   }
 
-  // signInWithPopup se quedaba colgado para siempre (sin abrir ventana
-  // visible y sin error) en pruebas reales, en varios navegadores y redes
-  // distintas: algo en el manejo de la ventana emergente de Firebase no
-  // funciona en este entorno. Usamos signInWithRedirect (navega la propia
-  // pestaña a Google y vuelve) en todos los casos.
+  // signInWithPopup y signInWithRedirect de Firebase dependen de que el
+  // navegador comparta cookies/almacenamiento entre esta web y el dominio
+  // auxiliar de Firebase (hshapp-41fbb.firebaseapp.com) durante el ida y
+  // vuelta a Google. Con el bloqueo de almacenamiento entre dominios que
+  // traen los navegadores modernos, eso falla en silencio: el login con
+  // Google se completa pero la sesión nunca vuelve a nuestra web. En vez de
+  // eso usamos la librería de Google (Google Identity Services) directamente
+  // -sin pasar por ese dominio intermedio- y le entregamos el resultado a
+  // Firebase ya hecho con signInWithCredential.
   window.__hshAuth = {
     user: null,
     deniedEmail: null,
     lastError: null,
     signIn: function () {
       window.__hshAuth.lastError = null;
-      return signInWithRedirect(auth, googleProvider);
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.prompt();
+      }
     },
-    signOut: function () { return signOut(auth); }
+    signOut: function () {
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.disableAutoSelect();
+      }
+      return signOut(auth);
+    }
   };
 
-  // Recoge el resultado si venimos de vuelta de un signInWithRedirect (caso
-  // de la app instalada en la pantalla de inicio). Si hubo un problema real
-  // (dominio no autorizado, proveedor sin activar, etc.) Firebase lo entrega
-  // aquí como error: lo guardamos para poder mostrarlo en la pantalla de
-  // login en vez de fallar en silencio.
-  getRedirectResult(auth).catch(function (error) {
-    window.__hshAuth.lastError = (error && error.code) || 'desconocido';
-    window.dispatchEvent(new Event('hshauth-changed'));
-  });
+  function handleGoogleCredential(response) {
+    var credential = GoogleAuthProvider.credential(response.credential);
+    signInWithCredential(auth, credential).catch(function (error) {
+      window.__hshAuth.lastError = (error && error.code) || 'desconocido';
+      window.dispatchEvent(new Event('hshauth-changed'));
+    });
+  }
+
+  // La librería de Google (gsi/client) carga de forma asíncrona; esperamos
+  // a que esté lista para inicializarla y pintar su botón en la pantalla
+  // de login.
+  function initGoogleIdentity() {
+    if (!(window.google && window.google.accounts && window.google.accounts.id)) {
+      setTimeout(initGoogleIdentity, 100);
+      return;
+    }
+    window.google.accounts.id.initialize({
+      client_id: GOOGLE_CLIENT_ID,
+      callback: handleGoogleCredential,
+      auto_select: false
+    });
+    var btnHost = document.getElementById('googleSignInBtn');
+    if (btnHost) {
+      window.google.accounts.id.renderButton(btnHost, {
+        type: 'standard',
+        theme: 'filled_black',
+        size: 'large',
+        text: 'signin_with',
+        shape: 'pill',
+        width: 300
+      });
+    }
+  }
+  initGoogleIdentity();
 
   onAuthStateChanged(auth, function (fbUser) {
     if (!fbUser) {
@@ -1453,25 +1495,22 @@
     var authed = !!(window.__hshAuth && window.__hshAuth.user);
     document.body.classList.toggle('auth-locked', !authed);
     var msg = document.getElementById('authGateMessage');
-    var signInBtn = document.getElementById('authSignInBtn');
+    var signInBtnHost = document.getElementById('googleSignInBtn');
     var signOutBtn = document.getElementById('authSignOutBtn');
     if (!authed && window.__hshAuth && window.__hshAuth.deniedEmail) {
       msg.textContent = 'La cuenta ' + window.__hshAuth.deniedEmail + ' no tiene acceso a esta app.';
-      signInBtn.hidden = true;
+      signInBtnHost.hidden = true;
       signOutBtn.hidden = false;
     } else if (!authed && window.__hshAuth && window.__hshAuth.lastError) {
       msg.textContent = 'No se pudo iniciar sesión (código: ' + window.__hshAuth.lastError + '). Inténtalo de nuevo.';
-      signInBtn.hidden = false;
+      signInBtnHost.hidden = false;
       signOutBtn.hidden = true;
     } else {
       msg.textContent = 'Inicia sesión con tu cuenta de Google para continuar.';
-      signInBtn.hidden = false;
+      signInBtnHost.hidden = false;
       signOutBtn.hidden = true;
     }
   }
-  document.getElementById('authSignInBtn').addEventListener('click', function () {
-    if (window.__hshAuth) window.__hshAuth.signIn();
-  });
   document.getElementById('authSignOutBtn').addEventListener('click', function () {
     if (window.__hshAuth) window.__hshAuth.signOut();
   });
