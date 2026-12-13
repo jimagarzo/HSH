@@ -850,12 +850,22 @@
   window.__hshAuth = {
     user: null,
     deniedEmail: null,
-    signIn: function () { return signInWithRedirect(auth, googleProvider); },
+    lastError: null,
+    signIn: function () {
+      window.__hshAuth.lastError = null;
+      return signInWithRedirect(auth, googleProvider);
+    },
     signOut: function () { return signOut(auth); }
   };
 
   // Recoge el resultado si venimos de vuelta de un signInWithRedirect.
-  getRedirectResult(auth).catch(function () { /* sin login pendiente, o cancelado: no pasa nada */ });
+  // Si hubo un problema real (dominio no autorizado, proveedor sin activar,
+  // etc.) Firebase lo entrega aquí como error: lo guardamos para poder
+  // mostrarlo en la pantalla de login en vez de fallar en silencio.
+  getRedirectResult(auth).catch(function (error) {
+    window.__hshAuth.lastError = (error && error.code) || 'desconocido';
+    window.dispatchEvent(new Event('hshauth-changed'));
+  });
 
   onAuthStateChanged(auth, function (fbUser) {
     if (!fbUser) {
@@ -1443,6 +1453,10 @@
       msg.textContent = 'La cuenta ' + window.__hshAuth.deniedEmail + ' no tiene acceso a esta app.';
       signInBtn.hidden = true;
       signOutBtn.hidden = false;
+    } else if (!authed && window.__hshAuth && window.__hshAuth.lastError) {
+      msg.textContent = 'No se pudo iniciar sesión (código: ' + window.__hshAuth.lastError + '). Inténtalo de nuevo.';
+      signInBtn.hidden = false;
+      signOutBtn.hidden = true;
     } else {
       msg.textContent = 'Inicia sesión con tu cuenta de Google para continuar.';
       signInBtn.hidden = false;
