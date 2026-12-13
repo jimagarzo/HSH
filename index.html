@@ -304,6 +304,7 @@
   .who-pill--alicia { background: var(--alicia-soft); color: var(--alicia); }
   .who-pill--gael { background: var(--gael-soft); color: var(--gael); }
   .who-pill--abuelos { background: var(--abuelos-soft); color: var(--abuelos); }
+  .who-pill--other { background: var(--surface-soft); color: var(--ink-faint); border: 1px solid var(--line-soft); }
   .summary-note-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
   .notes-label { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); }
@@ -374,11 +375,12 @@
   .shop-item.is-done { opacity: .55; }
   .shop-item.is-done .shop-item__name { text-decoration: line-through; }
   .shop-item__name { flex: 1; font-size: 14px; }
+  .shop-item__who { flex: none; }
   .shop-item__del { border: none; background: transparent; color: var(--ink-faint); font-size: 17px; line-height: 1; padding: 4px 6px; }
   .shop-item__del:hover { color: var(--warn); }
   .check18 { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
   .empty-note { color: var(--ink-faint); font-size: 13.5px; padding: 18px 4px; text-align: center; }
-  .shop-footer { display: flex; justify-content: flex-end; margin-top: 4px; }
+  .shop-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
   .btn-secondary {
     background: var(--surface); border: 1px solid var(--line); color: var(--ink-soft);
     font-weight: 700; font-size: 12.5px; padding: 9px 16px; border-radius: 10px; transition: background .15s ease;
@@ -708,11 +710,13 @@
     <div class="shop-toolbar">
       <input type="text" id="shopItemInput" placeholder="Añadir producto…">
       <select id="shopCategorySelect"></select>
+      <select id="shopWhoSelect"></select>
       <button type="button" class="btn-primary" id="shopAddBtn">Añadir</button>
     </div>
     <div id="shopList"></div>
     <div class="shop-footer">
-      <button type="button" class="btn-secondary" id="shopClearDoneBtn">Vaciar comprados</button>
+      <button type="button" class="btn-secondary" id="shopClearAllBtn">Vaciar la lista</button>
+      <button type="button" class="btn-secondary" id="shopClearDoneBtn">Borrar los comprados</button>
     </div>
   </section>
 
@@ -772,7 +776,7 @@
 
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
-  import { getFirestore, doc, onSnapshot, setDoc, enableIndexedDbPersistence } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+  import { getFirestore, doc, onSnapshot, setDoc, runTransaction, enableIndexedDbPersistence } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
   // Rellenar con la configuracion copiada de Firebase Console (Configuracion del
   // proyecto -> Tus apps -> app web). Estos valores identifican el proyecto,
@@ -792,6 +796,51 @@
 
   try { enableIndexedDbPersistence(db); } catch (e) { /* varias pestanas abiertas u otro motivo: seguimos sin persistencia offline */ }
 
+  // Guardar no debe pisar los cambios de otro dispositivo o pestaña que haya
+  // guardado mientras tanto (por ejemplo uno en segundo plano con el estado
+  // antiguo en memoria). En vez de sobrescribir el documento entero sin más,
+  // fusionamos campo a campo dentro de una transacción: la compra se combina
+  // por id (lo borrado -ya sea a mano o por "quitar"- no vuelve) y el
+  // historial de menús importados (menuImports) solo puede crecer.
+  function dedupeIds(arr) {
+    var out = [], seen = {};
+    (arr || []).forEach(function (v) {
+      if (v === null || v === undefined || seen[v]) return;
+      seen[v] = true;
+      out.push(v);
+    });
+    return out;
+  }
+
+  function mergeStateForSave(server, local) {
+    var merged = JSON.parse(JSON.stringify(local));
+    if (!server) return merged;
+
+    var serverShopping = server.shopping || {};
+    var localShopping = local.shopping || {};
+    var deletedIds = dedupeIds((serverShopping.deletedIds || []).concat(localShopping.deletedIds || []));
+    var deletedSet = {};
+    deletedIds.forEach(function (id) { deletedSet[id] = true; });
+
+    var itemMap = {}, order = [];
+    (serverShopping.items || []).forEach(function (it) {
+      if (!itemMap[it.id]) order.push(it.id);
+      itemMap[it.id] = it;
+    });
+    (localShopping.items || []).forEach(function (it) {
+      if (!itemMap[it.id]) order.push(it.id);
+      itemMap[it.id] = it;
+    });
+    merged.shopping = {
+      items: order.filter(function (id) { return !deletedSet[id]; }).map(function (id) { return itemMap[id]; }),
+      deletedIds: deletedIds
+    };
+
+    merged.menuImports = dedupeIds((server.menuImports || []).concat(local.menuImports || []));
+
+    return merged;
+  }
+
   window.__hshDb = {
     subscribe: function (onData, onError) {
       return onSnapshot(stateRef, function (snap) {
@@ -799,7 +848,13 @@
       }, onError);
     },
     save: function (data) {
-      return setDoc(stateRef, data);
+      return runTransaction(db, function (tx) {
+        return tx.get(stateRef).then(function (snap) {
+          var server = snap.exists() ? snap.data() : null;
+          var merged = mergeStateForSave(server, data);
+          tx.set(stateRef, merged);
+        });
+      });
     }
   };
   window.dispatchEvent(new Event('hshdb-ready'));
@@ -911,6 +966,7 @@
   ];
 
   var SHOP_CATEGORIES = ['Frutería y verdura', 'Carnicería y pescado', 'Panadería', 'Lácteos y huevos', 'Congelados', 'Despensa', 'Bebidas', 'Limpieza y hogar', 'Higiene y farmacia', 'Otros'];
+  var SHOP_WHO_OPTIONS = ['', 'José', 'Alicia', 'Gael'];
 
   var DECOR_PRIORITIES = [
     { key: 'urgente', label: 'Urgente' },
@@ -931,6 +987,15 @@
   }
 
   function genId() { return 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function dedupeIds(arr) {
+    var out = [], seen = {};
+    (arr || []).forEach(function (v) {
+      if (v === null || v === undefined || seen[v]) return;
+      seen[v] = true;
+      out.push(v);
+    });
+    return out;
+  }
 
   var DEFAULT_STATE = {
     config: {
@@ -941,7 +1006,7 @@
       defaultPickups: { lunes: {}, martes: {}, miercoles: {}, jueves: {}, viernes: {} }
     },
     weeks: {},
-    shopping: { items: [] },
+    shopping: { items: [], deletedIds: [] },
     decor: { rooms: defaultRooms(), items: [] },
     events: []
   };
@@ -1127,7 +1192,10 @@
       });
     }
     if (parsed.weeks) s.weeks = parsed.weeks;
-    if (parsed.shopping && Array.isArray(parsed.shopping.items)) s.shopping.items = parsed.shopping.items.slice();
+    if (parsed.shopping) {
+      if (Array.isArray(parsed.shopping.items)) s.shopping.items = parsed.shopping.items.slice();
+      if (Array.isArray(parsed.shopping.deletedIds)) s.shopping.deletedIds = parsed.shopping.deletedIds.slice();
+    }
     if (parsed.decor) {
       if (Array.isArray(parsed.decor.rooms) && parsed.decor.rooms.length) s.decor.rooms = parsed.decor.rooms.slice();
       if (Array.isArray(parsed.decor.items)) s.decor.items = parsed.decor.items.slice();
@@ -1237,7 +1305,15 @@
         if (Array.isArray(json.quitar) && json.quitar.length) {
           var drop = {};
           json.quitar.forEach(function (n) { if (n) drop[String(n).trim().toLowerCase()] = true; });
-          state.shopping.items = state.shopping.items.filter(function (i) { return i.done || !drop[i.name.trim().toLowerCase()]; });
+          var removedIds = [];
+          state.shopping.items = state.shopping.items.filter(function (i) {
+            var match = !i.done && drop[i.name.trim().toLowerCase()];
+            if (match) removedIds.push(i.id);
+            return !match;
+          });
+          if (removedIds.length) {
+            state.shopping.deletedIds = dedupeIds((state.shopping.deletedIds || []).concat(removedIds));
+          }
         }
         var pending = {};
         state.shopping.items.forEach(function (i) { if (!i.done) pending[i.name.trim().toLowerCase()] = true; });
@@ -1245,10 +1321,13 @@
           var name = (c && c.name || '').trim();
           if (!name || pending[name.toLowerCase()]) return;
           var cat = SHOP_CATEGORIES.indexOf(c.category) !== -1 ? c.category : 'Otros';
-          state.shopping.items.push({ id: genId(), name: name, category: cat, done: false });
+          var item = { id: genId(), name: name, category: cat, done: false };
+          if (c && c.addedBy) item.addedBy = String(c.addedBy).trim();
+          state.shopping.items.push(item);
           pending[name.toLowerCase()] = true;
         });
-        state.menuImports = done.concat([json.id]).slice(-20);
+        // menuImports solo puede crecer: nunca se recorta ni se pierde un id ya importado.
+        state.menuImports = dedupeIds(done.concat([json.id]));
         publishNow();
         fullRerender();
         showToast('Menú semanal y compra añadidos');
@@ -1883,10 +1962,24 @@
   }
 
   // ---------- lista de la compra ----------
-  function addShoppingItem(name, category) {
+  // addedBy es una etiqueta libre de auditoría (quién metió el artículo): un
+  // miembro de la familia cuando se añade a mano desde la app, o lo que venga
+  // en el campo "addedBy" de cada artículo de compra en menu-semanal.json
+  // cuando lo añade el asistente de recetario (p. ej. "Menudito").
+  function addedByPill(addedBy) {
+    if (!addedBy) return null;
+    var cls = { 'José': 'jose', 'Alicia': 'alicia', 'Gael': 'gael' }[addedBy] || 'other';
+    var span = document.createElement('span');
+    span.className = 'who-pill who-pill--' + cls + ' shop-item__who';
+    span.textContent = addedBy;
+    return span;
+  }
+  function addShoppingItem(name, category, addedBy) {
     name = (name || '').trim();
     if (!name) return;
-    state.shopping.items.push({ id: genId(), name: name, category: category || SHOP_CATEGORIES[SHOP_CATEGORIES.length - 1], done: false });
+    var item = { id: genId(), name: name, category: category || SHOP_CATEGORIES[SHOP_CATEGORIES.length - 1], done: false };
+    if (addedBy) item.addedBy = addedBy;
+    state.shopping.items.push(item);
     publishNow();
     renderShopping();
   }
@@ -1896,11 +1989,21 @@
   }
   function removeShoppingItem(id) {
     state.shopping.items = state.shopping.items.filter(function (i) { return i.id !== id; });
+    state.shopping.deletedIds = dedupeIds((state.shopping.deletedIds || []).concat([id]));
     publishNow();
     renderShopping();
   }
   function clearDoneShopping() {
+    var removedIds = state.shopping.items.filter(function (i) { return i.done; }).map(function (i) { return i.id; });
     state.shopping.items = state.shopping.items.filter(function (i) { return !i.done; });
+    state.shopping.deletedIds = dedupeIds((state.shopping.deletedIds || []).concat(removedIds));
+    publishNow();
+    renderShopping();
+  }
+  function clearAllShopping() {
+    var removedIds = state.shopping.items.map(function (i) { return i.id; });
+    state.shopping.items = [];
+    state.shopping.deletedIds = dedupeIds((state.shopping.deletedIds || []).concat(removedIds));
     publishNow();
     renderShopping();
   }
@@ -1911,6 +2014,13 @@
       SHOP_CATEGORIES.forEach(function (c) {
         var o = document.createElement('option'); o.value = c; o.textContent = c;
         catSelect.appendChild(o);
+      });
+    }
+    var whoSelect = document.getElementById('shopWhoSelect');
+    if (!whoSelect.options.length) {
+      SHOP_WHO_OPTIONS.forEach(function (w) {
+        var o = document.createElement('option'); o.value = w; o.textContent = w === '' ? '¿Quién lo añade?' : w;
+        whoSelect.appendChild(o);
       });
     }
 
@@ -1936,6 +2046,8 @@
         row.appendChild(cb);
         var name = document.createElement('span'); name.className = 'shop-item__name'; name.textContent = it.name;
         row.appendChild(name);
+        var pill = addedByPill(it.addedBy);
+        if (pill) row.appendChild(pill);
         var del = document.createElement('button'); del.type = 'button'; del.className = 'shop-item__del'; del.setAttribute('aria-label', 'Eliminar'); del.textContent = '×';
         del.addEventListener('click', function () { removeShoppingItem(it.id); });
         row.appendChild(del);
@@ -1948,7 +2060,8 @@
   function submitShopItem() {
     var input = document.getElementById('shopItemInput');
     var cat = document.getElementById('shopCategorySelect').value;
-    addShoppingItem(input.value, cat);
+    var who = document.getElementById('shopWhoSelect').value;
+    addShoppingItem(input.value, cat, who);
     input.value = '';
     input.focus();
   }
@@ -1956,7 +2069,14 @@
   document.getElementById('shopItemInput').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); submitShopItem(); }
   });
-  document.getElementById('shopClearDoneBtn').addEventListener('click', clearDoneShopping);
+  document.getElementById('shopClearDoneBtn').addEventListener('click', function () {
+    if (!state.shopping.items.some(function (i) { return i.done; })) { showToast('No hay productos comprados'); return; }
+    if (window.confirm('¿Borrar los productos ya comprados de la lista?')) clearDoneShopping();
+  });
+  document.getElementById('shopClearAllBtn').addEventListener('click', function () {
+    if (!state.shopping.items.length) { showToast('La lista ya está vacía'); return; }
+    if (window.confirm('¿Vaciar toda la lista de la compra? Se borrarán todos los productos.')) clearAllShopping();
+  });
 
   // ---------- casa nueva / decoración ----------
   function addRoom(name) {
