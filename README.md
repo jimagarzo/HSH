@@ -14,7 +14,9 @@ Todo el estado de la app (semanas, notas, lista de la compra, decoración) vive 
 
 ### Acceso
 
-No hay login. Cualquiera que tenga el enlace a la app puede ver y editar los datos — el mismo modelo que tenía la versión anterior (el artefacto de Claude compartido por enlace). Las reglas de seguridad de Firestore (`firestore.rules`) restringen el acceso exactamente a ese documento; todo lo demás está bloqueado.
+Login con Google (Firebase Authentication): al abrir la app se pide iniciar sesión con una cuenta de Google, y solo las cuentas de la lista `ALLOWED_USERS` (en `index.html`) pueden entrar — una cuenta de Google válida pero no autorizada ve un mensaje de acceso denegado, no la app. Las reglas de seguridad de Firestore (`firestore.rules`) llevan la misma lista de emails y son la protección real: incluso sin pasar por la app, solo esas cuentas pueden leer o escribir el documento de estado; todo lo demás está bloqueado.
+
+Las reglas de `firestore.rules` son solo el código fuente de referencia — hay que publicarlas a mano en Firebase Console (Firestore Database → Reglas → pegar → Publicar) cada vez que cambien, igual que el login de Google debe habilitarse una vez en Authentication → Sign-in method, y el dominio de GitHub Pages debe añadirse en Authentication → Settings → Dominios autorizados.
 
 ### Primer arranque / migración de datos
 

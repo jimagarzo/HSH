@@ -108,6 +108,26 @@
   body { background: var(--paper); color: var(--ink); font-family: 'Karla', system-ui, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top, 0)) 22px 104px; }
 
+  /* ---------- acceso (login con Google) ---------- */
+  .auth-gate { display: none; }
+  body.auth-locked > .wrap,
+  body.auth-locked > .tabbar,
+  body.auth-locked > .fab,
+  body.auth-locked > .modal-overlay,
+  body.auth-locked > #toast { display: none !important; }
+  body.auth-locked .auth-gate {
+    display: flex; align-items: center; justify-content: center;
+    position: fixed; inset: 0; z-index: 100; padding: 24px;
+    background: var(--paper);
+  }
+  .auth-gate__card {
+    width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--line-soft);
+    border-radius: var(--radius); box-shadow: var(--shadow-lift); padding: 32px 28px; text-align: center;
+  }
+  .auth-gate__card h1 { font-family: 'Archivo', system-ui, sans-serif; font-size: 22px; margin: 0 0 10px; }
+  .auth-gate__card p { font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin: 0 0 22px; }
+  .auth-gate__card .btn-primary, .auth-gate__card .btn-secondary { display: flex; width: 100%; justify-content: center; }
+
   /* ---------- app tab bar ---------- */
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
@@ -595,7 +615,15 @@
 </style>
 
 </head>
-<body>
+<body class="auth-locked">
+<div class="auth-gate" id="authGate">
+  <div class="auth-gate__card">
+    <h1>Semana en casa</h1>
+    <p id="authGateMessage">Inicia sesión con tu cuenta de Google para continuar.</p>
+    <button type="button" class="btn-primary" id="authSignInBtn">Iniciar sesión con Google</button>
+    <button type="button" class="btn-secondary" id="authSignOutBtn" hidden="">Cerrar sesión</button>
+  </div>
+</div>
 <div class="wrap">
   <section id="sectionInicio" class="app-section">
     <header class="section-header">
@@ -710,7 +738,6 @@
     <div class="shop-toolbar">
       <input type="text" id="shopItemInput" placeholder="Añadir producto…">
       <select id="shopCategorySelect"></select>
-      <select id="shopWhoSelect"></select>
       <button type="button" class="btn-primary" id="shopAddBtn">Añadir</button>
     </div>
     <div id="shopList"></div>
@@ -777,6 +804,7 @@
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
   import { getFirestore, doc, onSnapshot, setDoc, runTransaction, enableIndexedDbPersistence } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 
   // Rellenar con la configuracion copiada de Firebase Console (Configuracion del
   // proyecto -> Tus apps -> app web). Estos valores identifican el proyecto,
@@ -795,6 +823,56 @@
   var stateRef = doc(db, 'semanaEnCasa', 'estado');
 
   try { enableIndexedDbPersistence(db); } catch (e) { /* varias pestanas abiertas u otro motivo: seguimos sin persistencia offline */ }
+
+  // ---------- acceso (Firebase Authentication + Google) ----------
+  // Solo estas cuentas de Google pueden entrar; el nombre corto es el que se
+  // usa como etiqueta de auditoría al añadir un artículo a la compra. Esta
+  // lista es solo para mostrar el nombre bonito en el cliente: la protección
+  // real la dan las reglas de seguridad de Firestore (deben llevar la misma
+  // lista de emails).
+  var ALLOWED_USERS = [
+    { email: 'jimagarzo@gmail.com', name: 'José' },
+    { email: 'martinezruizali@gmail.com', name: 'Alicia' }
+  ];
+
+  var auth = getAuth(app);
+  var googleProvider = new GoogleAuthProvider();
+
+  function matchAllowedUser(email) {
+    if (!email) return null;
+    var e = email.trim().toLowerCase();
+    for (var i = 0; i < ALLOWED_USERS.length; i++) {
+      if (ALLOWED_USERS[i].email.toLowerCase() === e) return ALLOWED_USERS[i];
+    }
+    return null;
+  }
+
+  window.__hshAuth = {
+    user: null,
+    deniedEmail: null,
+    signIn: function () { return signInWithRedirect(auth, googleProvider); },
+    signOut: function () { return signOut(auth); }
+  };
+
+  // Recoge el resultado si venimos de vuelta de un signInWithRedirect.
+  getRedirectResult(auth).catch(function () { /* sin login pendiente, o cancelado: no pasa nada */ });
+
+  onAuthStateChanged(auth, function (fbUser) {
+    if (!fbUser) {
+      window.__hshAuth.user = null;
+      window.__hshAuth.deniedEmail = null;
+    } else {
+      var match = matchAllowedUser(fbUser.email);
+      if (match) {
+        window.__hshAuth.user = { email: fbUser.email, name: match.name };
+        window.__hshAuth.deniedEmail = null;
+      } else {
+        window.__hshAuth.user = null;
+        window.__hshAuth.deniedEmail = fbUser.email;
+      }
+    }
+    window.dispatchEvent(new Event('hshauth-changed'));
+  });
 
   // Guardar no debe pisar los cambios de otro dispositivo o pestaña que haya
   // guardado mientras tanto (por ejemplo uno en segundo plano con el estado
@@ -966,7 +1044,6 @@
   ];
 
   var SHOP_CATEGORIES = ['Frutería y verdura', 'Carnicería y pescado', 'Panadería', 'Lácteos y huevos', 'Congelados', 'Despensa', 'Bebidas', 'Limpieza y hogar', 'Higiene y farmacia', 'Otros'];
-  var SHOP_WHO_OPTIONS = ['', 'José', 'Alicia', 'Gael'];
 
   var DECOR_PRIORITIES = [
     { key: 'urgente', label: 'Urgente' },
@@ -1339,11 +1416,50 @@
     if (window.__hshDb) { cb(); return; }
     window.addEventListener('hshdb-ready', cb, { once: true });
   }
-  waitForDb(function () {
+
+  // ---------- acceso (login con Google) ----------
+  // No empezamos a leer/escribir en Firestore hasta que haya una sesión
+  // autorizada: así nunca se intenta un snapshot sin permiso, y el gate de
+  // login tapa el resto de la app hasta entonces.
+  var dbSubscribed = false;
+  function startDbSubscriptionIfReady() {
+    if (dbSubscribed) return;
+    if (!window.__hshDb) return;
+    if (!window.__hshAuth || !window.__hshAuth.user) return;
+    dbSubscribed = true;
     window.__hshDb.subscribe(onRemoteState, function () {
       showToast('No se pudo conectar con la base de datos', true);
     });
+  }
+  waitForDb(startDbSubscriptionIfReady);
+
+  function updateAuthGate() {
+    var authed = !!(window.__hshAuth && window.__hshAuth.user);
+    document.body.classList.toggle('auth-locked', !authed);
+    var msg = document.getElementById('authGateMessage');
+    var signInBtn = document.getElementById('authSignInBtn');
+    var signOutBtn = document.getElementById('authSignOutBtn');
+    if (!authed && window.__hshAuth && window.__hshAuth.deniedEmail) {
+      msg.textContent = 'La cuenta ' + window.__hshAuth.deniedEmail + ' no tiene acceso a esta app.';
+      signInBtn.hidden = true;
+      signOutBtn.hidden = false;
+    } else {
+      msg.textContent = 'Inicia sesión con tu cuenta de Google para continuar.';
+      signInBtn.hidden = false;
+      signOutBtn.hidden = true;
+    }
+  }
+  document.getElementById('authSignInBtn').addEventListener('click', function () {
+    if (window.__hshAuth) window.__hshAuth.signIn();
   });
+  document.getElementById('authSignOutBtn').addEventListener('click', function () {
+    if (window.__hshAuth) window.__hshAuth.signOut();
+  });
+  window.addEventListener('hshauth-changed', function () {
+    updateAuthGate();
+    startDbSubscriptionIfReady();
+  });
+  updateAuthGate();
 
   function publishNow() {
     if (!window.__hshDb) return;
@@ -2016,14 +2132,6 @@
         catSelect.appendChild(o);
       });
     }
-    var whoSelect = document.getElementById('shopWhoSelect');
-    if (!whoSelect.options.length) {
-      SHOP_WHO_OPTIONS.forEach(function (w) {
-        var o = document.createElement('option'); o.value = w; o.textContent = w === '' ? '¿Quién lo añade?' : w;
-        whoSelect.appendChild(o);
-      });
-    }
-
     var list = document.getElementById('shopList');
     list.innerHTML = '';
     var items = state.shopping.items;
@@ -2057,11 +2165,13 @@
     });
   }
 
+  function currentUserName() {
+    return (window.__hshAuth && window.__hshAuth.user) ? window.__hshAuth.user.name : '';
+  }
   function submitShopItem() {
     var input = document.getElementById('shopItemInput');
     var cat = document.getElementById('shopCategorySelect').value;
-    var who = document.getElementById('shopWhoSelect').value;
-    addShoppingItem(input.value, cat, who);
+    addShoppingItem(input.value, cat, currentUserName());
     input.value = '';
     input.focus();
   }

@@ -2,24 +2,27 @@ rules_version = '2';
 
 // Semana en Casa — reglas de seguridad de Firestore
 //
-// Modelo de acceso: igual que el artefacto de Claude actual, "cualquiera con
-// el enlace" puede ver y editar. No hay login de usuarios (ni José, ni
-// Alicia, ni Gael necesitan crear cuenta ni contraseña): la app entera
-// vive en un único documento fijo, y solo ESE documento es accesible.
+// Modelo de acceso: login con Google (Firebase Authentication) + lista de
+// emails permitidos. Solo las cuentas de Google de la lista de abajo pueden
+// leer o escribir el documento de estado de la app; cualquier otra cuenta,
+// o nadie logueado, se queda fuera. La lista de emails debe coincidir con
+// ALLOWED_USERS en index.html (ese array solo decide qué nombre corto se
+// muestra en el cliente; la protección real es esta regla).
 //
 // Esto NO es una base de datos abierta al público en general: cualquier
 // otra colección o documento queda bloqueado por defecto (la última regla
-// deniega todo lo demás). Solo alguien que conozca la URL de la app (que
-// incluye la apiKey pública del proyecto, algo normal y no secreto en
-// Firebase) podría, en teoría, adivinar esta misma ruta y leer/escribir
-// ese documento concreto — el mismo nivel de exposición que ya tenía el
-// artefacto compartido por enlace.
+// deniega todo lo demás).
 service cloud.firestore {
   match /databases/{database}/documents {
 
     // Único documento de estado de la app: semanaEnCasa/estado
     match /semanaEnCasa/estado {
-      allow read, write: if true;
+      allow read, write: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'jimagarzo@gmail.com',
+          'martinezruizali@gmail.com'
+        ];
     }
 
     // Todo lo demás, denegado explícitamente.
