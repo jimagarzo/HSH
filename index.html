@@ -804,7 +804,7 @@
 <script type="module">
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
   import { getFirestore, doc, onSnapshot, setDoc, runTransaction, enableIndexedDbPersistence } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
-  import { getAuth, GoogleAuthProvider, signInWithRedirect, signInWithPopup, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+  import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 
   // Rellenar con la configuracion copiada de Firebase Console (Configuracion del
   // proyecto -> Tus apps -> app web). Estos valores identifican el proyecto,
@@ -847,35 +847,18 @@
     return null;
   }
 
-  // signInWithRedirect necesita guardar el estado de la operación mientras
-  // navega fuera y vuelve, y eso depende de cookies/almacenamiento de
-  // terceros entre este dominio (jimagarzo.github.io) y el de Firebase
-  // (hshapp-41fbb.firebaseapp.com). Con los navegadores modernos bloqueando
-  // eso por defecto, el redirect puede "volver" sin usuario y sin error
-  // (justo el síntoma de "parece que carga y vuelve a lo mismo"). Usamos
-  // signInWithPopup en una pestaña normal (no depende de ese almacenamiento
-  // cruzado) y dejamos signInWithRedirect solo para cuando la app está
-  // instalada como icono en la pantalla de inicio (ahí no hay ventanas
-  // emergentes).
-  function isStandaloneApp() {
-    return window.navigator.standalone === true ||
-      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-  }
-
+  // signInWithPopup se quedaba colgado para siempre (sin abrir ventana
+  // visible y sin error) en pruebas reales, en varios navegadores y redes
+  // distintas: algo en el manejo de la ventana emergente de Firebase no
+  // funciona en este entorno. Usamos signInWithRedirect (navega la propia
+  // pestaña a Google y vuelve) en todos los casos.
   window.__hshAuth = {
     user: null,
     deniedEmail: null,
     lastError: null,
     signIn: function () {
       window.__hshAuth.lastError = null;
-      if (isStandaloneApp()) {
-        return signInWithRedirect(auth, googleProvider);
-      }
-      return signInWithPopup(auth, googleProvider).catch(function (error) {
-        if (error && error.code === 'auth/popup-closed-by-user') return;
-        window.__hshAuth.lastError = (error && error.code) || 'desconocido';
-        window.dispatchEvent(new Event('hshauth-changed'));
-      });
+      return signInWithRedirect(auth, googleProvider);
     },
     signOut: function () { return signOut(auth); }
   };
