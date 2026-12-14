@@ -708,7 +708,10 @@
 
     <p class="permission-note" id="permissionNote">Cualquiera con este enlace puede ver y editar el panel. Los cambios se guardan para todos al momento.</p>
 
-    <div class="day-grid" id="dayGrid"></div>
+    <div class="agenda-card" id="gcalWeekCard">
+      <p class="agenda-card__title">Family Matters (Google Calendar)</p>
+      <div id="gcalWeekList"></div>
+    </div>
   </section>
 
   <section id="monthView" hidden="">
@@ -718,12 +721,9 @@
       <button type="button" class="navbtn" id="monthNext" aria-label="Mes siguiente">›</button>
       <button type="button" class="navbtn navbtn--text" id="monthToday">Hoy</button>
     </div>
-    <div class="month-grid" id="monthGrid"></div>
-    <div class="month-legend">
-      <span><span class="legend-swatch legend-swatch--holiday"></span> Festivo o vacaciones escolares (Zamora)</span>
-      <span><span class="legend-swatch legend-swatch--madrid"></span> Festivo laboral en Madrid</span>
-      <span><span class="legend-swatch legend-swatch--vacation"></span> Vacaciones de Alicia</span>
-      <span><span class="legend-swatch legend-swatch--trip"></span> Viaje de José</span>
+    <div class="agenda-card" id="gcalMonthCard">
+      <p class="agenda-card__title">Family Matters (Google Calendar)</p>
+      <div id="gcalMonthList"></div>
     </div>
     <div class="agenda-card">
       <p class="agenda-card__title">Citas y planes del mes</p>
@@ -876,6 +876,8 @@
       if (window.google && window.google.accounts && window.google.accounts.id) {
         window.google.accounts.id.disableAutoSelect();
       }
+      gcalAccessToken = null;
+      try { localStorage.removeItem('hshGcalConnected'); } catch (e) {}
       return signOut(auth);
     }
   };
@@ -914,6 +916,65 @@
     }
   }
   initGoogleIdentity();
+
+  // ---------- Google Calendar (calendario "Family Matters") ----------
+  // Usa el mismo Client ID de Google que el login, pero pidiendo además el
+  // permiso de solo-lectura de calendario (un consentimiento aparte: el
+  // login en sí no da acceso a Calendar). El token de acceso vive solo en
+  // memoria de esta pestaña -no se guarda- y dura ~1h; cuando caduca se
+  // intenta renovar en silencio (sin pedir permiso otra vez) mientras el
+  // usuario siga con la sesión de Google activa en el navegador.
+  var GCAL_CALENDAR_ID = '21cb2840d4264e1161473ac43865567d38e537e89107134c496a8ec06850553b@group.calendar.google.com'; // "Family Matters"
+  var gcalTokenClient = null;
+  var gcalAccessToken = null;
+
+  function initGcalTokenClient() {
+    if (!(window.google && window.google.accounts && window.google.accounts.oauth2)) {
+      setTimeout(initGcalTokenClient, 100);
+      return;
+    }
+    gcalTokenClient = window.google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID,
+      scope: 'https://www.googleapis.com/auth/calendar.readonly',
+      callback: function (resp) {
+        if (resp && resp.access_token) {
+          gcalAccessToken = resp.access_token;
+          try { localStorage.setItem('hshGcalConnected', '1'); } catch (e) {}
+        }
+        window.dispatchEvent(new Event('hshcalendar-changed'));
+      }
+    });
+    // Si ya se concedió el permiso antes en este navegador, probamos a
+    // conseguir un token sin mostrar ningún consentimiento.
+    var alreadyConnected = false;
+    try { alreadyConnected = localStorage.getItem('hshGcalConnected') === '1'; } catch (e) {}
+    if (alreadyConnected) gcalTokenClient.requestAccessToken({ prompt: '' });
+  }
+  initGcalTokenClient();
+
+  window.__hshCalendar = {
+    isConnected: function () { return !!gcalAccessToken; },
+    connect: function () {
+      if (gcalTokenClient) gcalTokenClient.requestAccessToken({ prompt: 'consent' });
+    },
+    // Devuelve una promesa con la lista de eventos (array, puede estar
+    // vacío), o la rechaza si no hay token todavía o si ha caducado.
+    fetchEvents: function (timeMinISO, timeMaxISO) {
+      if (!gcalAccessToken) return Promise.reject(new Error('no-token'));
+      var url = 'https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(GCAL_CALENDAR_ID) +
+        '/events?timeMin=' + encodeURIComponent(timeMinISO) + '&timeMax=' + encodeURIComponent(timeMaxISO) +
+        '&singleEvents=true&orderBy=startTime&maxResults=100';
+      return fetch(url, { headers: { Authorization: 'Bearer ' + gcalAccessToken } }).then(function (r) {
+        if (r.status === 401) {
+          gcalAccessToken = null;
+          if (gcalTokenClient) gcalTokenClient.requestAccessToken({ prompt: '' });
+          throw new Error('token-expired');
+        }
+        if (!r.ok) throw new Error('http-' + r.status);
+        return r.json();
+      }).then(function (data) { return (data && data.items) || []; });
+    }
+  };
 
   onAuthStateChanged(auth, function (fbUser) {
     if (!fbUser) {
@@ -1263,6 +1324,102 @@
     });
     renderAgendaInto('monthAgendaList', all, 'Sin citas ni planes este mes.');
   }
+
+  // ---------- Google Calendar (Family Matters) ----------
+  // Los eventos no se guardan en el estado de la app: se piden en directo a
+  // la API de Google Calendar con el token de __hshCalendar (ver script
+  // module de arriba). gcalCache evita volver a pedirlos si ya los tenemos
+  // para ese mismo rango exacto (por ejemplo al cambiar de pestaña y volver).
+  var gcalCache = { key: null, events: null };
+
+  function gcalEventDate(ev) {
+    var s = ev.start || {};
+    return s.date || (s.dateTime ? s.dateTime.slice(0, 10) : '');
+  }
+  function gcalEventTime(ev) {
+    var s = ev.start || {};
+    if (!s.dateTime) return '';
+    try { return new Date(s.dateTime).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { return ''; }
+  }
+  function buildGcalEventRow(ev) {
+    var row = document.createElement('div'); row.className = 'agenda-row';
+    var dateSpan = document.createElement('span'); dateSpan.className = 'agenda-row__date mono';
+    var d = gcalEventDate(ev);
+    dateSpan.textContent = d ? agendaDateLabel(new Date(d + 'T00:00:00')) : '';
+    row.appendChild(dateSpan);
+    var timeSpan = document.createElement('span'); timeSpan.className = 'agenda-row__time mono';
+    timeSpan.textContent = gcalEventTime(ev);
+    row.appendChild(timeSpan);
+    var title = document.createElement('span'); title.className = 'agenda-row__title';
+    title.textContent = ev.summary || '(sin título)';
+    row.appendChild(title);
+    return row;
+  }
+
+  function renderGcalInto(containerId, timeMinDate, timeMaxDate) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    var cacheKey = containerId + '|' + isoDate(timeMinDate) + '|' + isoDate(timeMaxDate);
+
+    if (!window.__hshCalendar || !window.__hshCalendar.isConnected()) {
+      container.innerHTML = '';
+      var msg = document.createElement('div'); msg.className = 'empty-note';
+      msg.textContent = 'Conecta tu Google Calendar para ver aquí los eventos de "Family Matters".';
+      container.appendChild(msg);
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-primary';
+      btn.style.marginTop = '10px';
+      btn.textContent = 'Conectar Google Calendar';
+      btn.addEventListener('click', function () { if (window.__hshCalendar) window.__hshCalendar.connect(); });
+      container.appendChild(btn);
+      return;
+    }
+
+    if (gcalCache.key === cacheKey && gcalCache.events) {
+      renderAgendaInto(containerId, gcalCache.events.map(function (ev) {
+        return { date: gcalEventDate(ev), time: gcalEventTime(ev), title: ev.summary || '(sin título)', type: 'cita', id: ev.id, _gcal: true };
+      }), 'Sin eventos en Family Matters.');
+      return;
+    }
+
+    container.innerHTML = '<div class="empty-note">Cargando…</div>';
+    window.__hshCalendar.fetchEvents(timeMinDate.toISOString(), timeMaxDate.toISOString()).then(function (events) {
+      gcalCache = { key: cacheKey, events: events };
+      container.innerHTML = '';
+      if (!events.length) {
+        var empty = document.createElement('div'); empty.className = 'empty-note'; empty.textContent = 'Sin eventos en Family Matters.';
+        container.appendChild(empty);
+        return;
+      }
+      events.forEach(function (ev) { container.appendChild(buildGcalEventRow(ev)); });
+    }).catch(function (err) {
+      container.innerHTML = '';
+      var errNote = document.createElement('div'); errNote.className = 'empty-note';
+      errNote.textContent = (err && err.message === 'token-expired')
+        ? 'La conexión con Google Calendar caducó, reconectando… vuelve a intentarlo en unos segundos.'
+        : 'No se pudo cargar Family Matters ahora mismo.';
+      container.appendChild(errNote);
+    });
+  }
+
+  function renderGcalWeek() {
+    if (!weekDates || !weekDates.length) return;
+    renderGcalInto('gcalWeekList', weekDates[0], addDays(weekDates[6], 1));
+  }
+
+  function renderGcalMonth() {
+    if (!viewedMonth) return;
+    var firstOfMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth(), 1);
+    var firstOfNextMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth() + 1, 1);
+    renderGcalInto('gcalMonthList', firstOfMonth, firstOfNextMonth);
+  }
+
+  window.addEventListener('hshcalendar-changed', function () {
+    gcalCache = { key: null, events: null };
+    renderGcalWeek();
+    renderGcalMonth();
+    if (typeof resumenOverlayEl !== 'undefined' && resumenOverlayEl && !resumenOverlayEl.hidden) renderResumenModal();
+  });
 
   function deepGet(obj, path) {
     var parts = path.split('.'), cur = obj;
@@ -2074,9 +2231,7 @@
     weekNotesInput.dataset.field = 'weeks.' + weekKey + '.weekNotes';
     weekNotesInput.value = wk.weekNotes || '';
 
-    var grid = document.getElementById('dayGrid');
-    grid.innerHTML = '';
-    DAYS.forEach(function (day, i) { grid.appendChild(buildDayCard(day, i)); });
+    renderGcalWeek();
 
     renderSummary();
     renderWeekAgenda();
@@ -2088,51 +2243,7 @@
     var label = viewedMonth.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
     document.getElementById('monthLabel').textContent = label;
 
-    var grid = document.getElementById('monthGrid');
-    grid.innerHTML = '';
-    DAYS.forEach(function (day) {
-      var el = document.createElement('div'); el.className = 'month-dow'; el.textContent = day.short;
-      grid.appendChild(el);
-    });
-
-    var firstOfMonth = new Date(viewedMonth.getFullYear(), viewedMonth.getMonth(), 1);
-    var startOffset = (firstOfMonth.getDay() + 6) % 7;
-    var gridStart = addDays(firstOfMonth, -startOffset);
-
-    for (var i = 0; i < 42; i++) {
-      var d = addDays(gridStart, i);
-      var cell = document.createElement('div'); cell.className = 'month-cell';
-      if (d.getMonth() !== viewedMonth.getMonth()) cell.classList.add('is-outside');
-      if (isSameDay(d, today)) cell.classList.add('is-today');
-      var hol = holidayInfo(d);
-      if (hol) cell.classList.add('is-holiday');
-      var mhol = madridHolidayInfo(d);
-      if (mhol) cell.classList.add('has-madrid');
-      var vac = aliciaVacationInfo(d);
-      if (vac) cell.classList.add('has-vacation');
-      var trip = joseTripInfo(d);
-      if (trip) cell.classList.add('has-trip');
-      var num = document.createElement('div'); num.className = 'month-daynum'; num.textContent = d.getDate();
-      cell.appendChild(num);
-      if (hol) { var lab = document.createElement('div'); lab.className = 'month-holiday-label'; lab.textContent = hol.label; lab.title = hol.label; cell.appendChild(lab); }
-      if (mhol) { var mlab = document.createElement('div'); mlab.className = 'month-madrid-label'; mlab.textContent = 'Madrid: ' + mhol.label; mlab.title = 'Madrid: ' + mhol.label; cell.appendChild(mlab); }
-      if (vac) { var vlab = document.createElement('div'); vlab.className = 'month-vacation-label'; vlab.textContent = vac.label; vlab.title = vac.label; cell.appendChild(vlab); }
-      if (trip) { var tlab = document.createElement('div'); tlab.className = 'month-trip-label'; tlab.textContent = trip.label; tlab.title = trip.label; cell.appendChild(tlab); }
-      var cellEvents = eventsFor(d);
-      cellEvents.slice(0, 2).forEach(function (ev) {
-        var elab = document.createElement('div');
-        elab.className = ev.type === 'plan' ? 'month-plan-label' : 'month-event-label';
-        elab.title = (ev.time ? ev.time + ' ' : '') + ev.title;
-        elab.textContent = (ev.time ? ev.time + ' ' : '') + ev.title;
-        cell.appendChild(elab);
-      });
-      if (cellEvents.length > 2) {
-        var moreLab = document.createElement('div'); moreLab.className = 'month-more-label';
-        moreLab.textContent = '+' + (cellEvents.length - 2) + ' más';
-        cell.appendChild(moreLab);
-      }
-      grid.appendChild(cell);
-    }
+    renderGcalMonth();
     renderMonthAgenda();
   }
 
@@ -2617,6 +2728,14 @@
     var range = document.createElement('div'); range.className = 'resumen-range';
     range.textContent = 'Semana del ' + fmtDate(dates[0]) + ' al ' + fmtDate(dates[6]);
     resumenSheetEl.appendChild(range);
+
+    var gcalCard = document.createElement('div'); gcalCard.className = 'agenda-card';
+    var gcalTitle = document.createElement('p'); gcalTitle.className = 'agenda-card__title'; gcalTitle.textContent = 'Family Matters (Google Calendar)';
+    gcalCard.appendChild(gcalTitle);
+    var gcalList = document.createElement('div'); gcalList.id = 'gcalResumenList';
+    gcalCard.appendChild(gcalList);
+    resumenSheetEl.appendChild(gcalCard);
+    renderGcalInto('gcalResumenList', dates[0], addDays(dates[6], 1));
 
     if (wk.weekNotes) {
       var wn = document.createElement('div'); wn.className = 'resumen-weeknotes'; wn.textContent = wk.weekNotes;
