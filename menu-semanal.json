@@ -1,332 +1,329 @@
 {
-  "id": "2026-12-19",
-  "generado": "2026-12-18T08:43:35+00:00",
+  "id": "2026-12-26",
+  "generado": "2026-12-25T08:43:22+00:00",
   "menu": [
     {
-      "fecha": "2026-12-19",
-      "comida": "Pollo asado con boniato, alcachofas y judías verdes (horno + airfryer) ❄️",
-      "cena": "Okonomiyaki de col y gambas (sartén)",
+      "fecha": "2026-12-26",
+      "comida": "Cocido completo: sopa de fideos y garbanzos con carne (fuego) ❄️",
+      "cena": "Bacalao con costra de hierbas, calabaza asada y judías verdes (airfryer) ❄️",
       "detalle": {
         "comida": {
-          "titulo": "Pollo asado con boniato, alcachofas y judías verdes",
-          "origen": "España, cocina casera (pollo asado de domingo)",
-          "descripcion": "El clásico pollo asado al horno con verduras de bandeja. Esta versión aprovecha el medio pollo, las alcachofas y las judías verdes del congelador, y cambia la patata por boniato, más dulce y que gusta a los niños.",
-          "aparato": "Horno + airfryer",
-          "tiempo": "60 min",
-          "raciones": "3",
-          "ingredientes": [
-            "1/2 pollo troceado (congelador, descongelado desde el viernes)",
-            "2 boniatos medianos",
-            "2 zanahorias",
-            "1 cebolla",
-            "1 pimiento rojo",
-            "2 dientes de ajo",
-            "1 limón",
-            "Tomillo, AOVE y sal",
-            "200 g alcachofas congeladas",
-            "200 g judías verdes congeladas"
-          ],
-          "pasos": [
-            "Viernes noche: pasar el medio pollo del congelador a la nevera.",
-            "Horno 200º: pollo salpimentado con limón, ajo y tomillo sobre boniato, zanahoria, cebolla y pimiento en trozos, con un chorro de AOVE. 50-55 min, dando la vuelta a mitad.",
-            "Airfryer 190º 12 min: alcachofas y judías verdes congeladas con un poco de AOVE y sal, agitando a mitad.",
-            "Servir el pollo con las verduras de la bandeja y las de la airfryer."
-          ],
-          "conservacion": "Lo que sobre de pollo, desmigado en la nevera 3 días."
-        },
-        "cena": {
-          "titulo": "Okonomiyaki (tortita japonesa de col) con gambas",
-          "origen": "Japón (Osaka e Hiroshima), comida callejera",
-          "descripcion": "Tortita salada de masa con mucha col picada, típica de Osaka, que se cocina a la plancha y se cubre con salsa dulce y mayonesa. Esta versión lleva gambas (sin jamón, porque al mediodía hay pollo) y una salsa casera suave de ketchup, soja y miel.",
-          "aparato": "Fuego (sartén)",
-          "tiempo": "20 min",
-          "raciones": "3",
-          "ingredientes": [
-            "1/4 col blanca muy picada",
-            "2 zanahorias ralladas",
-            "2 cebolletas",
-            "4 huevos",
-            "100 g harina",
-            "100 ml agua o caldo",
-            "100 g gambas peladas (congeladas) en trocitos",
-            "Mayonesa ligera",
-            "Salsa: 2 cdas ketchup + 1 cda soja + 1 cdta miel"
-          ],
-          "pasos": [
-            "Mezclar harina, huevos y agua; añadir col, zanahoria, cebolleta y gambas.",
-            "Sartén antiadherente a fuego medio con poco aceite: tortitas de 1-2 cm, 4 min por cada lado, tapadas los primeros minutos.",
-            "Cubrir con la salsa y unas líneas de mayonesa."
-          ],
-          "notas": "La col y la zanahoria se pueden dejar picadas mientras se hace el pollo."
-        }
-      }
-    },
-    {
-      "fecha": "2026-12-20",
-      "comida": "Garbanzos con espinacas y huevo (fuego)",
-      "cena": "Perrito casero de ternera con relish y patatas gajo (airfryer) – especial",
-      "detalle": {
-        "comida": {
-          "titulo": "Garbanzos con espinacas y huevo",
-          "origen": "Andalucía (Sevilla), de tradición andalusí",
-          "descripcion": "Las espinacas con garbanzos son una tapa sevillana con comino y pimentón, heredada de la cocina andalusí. Aquí se sirven como plato único con huevo cocido y sin picante.",
+          "titulo": "Cocido completo del congelador (sopa de fideos, garbanzos, carne y verduras)",
+          "origen": "España, cocina tradicional (cocido madrileño y castellano)",
+          "descripcion": "Guiso de garbanzos con carne y verduras que se sirve por vuelcos: primero la sopa del caldo con fideos y después los garbanzos con la carne y la verdura. Esta semana sale ya hecho del congelador y solo hay que calentarlo y hacer la sopa.",
           "aparato": "Fuego",
           "tiempo": "25 min",
           "raciones": "3",
           "ingredientes": [
-            "2 botes de garbanzos cocidos (800 g)",
-            "300 g espinacas frescas",
-            "1 cebolla",
-            "2 dientes de ajo",
-            "3 huevos",
-            "1 cdta comino",
-            "1 cdta pimentón dulce",
+            "Cocido ya hecho (congelador, descongelado desde el viernes)",
+            "120 g fideos finos",
+            "1 zanahoria y 1/4 de repollo si se quiere más verdura",
+            "Sal"
+          ],
+          "pasos": [
+            "Viernes noche: pasar el cocido del congelador a la nevera.",
+            "Separar el caldo de los garbanzos, la carne y la verdura.",
+            "Fuego medio: llevar el caldo a ebullición, añadir los fideos y cocer 4-5 min.",
+            "En otra cazuela, calentar tapados los garbanzos con la carne y la verdura 10-15 min a fuego suave con un poco de caldo (si se añade repollo en tiras, 10 min con ellos).",
+            "Servir primero la sopa y luego el plato de garbanzos. A Gael, la carne desmigada."
+          ],
+          "notas": "Legumbre + carne de la semana: por eso la cena del sábado es pescado."
+        },
+        "cena": {
+          "titulo": "Bacalao con costra de hierbas, calabaza asada y judías verdes",
+          "origen": "Inspirado en la cocina mediterránea (lomos de pescado con costra de pan y hierbas)",
+          "descripcion": "Lomos de bacalao fresco cubiertos con una costra crujiente de pan rallado, perejil, ajo y limón, sobre calabaza asada y judías verdes. La costra se dora en la airfryer sin freír y el pescado queda jugoso por dentro.",
+          "aparato": "Airfryer + horno",
+          "tiempo": "25 min",
+          "raciones": "3",
+          "ingredientes": [
+            "450 g lomos de bacalao fresco (sin espinas)",
+            "4 cdas pan rallado (panko si hay)",
+            "Perejil fresco picado",
+            "1 diente de ajo rallado",
+            "Ralladura de 1/2 limón",
+            "1 cda mostaza suave o mayonesa ligera",
+            "500 g calabaza en dados (asada en el batch del sábado)",
+            "200 g judías verdes congeladas",
             "AOVE y sal"
           ],
           "pasos": [
-            "Cocer los huevos 10 min y enfriarlos.",
-            "Pochar cebolla y ajo picados 8 min a fuego medio. Añadir comino y pimentón 30 s.",
-            "Añadir las espinacas hasta que bajen y los garbanzos escurridos y lavados con un vaso de agua; 10 min a fuego suave.",
-            "Servir con el huevo cocido en cuartos."
+            "Sábado tarde (batch): calabaza en dados con AOVE y sal, horno 200º 25-30 min (o airfryer 190º 18 min).",
+            "Mezclar pan rallado, perejil, ajo, ralladura de limón y una cucharada de AOVE.",
+            "Secar los lomos, salar, untar la parte de arriba con la mostaza y apretar la costra encima.",
+            "Airfryer 180º 10-12 min, con papel perforado, sin dar la vuelta.",
+            "Judías verdes congeladas: airfryer 190º 10 min con un poco de AOVE (antes del pescado) o hervidas 8 min.",
+            "Servir con la calabaza recalentada 3 min en la airfryer."
           ],
-          "conservacion": "Lo que sobre, al congelador (el lunes no puede haber legumbre)."
-        },
-        "cena": {
-          "titulo": "Perrito casero de salchicha de ternera con relish de pepinillo y maíz",
-          "origen": "Estados Unidos (hot dog), versión casera",
-          "descripcion": "El hot dog es el bocadillo de salchicha de las ferias y estadios de EE. UU. Esta versión usa salchicha fresca de ternera, un relish casero de tomate, pepinillo y maíz, y patatas gajo en airfryer en lugar de fritas. Es el especial de la semana.",
-          "aparato": "Airfryer",
-          "tiempo": "30 min",
-          "raciones": "3",
-          "ingredientes": [
-            "6 salchichas frescas de ternera (mín. 90 % carne)",
-            "6 panes de perrito",
-            "1 lata de maíz",
-            "2 tomates",
-            "4-5 pepinillos",
-            "1/2 cebolla morada",
-            "80 g queso rallado",
-            "Mostaza suave y ketchup",
-            "3 patatas",
-            "Ensalada: lechuga, 2 tomates y 1 pepino"
-          ],
-          "pasos": [
-            "Patatas en gajos con AOVE y pimentón dulce: airfryer 200º 20 min, agitando a mitad.",
-            "Salchichas: airfryer 180º 10-12 min, dándoles la vuelta.",
-            "Relish: tomate, pepinillo y cebolla en dados pequeños con el maíz.",
-            "Rellenar el pan con salchicha y queso: airfryer 180º 2 min para fundir. Terminar con relish y salsas.",
-            "Acompañar con la ensalada."
-          ],
-          "notas": "Especial de la semana (rotación hamburguesa → pizza → perrito)."
+          "notas": "Usa las judías verdes del congelador."
         }
       }
     },
     {
-      "fecha": "2026-12-21",
-      "comida": "Comodín: pasta integral con tomate, guisantes y queso (fuego)",
-      "cena": "Albóndigas de merluza y gambas en salsa verde con guisantes (calentar, batch)",
+      "fecha": "2026-12-27",
+      "comida": "Kedgeree suave: arroz con salmón, huevo y guisantes (fuego + airfryer) ❄️",
+      "cena": "Hamburguesa casera de pollo con patatas y ensalada (airfryer)",
       "detalle": {
         "comida": {
-          "titulo": "Comodín: pasta integral con tomate, guisantes y queso",
-          "origen": "Inspirado en la pasta al pomodoro italiana",
-          "descripcion": "Plato de despensa al estilo de la pasta con tomate italiana, enriquecido con verdura congelada y queso. Listo en 15 minutos.",
-          "aparato": "Fuego",
-          "tiempo": "15 min",
+          "titulo": "Kedgeree suave: arroz con salmón, huevo y guisantes",
+          "origen": "Cocina anglo-india (Reino Unido, época victoriana, inspirado en el khichdi indio)",
+          "descripcion": "Plato de arroz con pescado ahumado o asado, huevo cocido, guisantes y un toque de curry suave. En Inglaterra se tomaba en el desayuno; aquí es un arroz de comida, con salmón asado en airfryer y cúrcuma, sin picante.",
+          "aparato": "Fuego + airfryer",
+          "tiempo": "35 min",
           "raciones": "3",
           "ingredientes": [
-            "300 g pasta integral",
-            "300 g guisantes y judías verdes congelados",
-            "400 g tomate triturado",
-            "80 g queso rallado",
-            "Orégano, AOVE y sal"
+            "400 g salmón fresco en lomos",
+            "270 g arroz basmati",
+            "1 cebolla",
+            "1 cdta curry suave y 1/2 cdta cúrcuma",
+            "150 g guisantes congelados",
+            "3 huevos",
+            "1 limón",
+            "Perejil o cilantro",
+            "1 cda mantequilla o AOVE",
+            "Sal"
           ],
           "pasos": [
-            "Cocer la pasta según el paquete.",
-            "Saltear la verdura congelada 5 min, añadir tomate y orégano 8 min.",
-            "Mezclar y servir con queso."
-          ]
+            "Huevos: hervir 9 min, enfriar y pelar.",
+            "Airfryer 180º 10-12 min: salmón con sal y un hilo de AOVE. Desmigar sin piel ni espinas.",
+            "Fuego: pochar la cebolla picada en mantequilla 6 min, añadir curry y cúrcuma 30 s y el arroz lavado; remover 1 min.",
+            "Añadir 400 ml de agua con sal, tapar y cocer 12 min a fuego mínimo. Últimos 4 min, los guisantes encima.",
+            "Reposar 5 min, mezclar con el salmón desmigado y servir con el huevo en cuartos, perejil y limón."
+          ],
+          "conservacion": "Mejor del día (arroz y pescado: no guardar más de 1 día).",
+          "notas": "Pescado azul de la semana. Guisantes del congelador."
         },
         "cena": {
-          "titulo": "Albóndigas de merluza y gambas en salsa verde con guisantes",
-          "origen": "País Vasco, inspirado en la merluza en salsa verde",
-          "descripcion": "La salsa verde vasca se liga con ajo, perejil y caldo de pescado. Aquí se hace con albóndigas tiernas de merluza y gambas, sin espinas, selladas en airfryer en lugar de fritas, y con guisantes del congelador.",
-          "aparato": "Airfryer + fuego",
-          "tiempo": "45 min (batch) / 8 min (calentar)",
-          "raciones": "3",
+          "titulo": "Hamburguesa casera de pollo con patatas en airfryer y ensalada",
+          "origen": "Estados Unidos (hamburguesa), versión casera de pollo",
+          "descripcion": "La hamburguesa nació en EE. UU. como carne picada a la plancha dentro de un pan blando. Esta versión es de pollo picado con calabacín rallado, en pan de hamburguesa de panadería, con patatas en airfryer sin fritura.",
+          "aparato": "Airfryer",
+          "tiempo": "35 min",
+          "raciones": "3 (4 hamburguesas)",
           "ingredientes": [
-            "500 g merluza fresca sin piel ni espinas",
-            "150 g gambas peladas",
+            "500 g pechuga o contramuslo de pollo picado",
+            "1/2 calabacín rallado y escurrido",
             "1 huevo",
             "3 cdas pan rallado",
-            "2 dientes de ajo",
-            "Perejil abundante",
-            "1 cebolla",
-            "1 cda harina",
-            "200 ml caldo de pescado",
-            "150 g guisantes congelados",
-            "Judías verdes congeladas para acompañar"
+            "1/2 cebolla rallada, sal y orégano",
+            "4 panes de hamburguesa de panadería",
+            "Lechuga, tomate y queso en lonchas",
+            "600 g patatas",
+            "Ensalada de lechuga, tomate y zanahoria rallada",
+            "AOVE"
           ],
           "pasos": [
-            "Hecho el domingo: picar merluza y gambas a cuchillo, mezclar con huevo, pan rallado, ajo y perejil, y formar bolas.",
-            "Airfryer 190º 8 min para sellarlas (en dos tandas).",
-            "Fuego: pochar cebolla y ajo 8 min, añadir la harina 1 min, el caldo y mucho perejil; meter albóndigas y guisantes 10 min a fuego suave. Enfriar y a la nevera.",
-            "Lunes: calentar en un cazo tapado 8 min a fuego suave. Acompañar con judías verdes en airfryer 190º 10 min."
+            "Mezclar pollo, calabacín escurrido, huevo, pan rallado, cebolla, sal y orégano. Formar 4 hamburguesas y enfriar 20 min en la nevera.",
+            "Patatas en gajos con AOVE y sal: airfryer 200º 20-22 min agitando a mitad. Reservar.",
+            "Hamburguesas: airfryer 180º 12-14 min, dando la vuelta a mitad (deben quedar hechas por dentro). Último minuto, el queso encima.",
+            "Pan tostado 2 min en la airfryer. Montar con lechuga y tomate.",
+            "Patatas de nuevo 3 min a 200º para servirlas calientes."
           ],
-          "conservacion": "Nevera hasta el lunes (3 días). También se pueden congelar."
+          "conservacion": "Crudas se pueden congelar; hechas, 2 días en nevera.",
+          "notas": "Especial de la semana (toca hamburguesa)."
         }
       }
     },
     {
-      "fecha": "2026-12-22",
-      "comida": "Comodín: tortilla francesa con judías verdes y alcachofas (airfryer)",
-      "cena": "Dal de lentejas rojas con coco y arroz basmati (calentar, batch)",
+      "fecha": "2026-12-28",
+      "comida": "",
+      "cena": "Minestrone con alubias blancas (fuego, del batch)",
+      "detalle": {
+        "cena": {
+          "titulo": "Minestrone con alubias blancas",
+          "origen": "Italia, cocina popular (sopa de verduras de temporada)",
+          "descripcion": "Sopa espesa italiana de verduras troceadas con legumbre y pasta pequeña, que cada región hace con lo que tiene. Esta versión lleva alubias blancas, calabacín, zanahoria, judías verdes y un poco de parmesano al servir.",
+          "aparato": "Fuego",
+          "tiempo": "40 min",
+          "raciones": "3 (cena del lunes)",
+          "ingredientes": [
+            "1 bote de alubias blancas cocidas (400 g), lavadas",
+            "1 cebolla",
+            "2 zanahorias",
+            "1 rama de apio",
+            "1 calabacín",
+            "100 g judías verdes congeladas",
+            "100 g guisantes congelados",
+            "200 g tomate triturado",
+            "1 l caldo de verduras",
+            "80 g pasta pequeña (ditalini o estrellitas)",
+            "Parmesano rallado, AOVE y sal"
+          ],
+          "pasos": [
+            "Domingo (batch): pochar cebolla, zanahoria y apio picados en AOVE 8 min a fuego medio.",
+            "Añadir calabacín en dados, judías verdes y tomate; 5 min.",
+            "Echar el caldo y las alubias; cocer 20 min a fuego suave. Enfriar y guardar en la nevera SIN la pasta.",
+            "Lunes: calentar la sopa a fuego medio, añadir la pasta y los guisantes y cocer 8 min. Servir con parmesano."
+          ],
+          "conservacion": "Nevera 4 días (sin pasta). Congela bien.",
+          "notas": "Legumbre de la semana."
+        }
+      }
+    },
+    {
+      "fecha": "2026-12-29",
+      "comida": "",
+      "cena": "Pizzetas de tortilla de trigo con calabacín (airfryer)",
+      "detalle": {
+        "cena": {
+          "titulo": "Pizzetas de tortilla de trigo con calabacín, champiñón y maíz",
+          "origen": "Inspirado en la pizza italiana, versión rápida sobre tortilla de trigo",
+          "descripcion": "Pizzas finas y crujientes hechas sobre tortillas de trigo, con tomate, mozzarella y verdura. Son la cena rápida que más gusta en casa y se hacen en 10 minutos en la airfryer.",
+          "aparato": "Airfryer",
+          "tiempo": "15 min",
+          "raciones": "3 (5-6 pizzetas)",
+          "ingredientes": [
+            "6 tortillas de trigo",
+            "6 cdas tomate triturado con orégano",
+            "1 calabacín en rodajas finas",
+            "150 g champiñones laminados",
+            "1 lata pequeña de maíz",
+            "150 g mozzarella rallada",
+            "Ensalada de lechuga y tomate"
+          ],
+          "pasos": [
+            "Untar cada tortilla con tomate y orégano.",
+            "Repartir calabacín, champiñón, maíz y mozzarella.",
+            "Airfryer 180º 6-8 min, de 1 en 1 o de 2 en 2 según la cesta, hasta que el queso burbujee.",
+            "Servir cortadas en triángulos con la ensalada."
+          ],
+          "notas": "Toca esta semana (cada 2 semanas). Sin jamón."
+        }
+      }
+    },
+    {
+      "fecha": "2026-12-30",
+      "comida": "Comodín: pasta integral con tomate, verduras y queso (fuego)",
+      "cena": "Frittata de boniato, espinacas y queso de cabra con ensalada (horno, del batch)",
       "detalle": {
         "comida": {
-          "titulo": "Comodín: tortilla francesa con judías verdes y alcachofas",
-          "origen": "España y Francia, cocina casera",
-          "descripcion": "La tortilla francesa (omelette) es el recurso rápido de toda la vida. Se acompaña con verdura del congelador salteada con ajo.",
+          "titulo": "Comodín: pasta integral con tomate, verduras y queso",
+          "origen": "Italia, cocina casera de despensa",
+          "descripcion": "Pasta corta con salsa de tomate y verduras congeladas, terminada con queso rallado. Es un plato de despensa que sale en 15 minutos.",
+          "aparato": "Fuego",
+          "tiempo": "15 min",
+          "raciones": "3",
+          "ingredientes": [
+            "240 g pasta integral corta",
+            "300 g tomate triturado",
+            "150 g guisantes o judías verdes congelados",
+            "1/2 cebolla",
+            "Queso rallado",
+            "AOVE, orégano y sal"
+          ],
+          "pasos": [
+            "Cocer la pasta según el paquete (10-12 min).",
+            "Mientras, pochar la cebolla 4 min, añadir el tomate y las verduras congeladas y cocer 8 min.",
+            "Mezclar con la pasta y servir con queso."
+          ],
+          "notas": "Comodín (opcional) del miércoles 30."
+        },
+        "cena": {
+          "titulo": "Frittata de boniato, espinacas y queso de cabra",
+          "origen": "Italia (frittata, tortilla abierta de horno)",
+          "descripcion": "La frittata es la tortilla italiana: huevo batido con verduras que se cuaja al horno y se come caliente o templada en porciones. Esta lleva boniato asado, espinacas y queso de cabra suave, y se sirve con ensalada de tomate.",
+          "aparato": "Horno (o airfryer)",
+          "tiempo": "40 min",
+          "raciones": "3",
+          "ingredientes": [
+            "7 huevos",
+            "300 g boniato en dados (asado en el batch del sábado)",
+            "100 g espinacas frescas",
+            "80 g rulo de queso de cabra",
+            "1/2 cebolla",
+            "50 ml leche",
+            "AOVE y sal",
+            "Ensalada: 2 tomates, lechuga, AOVE"
+          ],
+          "pasos": [
+            "Sábado (batch): boniato en dados al horno 200º 25 min junto a la calabaza.",
+            "Domingo: pochar la cebolla 5 min, añadir las espinacas 2 min.",
+            "Batir huevos con leche y sal, añadir boniato, espinacas y el queso en trocitos.",
+            "Horno 180º 22-25 min en molde con papel (o airfryer 160º 18-20 min en molde que quepa).",
+            "Miércoles: porciones 1 min al microondas o airfryer 160º 4 min. Con ensalada de tomate."
+          ],
+          "conservacion": "Nevera 3 días (hecha el domingo, para el miércoles).",
+          "notas": "Huevo de la semana."
+        }
+      }
+    },
+    {
+      "fecha": "2026-12-31",
+      "comida": "Comodín: arroz con verduras y tortilla francesa (fuego)",
+      "cena": "Croquetas con crema de calabacín (airfryer) ❄️",
+      "detalle": {
+        "comida": {
+          "titulo": "Comodín: arroz con verduras y tortilla francesa",
+          "origen": "España, cocina casera de despensa",
+          "descripcion": "Arroz salteado con verduras congeladas y una tortilla francesa en tiras por encima. Rápido, suave y con lo que hay en casa.",
+          "aparato": "Fuego",
+          "tiempo": "20 min",
+          "raciones": "3",
+          "ingredientes": [
+            "220 g arroz",
+            "200 g alcachofas o judías verdes congeladas",
+            "100 g guisantes congelados",
+            "4 huevos",
+            "AOVE y sal"
+          ],
+          "pasos": [
+            "Cocer el arroz 12-15 min en agua con sal y escurrir.",
+            "Saltear las verduras congeladas en AOVE 6-8 min (o airfryer 190º 12 min).",
+            "Tortilla francesa de 4 huevos, cortada en tiras.",
+            "Mezclar arroz y verduras y poner la tortilla encima."
+          ],
+          "notas": "Comodín (opcional) del jueves 31."
+        },
+        "cena": {
+          "titulo": "Croquetas del congelador con crema de calabacín",
+          "origen": "España (croqueta de bechamel); la crema, cocina casera",
+          "descripcion": "Croquetas de bechamel empanadas, uno de los platos favoritos de Gael, hechas en airfryer sin freír, con una crema suave de calabacín que se hizo en el batch del domingo.",
           "aparato": "Airfryer + fuego",
           "tiempo": "15 min",
           "raciones": "3",
           "ingredientes": [
-            "6 huevos",
-            "200 g judías verdes congeladas",
-            "200 g alcachofas congeladas",
-            "1 diente de ajo",
-            "AOVE y sal"
+            "12-15 croquetas congeladas (siempre hay)",
+            "Crema de calabacín del batch (2 calabacines, 1 patata pequeña, 1 puerro o cebolla, 1 quesito, agua o caldo)",
+            "Pan rallado de sobra no hace falta: ya vienen empanadas"
           ],
           "pasos": [
-            "Verdura congelada con AOVE: airfryer 190º 12 min (o sartén 8-10 min con ajo).",
-            "Tortillas francesas de 2 huevos al momento, 1-2 min en sartén."
-          ]
-        },
-        "cena": {
-          "titulo": "Dal de lentejas rojas con coco y arroz basmati",
-          "origen": "India, cocina casera",
-          "descripcion": "El dal es el guiso de legumbre diario de la India. Las lentejas rojas se deshacen en una crema suave con leche de coco y especias aromáticas sin picante; se come con arroz basmati.",
-          "aparato": "Fuego",
-          "tiempo": "30 min (batch) / 15 min (arroz y calentar)",
-          "raciones": "3",
-          "ingredientes": [
-            "250 g lentejas rojas",
-            "400 ml leche de coco",
-            "400 g tomate triturado",
-            "1 cebolla",
-            "2 dientes de ajo",
-            "1 trozo de jengibre",
-            "1 cdta cúrcuma",
-            "1 cdta comino",
-            "1 cdta garam masala suave",
-            "Espinacas frescas (un puñado)",
-            "1/2 limón",
-            "200 g arroz basmati"
+            "Domingo (batch): crema de calabacín: pochar la cebolla 5 min, añadir calabacín y patata en trozos, cubrir de agua o caldo y cocer 15 min; triturar con el quesito. Congelar las raciones del jueves.",
+            "Miércoles noche: pasar la crema del congelador a la nevera.",
+            "Croquetas congeladas con un pulverizado de AOVE: airfryer 190º 10-12 min, agitando a mitad.",
+            "Calentar la crema a fuego medio 5 min."
           ],
-          "pasos": [
-            "Hecho el domingo: sofreír cebolla, ajo y jengibre rallado 5 min; especias 1 min.",
-            "Añadir lentejas lavadas, tomate, coco y 400 ml de agua; cocer 20 min removiendo. Al final, espinacas y unas gotas de limón. Enfriar y a la nevera.",
-            "Martes: arroz basmati lavado, 1 parte de arroz por 1,5 de agua con sal, 12 min tapado a fuego mínimo y 3 min de reposo.",
-            "Mientras, calentar el dal en un cazo 5 min con un chorrito de agua."
-          ],
-          "conservacion": "Nevera 4 días; congela bien."
+          "notas": "Tocan esta semana (cada 3 semanas). Nochevieja: cena sencilla y flexible."
         }
       }
     },
     {
-      "fecha": "2026-12-23",
+      "fecha": "2027-01-01",
       "comida": "",
-      "cena": "Salmón con patata y brócoli (airfryer)",
+      "cena": "Souvlaki de pavo con tzatziki y pita (airfryer) ❄️",
       "detalle": {
         "cena": {
-          "titulo": "Salmón con patata y brócoli",
-          "origen": "Cocina casera europea (Norte de Europa y España)",
-          "descripcion": "Lomo de salmón asado con patatas y brócoli, una cena completa de bandeja. En airfryer queda jugoso por dentro y dorado por fuera en pocos minutos.",
-          "aparato": "Airfryer (o horno)",
-          "tiempo": "25 min",
-          "raciones": "3",
-          "ingredientes": [
-            "3 lomos de salmón (450 g; congelados el sábado)",
-            "3 patatas medianas",
-            "1 brócoli",
-            "1 limón",
-            "Eneldo, AOVE y sal"
-          ],
-          "pasos": [
-            "Martes noche: pasar el salmón del congelador a la nevera.",
-            "Airfryer 200º 12 min: patata en rodajas finas con AOVE y sal.",
-            "Añadir el brócoli en ramitos y el salmón con limón y eneldo: 180º 10-12 min más.",
-            "Horno: patata 15 min a 200º, luego salmón y brócoli 12-15 min más."
-          ]
-        }
-      }
-    },
-    {
-      "fecha": "2026-12-24",
-      "comida": "",
-      "cena": "Tacos de merluza con col lombarda y salsa de yogur-lima (airfryer)",
-      "detalle": {
-        "cena": {
-          "titulo": "Tacos de merluza con col lombarda y salsa de yogur-lima",
-          "origen": "México (Baja California), inspirado en los tacos de pescado",
-          "descripcion": "Los tacos de pescado de Ensenada llevan pescado rebozado, col cruda y salsa cremosa. Esta versión crujiente se hace en airfryer sin fritura, con merluza sin espinas y una salsa suave de yogur y lima, sin picante.",
+          "titulo": "Souvlaki de pavo con tzatziki y pita",
+          "origen": "Grecia, comida callejera",
+          "descripcion": "Brochetas de carne adobada con limón, ajo y orégano que en Grecia se comen en pan de pita con tomate, cebolla y tzatziki, la salsa de yogur y pepino. Esta versión es de pavo y se hace en airfryer.",
           "aparato": "Airfryer",
-          "tiempo": "20 min",
+          "tiempo": "15 min",
           "raciones": "3",
           "ingredientes": [
-            "450 g lomos de merluza congelada (sin espinas), en tiras",
-            "1 huevo",
-            "60 g panko",
-            "1 cdta pimentón dulce",
-            "9 tortillas de trigo pequeñas",
-            "1/4 col lombarda",
-            "1 zanahoria",
-            "1 aguacate",
-            "2 yogures naturales",
-            "1 lima"
+            "450 g pechuga de pavo en dados (adobada y congelada el domingo)",
+            "Adobo: zumo de 1 limón, 2 cdas AOVE, 1 ajo, 1 cdta orégano, sal",
+            "4 panes de pita",
+            "Tzatziki: 1 yogur griego, 1/2 pepino rallado y escurrido, 1/2 ajo, eneldo o menta, sal",
+            "2 tomates y lechuga",
+            "1 pimiento rojo en tiras"
           ],
           "pasos": [
-            "Miércoles noche: pasar la merluza a la nevera.",
-            "Rebozar las tiras en huevo y panko con pimentón, rociar AOVE. Airfryer 200º 10 min.",
-            "Col lombarda y zanahoria en juliana fina, aliñadas con lima y sal. Salsa: yogur + ralladura y zumo de lima.",
-            "Calentar las tortillas 1 min en airfryer y montar con aguacate."
+            "Domingo (batch): pavo en dados con el adobo, a una bolsa y al congelador.",
+            "Jueves noche: pasar el pavo a la nevera.",
+            "Ensartar en brochetas (o suelto) con el pimiento: airfryer 200º 10-12 min, agitando a mitad.",
+            "Tzatziki: mezclar yogur, pepino escurrido, ajo, eneldo y sal (3 min).",
+            "Pitas 2 min en la airfryer. Rellenar con pavo, tomate, lechuga y tzatziki."
           ],
-          "notas": "Nochebuena: si cenáis fuera, la merluza sigue congelada y no se pierde."
-        }
-      }
-    },
-    {
-      "fecha": "2026-12-25",
-      "comida": "",
-      "cena": "Pollo tikka suave con arroz y raita (airfryer) ❄️",
-      "detalle": {
-        "cena": {
-          "titulo": "Pollo tikka suave con arroz y raita de pepino",
-          "origen": "India y Pakistán (Punjab), versión suave",
-          "descripcion": "El tikka son trozos de pollo marinados en yogur y especias y asados en horno tandoor. En airfryer queda dorado y tierno; la raita de yogur y pepino refresca y lo hace muy amable para niños.",
-          "aparato": "Airfryer + fuego",
-          "tiempo": "25 min",
-          "raciones": "3",
-          "ingredientes": [
-            "600 g pechuga de pollo en dados (congelador)",
-            "2 yogures naturales (uno para marinar, otro para la raita)",
-            "1 cdta garam masala suave",
-            "1 cdta pimentón dulce",
-            "1/2 cdta cúrcuma",
-            "1 diente de ajo",
-            "Jengibre",
-            "1/2 limón",
-            "1 pimiento rojo",
-            "200 g arroz basmati",
-            "1 pepino",
-            "Menta (opcional)",
-            "Judías verdes congeladas para acompañar"
-          ],
-          "pasos": [
-            "Jueves noche: pasar las pechugas a la nevera; ya descongeladas, cortar y marinar en yogur, especias, ajo, jengibre y limón (5 min de trabajo).",
-            "Arroz basmati 12 min tapado a fuego mínimo + 3 min de reposo.",
-            "Airfryer 200º 14-15 min: pollo con el pimiento en trozos, agitando a mitad. Después judías verdes 190º 10 min.",
-            "Raita: yogur + pepino rallado y escurrido + menta."
-          ],
-          "notas": "Navidad: si coméis fuera, las pechugas siguen congeladas."
+          "notas": "Año Nuevo: cena rápida."
         }
       }
     }
@@ -335,39 +332,38 @@
     {
       "dia": "Viernes noche",
       "pasos": [
-        "Pasar el medio pollo del congelador a la nevera (comida del sábado).",
-        "Pechugas, judías verdes, alcachofas y guisantes se quedan congelados hasta su día."
+        "Pasar el cocido ya hecho del congelador a la nevera."
       ]
     },
     {
       "dia": "Sábado",
       "pasos": [
-        "Al volver de la compra: congelar el salmón en bolsa plana (miércoles). La merluza fresca y las gambas, a la nevera para el domingo (las gambas congeladas, al congelador). La merluza de los tacos, al congelador.",
-        "Comida — horno 200º: pollo con boniato, zanahoria, cebolla y pimiento 50-55 min.",
-        "A la vez — airfryer 190º 12 min: alcachofas y judías verdes.",
-        "Mientras se asa: picar la col y rallar la zanahoria del okonomiyaki y dejarlo en la nevera.",
-        "Cena — sartén: okonomiyaki, 4 min por lado (20 min en total)."
+        "Comida (fuego, 25 min): calentar el cocido y hacer la sopa de fideos con su caldo.",
+        "Tarde, horno 200º 25-30 min: una bandeja con calabaza en dados y otra con boniato en dados (el boniato es para la frittata del domingo).",
+        "Cena, airfryer: judías verdes congeladas 190º 10 min, después bacalao con costra 180º 10-12 min; calabaza 3 min para recalentar."
       ],
-      "notas": "Sobras de pollo, desmigadas en nevera 3 días."
+      "notas": "Boniato asado a la nevera para el domingo."
     },
     {
       "dia": "Domingo",
       "pasos": [
-        "Fuego 1 (30 min): dal de lentejas rojas con coco. Enfriar y a la nevera (martes).",
-        "Fuego 2 (25 min): garbanzos con espinacas para la comida; a la vez, huevos cocidos 10 min.",
-        "Airfryer 190º 8 min × 2 tandas: sellar las albóndigas de merluza y gambas.",
-        "Fuego 3 (20 min): salsa verde, meter albóndigas y guisantes 10 min. Enfriar y a la nevera (lunes).",
-        "Cena — airfryer: patatas gajo 200º 20 min, salchichas 180º 10-12 min y pan con queso 2 min. Relish y ensalada en la tabla."
+        "Mañana, fuego 1: minestrone sin pasta (40 min) → nevera para el lunes.",
+        "A la vez, fuego 2: crema de calabacín (25 min) → raciones del jueves al congelador.",
+        "A la vez, horno 180º 22-25 min: frittata de boniato, espinacas y queso de cabra → nevera para el miércoles.",
+        "Mientras se hace el horno: adobar el pavo del souvlaki y congelarlo; mezclar y formar las hamburguesas de pollo (nevera).",
+        "Comida: kedgeree (huevos 9 min + arroz en fuego, salmón en airfryer 180º 10-12 min).",
+        "Cena, airfryer: patatas 200º 20 min, luego hamburguesas 180º 12-14 min."
       ],
-      "notas": "Nevera: albóndigas (lunes, 3 días) y dal (martes, 4 días). Sobras de garbanzos, al congelador (el lunes no puede haber legumbre)."
+      "notas": "Nevera: minestrone (4 días), frittata (3 días). Congelador: crema de calabacín (jueves) y pavo adobado (viernes)."
     },
     {
       "dia": "Entre semana",
       "pasos": [
-        "Martes noche: salmón del congelador a la nevera.",
-        "Miércoles noche: merluza de los tacos a la nevera.",
-        "Jueves noche: pechugas a la nevera; marinar ya cortadas el viernes temprano o al descongelar.",
-        "Si el 24 o el 25 coméis o cenáis fuera, merluza y pechugas siguen congeladas: no se pierde nada."
+        "Lunes: calentar minestrone, añadir pasta y guisantes 8 min.",
+        "Martes: pizzetas en airfryer 180º 6-8 min.",
+        "Miércoles: calentar frittata; noche: crema de calabacín del congelador a la nevera.",
+        "Jueves: croquetas airfryer 190º 10-12 min + calentar la crema; noche: pavo del congelador a la nevera.",
+        "Viernes: souvlaki airfryer 200º 10-12 min y tzatziki."
       ]
     }
   ],
